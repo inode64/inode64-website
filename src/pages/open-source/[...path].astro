@@ -170,3 +170,11 @@ const schema = project
     )}
   </div>
 </Layout>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    // Chromium can reject media URLs while Astro parses the next page in a detached document.
+    const demo = document.querySelector<HTMLVideoElement>('video[aria-describedby="walkthrough"]');
+    if (demo && !demo.currentSrc) demo.load();
+  });
+</script>
