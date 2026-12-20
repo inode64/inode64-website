@@ -1,0 +1,206 @@
+[
+  {
+    "repo": "Sermo",
+    "name": "Sermo",
+    "slug": "sermo",
+    "tech": "Go",
+    "icon": "M2 12h5l3-8 4 16 3-8h5",
+    "guide": "quick-start",
+    "command": "sermoctl events mariadb",
+    "es": {
+      "summary": "Comprueba si un servicio Linux responde y si es seguro reiniciarlo con systemd u OpenRC.",
+      "example": "Con el perfil de MariaDB activo, consulta los eventos durante una copia de seguridad. Si Sermo detecta la copia configurada, verás por qué bloqueó el reinicio."
+    },
+    "en": {
+      "summary": "Check whether a Linux service responds and whether it is safe to restart it under systemd or OpenRC.",
+      "example": "With the MariaDB profile enabled, inspect events during a backup. If Sermo detects the configured backup, the log explains why it blocked the restart."
+    }
+  },
+  {
+    "repo": "fsledger",
+    "name": "fsledger",
+    "slug": "fsledger",
+    "tech": "Go",
+    "icon": "M4 3h10l6 6v12H4Z M14 3v6h6 M8 13h8 M8 17h5",
+    "guide": "getting-started",
+    "command": "fsledger status",
+    "es": {
+      "summary": "Investiga cambios en ficheros de Linux y recupera las versiones guardadas en Git.",
+      "example": "Tras configurar el repositorio, revisa los detectores y los cambios pendientes. Si guardas el contenido, puedes comparar dos versiones con Git antes de decidir qué recuperar."
+    },
+    "en": {
+      "summary": "Investigate file changes on Linux and recover versions saved in Git.",
+      "example": "After configuring a repository, check its detectors and pending changes. If you store file contents, compare two versions in Git before choosing what to recover."
+    }
+  },
+  {
+    "repo": "netbrida",
+    "name": "netbrida",
+    "slug": "netbrida",
+    "tech": "Go",
+    "icon": "M9 2h6v5H9Z M2 17h6v5H2Z M16 17h6v5h-6Z M12 7v5 M5 17v-5h14v5",
+    "guide": "building-from-source",
+    "command": "netbrida devices",
+    "es": {
+      "summary": "Gestiona switches, cámaras IP y tarjetas de red de SAI desde la terminal o un servidor MCP.",
+      "example": "Configura primero un dispositivo con acceso de lectura. Revisa la familia y el nivel de acceso que aparecen en el inventario antes de consultar el equipo. El proyecto está en desarrollo."
+    },
+    "en": {
+      "summary": "Manage switches, IP cameras and UPS network cards from the terminal or an MCP server.",
+      "example": "Start with a device configured for read access. Check its family and access level in the inventory before querying it. This project is in early development."
+    }
+  },
+  {
+    "repo": "glus",
+    "name": "glus",
+    "slug": "glus",
+    "tech": "Go",
+    "icon": "M3 7l9-5 9 5v10l-9 5-9-5Z M3 7l9 5 9-5 M12 12v10 M8 4.3l9 5",
+    "guide": "installation",
+    "command": "glus doctor",
+    "es": {
+      "summary": "Prepara actualizaciones y revisa el estado de los paquetes en Gentoo, Debian y Ubuntu.",
+      "example": "Empieza con un diagnóstico de solo lectura. En Gentoo, comprueba los avisos sobre perfiles obsoletos y bibliotecas preservadas antes de actualizar."
+    },
+    "en": {
+      "summary": "Prepare updates and check package health on Gentoo, Debian and Ubuntu.",
+      "example": "Start with a read-only diagnosis. On Gentoo, look for outdated profiles and preserved libraries before you run an update."
+    }
+  },
+  {
+    "repo": "kernel-config",
+    "name": "kernel-config",
+    "slug": "kernel-config",
+    "tech": "Python",
+    "icon": "M5 5h14v14H5Z M9 9h6v6H9Z M9 2v3 M15 2v3 M9 19v3 M15 19v3 M2 9h3 M2 15h3 M19 9h3 M19 15h3",
+    "guide": "quick-start",
+    "command": "python3 kernel-config.py --dry-run /usr/src/linux",
+    "es": {
+      "summary": "Adapta la configuración del kernel Linux al hardware y al uso del equipo.",
+      "example": "Parte de un árbol de fuentes con un archivo .config. La simulación trabaja sobre una copia para que puedas revisar los símbolos de Kconfig que cambiarían."
+    },
+    "en": {
+      "summary": "Tune an existing Linux kernel configuration for your hardware and workload.",
+      "example": "Start with a kernel source tree containing a .config file. The dry run works on a copy so you can inspect the proposed Kconfig changes."
+    }
+  },
+  {
+    "repo": "ui-spec",
+    "name": "UI Spec",
+    "slug": "ui-spec",
+    "tech": "Python · JavaScript",
+    "icon": "M4 3l16 9-7 1-3 7Z M14 14l6 6 M3 13v5h3 M14 3h6v4",
+    "guide": "quick-start",
+    "command": "npx @inode64/ui-spec demo",
+    "es": {
+      "summary": "Señala un elemento de una página y exporta el cambio que necesitas como texto o YAML para un asistente de programación.",
+      "example": "Abre la demo y selecciona Pay now. Pide que el botón muestre el importe total y revisa el selector, la página y la instrucción antes de copiar la petición."
+    },
+    "en": {
+      "summary": "Select a page element and export a change request as a prompt or YAML for a coding assistant.",
+      "example": "Open the demo and select Pay now. Ask for the total to appear on the button and review the selector, page and instruction before copying the prompt."
+    }
+  },
+  {
+    "repo": "openchamber-ui-spec",
+    "name": "UI Spec for OpenChamber",
+    "slug": "openchamber-ui-spec",
+    "tech": "JavaScript",
+    "icon": "M3 4h18v13H9l-5 4v-4H3Z M8 10l3 3 5-6",
+    "guide": "install",
+    "command": "",
+    "es": {
+      "summary": "Elige qué anotaciones de UI Spec añadir al borrador de un chat en OpenChamber.",
+      "example": "Instala la extensión y abre UI Spec en el menú de adjuntos. Marca una petición, añádela al borrador y revisa el texto antes de enviarlo. La extensión deja intactos los ficheros YAML."
+    },
+    "en": {
+      "summary": "Choose which UI Spec annotations to add to an OpenChamber chat draft.",
+      "example": "Install the extension and open UI Spec from the attachment menu. Select one request, append it to the draft and review the text before sending. The extension leaves the YAML files unchanged."
+    }
+  },
+  {
+    "repo": "inode64-overlay",
+    "name": "INODE64 Overlay",
+    "slug": "inode64-overlay",
+    "tech": "Gentoo · Portage",
+    "icon": "M2 7l10-5 10 5-10 5Z M2 12l10 5 10-5 M2 17l10 5 10-5",
+    "guide": "add-the-overlay",
+    "command": "emerge --pretend --verbose app-portage/glus::inode64",
+    "es": {
+      "summary": "Encuentra ebuilds de Gentoo para administración de servidores, redes y copias de seguridad.",
+      "example": "Añade el repositorio a Portage y sincronízalo según la guía. Simula la instalación de glus para revisar las dependencias de su ebuild de desarrollo."
+    },
+    "en": {
+      "summary": "Find Gentoo ebuilds for server administration, networking and backups.",
+      "example": "Add the repository to Portage and sync it using the guide. Preview the glus installation to review dependencies for its live ebuild."
+    }
+  },
+  {
+    "repo": "WindowsClearCache",
+    "name": "WindowsClearCache",
+    "slug": "windowsclearcache",
+    "tech": "PowerShell",
+    "icon": "M2 14l4-10h12l4 10v6H2Z M2 14h20 M6 17h2 M12 17h6",
+    "guide": "preview-one-profile",
+    "command": ".\\DriveClean.ps1 -DryRun -CleanSystem:$false -IncludeUsers $env:USERNAME",
+    "es": {
+      "summary": "Calcula cuánto espacio ocupan los temporales y las cachés de los perfiles de Windows antes de borrarlos.",
+      "example": "Abre PowerShell como administrador en la carpeta del proyecto. Para una cuenta local activa con una carpeta de perfil del mismo nombre, simula la limpieza y revisa el espacio estimado."
+    },
+    "en": {
+      "summary": "Preview disk space used by temporary files and application caches in Windows user profiles.",
+      "example": "Open PowerShell as administrator in the project directory. For an active local account with a matching profile folder, run the preview and check the estimated savings."
+    }
+  },
+  {
+    "repo": "redmine_contracts",
+    "name": "Redmine Contracts",
+    "slug": "redmine-contracts",
+    "tech": "Ruby · Redmine",
+    "icon": "M12 2a10 10 0 1 1 0 20 10 10 0 1 1 0-20 M12 6v6l5 3",
+    "guide": "install",
+    "command": "",
+    "es": {
+      "summary": "Controla las horas consumidas y pendientes de un contrato en Redmine y sus subproyectos.",
+      "example": "Crea un contrato de 20 horas y registra tres en una petición del proyecto y dos en otra de un subproyecto cubierto. El saldo compartido quedará en 15 horas."
+    },
+    "en": {
+      "summary": "Track spent and remaining contract hours across a Redmine project and its subprojects.",
+      "example": "Create a 20-hour contract. Log three hours on a parent issue and two on an eligible subproject issue. The shared balance should show 15 hours remaining."
+    }
+  },
+  {
+    "repo": "my2pgate",
+    "name": "my2pgate",
+    "slug": "my2pgate",
+    "tech": "Go",
+    "icon": "M3 6a9 4 0 1 1 18 0 9 4 0 1 1-18 0 M3 6v12c0 5 18 5 18 0V6 M3 12c0 5 18 5 18 0",
+    "guide": "readme",
+    "command": "go build .",
+    "es": {
+      "summary": "Explora una pasarela experimental que acepta consultas de clientes MySQL y MariaDB y las dirige a PostgreSQL.",
+      "example": "Compila el prototipo y revisa HandleQuery en main.go. Solo admite un subconjunto de SQL y tiene parámetros de conexión fijos. Reserva las pruebas para una base de datos aislada y desechable."
+    },
+    "en": {
+      "summary": "Explore an experimental gateway that routes queries from MySQL and MariaDB clients to PostgreSQL.",
+      "example": "Build the prototype and inspect HandleQuery in main.go. It supports a subset of SQL and has hard-coded connection settings. Test only with an isolated, disposable database."
+    }
+  },
+  {
+    "repo": "inode64-website",
+    "name": "INODE64 Website",
+    "slug": "inode64-website",
+    "tech": "Astro · TypeScript",
+    "icon": "M2 4h20v16H2Z M2 9h20 M6 6.5h1 M10 6.5h1 M8 9v11",
+    "guide": "readme",
+    "command": "npm run dev",
+    "es": {
+      "summary": "Explora cómo se construyen el blog, el catálogo de proyectos y las páginas de servicios de INODE64 con Astro.",
+      "example": "Instala las dependencias con npm ci y arranca el servidor de desarrollo. Consulta los datos de cada proyecto en src/data/open-source.json para entender cómo se generan las páginas en ambos idiomas."
+    },
+    "en": {
+      "summary": "Explore the Astro source behind the INODE64 blog, project directory and service pages.",
+      "example": "Install dependencies with npm ci and start the development server. Open src/data/open-source.json to see how one project entry generates pages in both languages."
+    }
+  }
+]

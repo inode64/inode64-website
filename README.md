@@ -1,5 +1,12 @@
 # Página web de INODE64
 
+[Web de INODE64](https://inode64.com) · [Proyectos en GitHub](https://github.com/inode64)
+
+El catálogo de código abierto publica una ficha por proyecto en español e inglés.
+Para añadir una herramienta, edita [open-source.json](src/data/open-source.json), guarda su imagen
+de 1280 × 640 en `public/open-source/images/<slug>.png` y revisa `/open-source/` y `/open-source/en/`
+con `npm run dev`. El campo `guide` apunta a una sección del README en GitHub.
+
 ## 1. Introducción
 
 ### 1.1. Objetivos de la web
