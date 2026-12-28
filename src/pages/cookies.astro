@@ -15,47 +15,92 @@ import PageHeader from "@/components/ui/PageHeader.astro";
     <PageHeader title="Política de Cookies" />
     <div class="mx-auto mt-10 max-w-2xl border-t border-gray-200 pt-10 sm:mt-16 sm:pt-16 lg:mx-auto lg:max-w-5xl">
       <p>
-        La página web de INODE64 <strong>no utiliza cookies</strong> propias ni de terceros. No realizamos ningún tipo
-        de seguimiento, análisis estadístico, publicidad personalizada ni almacenamiento de información en tu navegador.
+        La página web de INODE64 <strong>no utiliza cookies propias</strong>, ni cookies de análisis o de publicidad.
+        Solo utiliza cookies técnicas de un tercero, hCaptcha, que protege el formulario de contacto de los envíos
+        automáticos.
       </p>
       <p>
-        Esta página tiene un propósito meramente informativo para explicar qué son las cookies, cómo funcionan y qué
-        implicaciones tienen para la privacidad del usuario.
-      </p>
-      <h2>¿Qué son las Cookies?</h2>
-      <p>
-        Las cookies son pequeños archivos de texto que los sitios web colocan en el navegador del usuario para almacenar
-        información. Esta información puede ser sobre la sesión del usuario, preferencias del sitio o incluso para
-        realizar seguimiento con fines publicitarios.
+        Estas cookies solo se instalan en la página de <a class="underline" href="/contact">contacto</a>: una al abrirla
+        y las demás al usar el captcha.
       </p>
 
-      <h2>Tipos de Cookies</h2>
+      <h2>¿Qué son las cookies?</h2>
+      <p>
+        Las cookies son pequeños archivos de texto que los sitios web guardan en el navegador para almacenar
+        información, como los datos de la sesión o las preferencias del usuario.
+      </p>
+
+      <h2>Cookies que se instalan</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Dominio</th>
+            <th>Finalidad</th>
+            <th>Duración</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>__cf_bm</td>
+            <td>hcaptcha.com</td>
+            <td>Seguridad: distingue a las personas de los programas automáticos</td>
+            <td>30 minutos</td>
+          </tr>
+          <tr>
+            <td>__cflb</td>
+            <td>api.hcaptcha.com</td>
+            <td>Reparto de la carga entre los servidores de hCaptcha</td>
+            <td>30 minutos</td>
+          </tr>
+          <tr>
+            <td>hmt_id</td>
+            <td>api.hcaptcha.com</td>
+            <td>Estadísticas anónimas y funcionamiento del servicio de hCaptcha</td>
+            <td>30 días</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        hCaptcha describe su uso en su
+        <a class="underline" href="https://www.hcaptcha.com/privacy" hreflang="en">política de privacidad</a> (en
+        inglés).
+      </p>
+
+      <h2>Otros datos guardados en tu navegador</h2>
       <ul>
-        <li><strong>Cookies necesarias:</strong> imprescindibles para el funcionamiento básico del sitio web.</li>
         <li>
-          <strong>Cookies de funcionalidad:</strong> permiten recordar preferencias como el idioma o la ubicación.
+          <strong>cookies-accepted</strong> (almacenamiento local): recuerda que has cerrado el aviso de cookies. Se
+          conserva hasta que borres los datos del navegador.
         </li>
         <li>
-          <strong>Cookies de análisis:</strong> recopilan datos sobre cómo se usa el sitio para mejorar la experiencia
-          del usuario.
-        </li>
-        <li>
-          <strong>Cookies publicitarias:</strong> utilizadas para mostrar anuncios relevantes en función de tus
-          intereses.
+          <strong>astro:scroll-positions</strong> (almacenamiento de sesión): recuerda la posición en cada página para
+          recuperarla al volver atrás. Se borra al cerrar la pestaña.
         </li>
       </ul>
 
-      <h2>Privacidad y Cookies</h2>
+      {import.meta.env.GTAG_NUMBER && (
+        <>
+          <h2>Google Tag Manager</h2>
+          <p>
+            La web carga Google Tag Manager, un gestor de etiquetas de Google. Actualmente no contiene ninguna etiqueta
+            de análisis ni de publicidad y no instala cookies. Al cargarlo, tu navegador se conecta con los servidores
+            de Google, que reciben tu dirección IP.
+          </p>
+        </>
+      )}
+
+      <h2>Consentimiento</h2>
       <p>
-        El uso de cookies puede afectar a tu privacidad, especialmente cuando se utilizan para crear perfiles de
-        navegación o rastrear tu actividad online. Por esta razón, la normativa actual (como el RGPD y la LSSI en
-        España) obliga a informar al usuario y obtener su consentimiento antes de utilizar cookies no esenciales.
+        El artículo 22.2 de la Ley 34/2002 (LSSI) exige el consentimiento para las cookies que no son necesarias. Las de
+        esta web se utilizan para prestar de forma segura un servicio que solicitas, el envío del formulario, por lo que
+        el aviso solo te informa de su uso. Antes de utilizar cookies de otro tipo, te pediremos tu consentimiento.
       </p>
 
-      <h2>Nuestra Política</h2>
+      <h2>Cómo bloquear o borrar las cookies</h2>
       <p>
-        INODE64 ha optado por una política de respeto absoluto a la privacidad de sus visitantes. Nuestra página web no
-        instala ningún tipo de cookie al acceder, navegar o interactuar con sus contenidos.
+        Puedes hacerlo en los ajustes de privacidad de tu navegador. Si bloqueas las cookies de hCaptcha, es posible que
+        no puedas enviar el formulario. En ese caso, utiliza cualquiera de los medios de contacto siguientes.
       </p>
 
       <h2>Contacto</h2>
@@ -72,6 +117,7 @@ import PageHeader from "@/components/ui/PageHeader.astro";
         <li>Por teléfono: <ObfuscatedContact value={import.meta.env.PHONE_NUMBER} type="phone" /></li>
         <li>Por correo postal: {import.meta.env.PUBLIC_ADDRESS}</li>
       </ul>
+      <p>Última actualización: 28 de diciembre de 2026.</p>
     </div>
   </div>
 </Layout>

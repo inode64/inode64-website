@@ -53,6 +53,9 @@ también compila, pero esos datos quedan vacíos:
 | `PUBLIC_CONTACT_ENDPOINT`              | Destino del formulario; por defecto, `/contact/send.php`                           |
 | `WEBSITE_URL`                          | Dirección del canal RSS; por defecto, `site` de `astro.config.mjs`                 |
 
+El contenedor de Google Tag Manager no tiene etiquetas y la web no pide consentimiento. Antes de añadir una etiqueta de
+análisis o de publicidad, hay que pedirlo en el aviso de cookies y actualizar `/cookies/` y `/privacy/`.
+
 ### 2.2. Extensiones útiles para VS Code
 
 - Tailwind CSS IntelliSense
