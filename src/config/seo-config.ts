@@ -1,4 +1,4 @@
-import inodeImage from "../assets/images/og/inode64.webp";
+import inodeImage from "@/assets/images/og/inode64.webp";
 
 export const logoInode = inodeImage.src;
 

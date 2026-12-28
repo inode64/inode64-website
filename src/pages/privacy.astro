@@ -2,6 +2,7 @@
 import Layout from "@/layouts/Layout.astro";
 import { seoConfig } from "@/config/seo-config";
 import ObfuscatedContact from "@/components/ObfuscatedContact.astro";
+import LegalContent from "@/components/ui/LegalContent.astro";
 import PageContainer from "@/components/ui/PageContainer.astro";
 import PageHeader from "@/components/ui/PageHeader.astro";
 
@@ -11,7 +12,7 @@ const SITE = import.meta.env.SITE;
 <Layout {...seoConfig.privacy}>
   <PageContainer>
     <PageHeader title="Política de privacidad" />
-    <div class="mx-auto mt-10 max-w-2xl border-t border-gray-200 pt-10 sm:mt-16 sm:pt-16 lg:mx-auto lg:max-w-5xl">
+    <LegalContent>
       <h2 class="text-2xl font-semibold text-gray-900">1. Responsable del tratamiento</h2>
       <p class="mt-4 text-gray-700">
         El responsable de los datos personales que se recogen en {SITE} es Fco. Javier Félix Belmonte (INODE64
@@ -122,6 +123,6 @@ const SITE = import.meta.env.SITE;
 
       <p class="mt-8 text-gray-700">Alojamiento de la página Web: OVH, 140, quai Sartel, 59 000 ROUBAIX, Francia.</p>
       <p class="mt-4 text-gray-700">Última actualización: 28 de diciembre de 2026.</p>
-    </div>
+    </LegalContent>
   </PageContainer>
 </Layout>

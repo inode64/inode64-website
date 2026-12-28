@@ -1,7 +1,7 @@
 ---
 import { getPublishedPosts } from "@/utils/blog";
-import TypedBlogPost from "../blog/TypedBlogPost.astro";
-import Button from "../ui/Button.astro";
+import TypedBlogPost from "@/components/blog/TypedBlogPost.astro";
+import Button from "@/components/ui/Button.astro";
 
 const blogPosts = (await getPublishedPosts()).slice(0, 3);
 ---

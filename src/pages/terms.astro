@@ -3,6 +3,7 @@ import Layout from "@/layouts/Layout.astro";
 import { seoConfig } from "@/config/seo-config";
 
 import ObfuscatedContact from "@/components/ObfuscatedContact.astro";
+import LegalContent from "@/components/ui/LegalContent.astro";
 import PageContainer from "@/components/ui/PageContainer.astro";
 import PageHeader from "@/components/ui/PageHeader.astro";
 
@@ -12,7 +13,7 @@ const SITE = import.meta.env.SITE;
 <Layout {...seoConfig.terms}>
   <PageContainer>
     <PageHeader title="Términos y condiciones" />
-    <div class="mx-auto mt-10 max-w-2xl border-t border-gray-200 pt-10 sm:mt-16 sm:pt-16 lg:mx-auto lg:max-w-5xl">
+    <LegalContent>
       <h2>Aviso legal</h2>
 
       <h3>Condiciones de uso de esta web</h3>
@@ -331,6 +332,6 @@ const SITE = import.meta.env.SITE;
         <a class="underline" href="/privacy/">política de privacidad</a> y el uso de cookies, en la
         <a class="underline" href="/cookies/">política de cookies</a>.
       </p>
-    </div>
+    </LegalContent>
   </PageContainer>
 </Layout>

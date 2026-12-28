@@ -2,6 +2,7 @@
 import Layout from "@/layouts/Layout.astro";
 import { seoConfig } from "@/config/seo-config";
 import ObfuscatedContact from "@/components/ObfuscatedContact.astro";
+import LegalContent from "@/components/ui/LegalContent.astro";
 import PageContainer from "@/components/ui/PageContainer.astro";
 import PageHeader from "@/components/ui/PageHeader.astro";
 import { absoluteUrl } from "@/utils/url";
@@ -12,7 +13,7 @@ const contactUrl = absoluteUrl("/contact/");
 <Layout {...seoConfig.cookies}>
   <PageContainer>
     <PageHeader title="Política de Cookies" />
-    <div class="mx-auto mt-10 max-w-2xl border-t border-gray-200 pt-10 sm:mt-16 sm:pt-16 lg:mx-auto lg:max-w-5xl">
+    <LegalContent>
       <p>
         La página web de INODE64 <strong>no utiliza cookies propias</strong>, ni cookies de análisis o de publicidad.
         Solo utiliza cookies técnicas de un tercero, hCaptcha, que protege el formulario de contacto de los envíos
@@ -117,6 +118,6 @@ const contactUrl = absoluteUrl("/contact/");
         <li>Por correo postal: {import.meta.env.PUBLIC_ADDRESS}</li>
       </ul>
       <p>Última actualización: 28 de diciembre de 2026.</p>
-    </div>
+    </LegalContent>
   </PageContainer>
 </Layout>

@@ -1,16 +1,14 @@
 ---
-import Layout from "../../layouts/Layout.astro";
-import { seoConfig } from "@/config/seo-config.ts";
-import Button from "../../components/ui/Button.astro";
-import ObfuscatedContact from "../../components/ObfuscatedContact.astro";
+import Layout from "@/layouts/Layout.astro";
+import { seoConfig } from "@/config/seo-config";
+import Button from "@/components/ui/Button.astro";
+import FormField from "@/components/ui/FormField.astro";
+import ObfuscatedContact from "@/components/ObfuscatedContact.astro";
 import PageContainer from "@/components/ui/PageContainer.astro";
 
 const contactEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT || "/contact/send.php";
 const hCaptchaSiteKey = import.meta.env.PUBLIC_HCAPTCHA_SITEKEY || "";
 const contactEmail = import.meta.env.SENDER_CONTACT_EMAIL || "";
-const labelClass = "block mb-2 text-sm text-gray-600";
-const inputClass =
-  "w-full px-3 py-2 placeholder-gray-500 border-2 border-gray-200 rounded-md focus:outline-none focus:ring focus:ring-indigo-100 focus:border-indigo-300 bg-white transition-colors duration-200";
 ---
 
 <Layout {...seoConfig.contact}>
@@ -26,78 +24,58 @@ const inputClass =
       <input type="hidden" name="botcheck" value="" />
 
       <div class="flex flex-col md:flex-row md:space-x-4 mb-2 space-y-4 md:space-y-0">
-        <div class="w-full md:w-1/2">
-          <label for="first_name" class={labelClass}> Nombre </label>
-          <input
-            type="text"
-            name="nombre"
-            id="first_name"
-            maxlength="100"
-            placeholder="Nombre"
-            required
-            class={inputClass}
-          />
-          <div class="empty-feedback invalid-feedback text-red-700 text-sm mt-1">Por favor, indique su nombre.</div>
-        </div>
-        <div class="w-full md:w-1/2">
-          <label for="surname" class={labelClass}> Apellidos </label>
-          <input
-            type="text"
-            name="apellidos"
-            id="surname"
-            maxlength="150"
-            placeholder="Apellidos"
-            required
-            class={inputClass}
-          />
-          <div class="empty-feedback invalid-feedback text-red-700 text-sm mt-1">Por favor, indique sus apellidos.</div>
-        </div>
+        <FormField
+          id="first_name"
+          name="nombre"
+          label="Nombre"
+          maxlength={100}
+          placeholder="Nombre"
+          emptyError="Por favor, indique su nombre."
+          class="w-full md:w-1/2"
+        />
+        <FormField
+          id="surname"
+          name="apellidos"
+          label="Apellidos"
+          maxlength={150}
+          placeholder="Apellidos"
+          emptyError="Por favor, indique sus apellidos."
+          class="w-full md:w-1/2"
+        />
       </div>
 
       <div class="flex flex-col md:flex-row md:space-x-4 mb-6 space-y-4 md:space-y-0">
-        <div class="w-full md:w-1/2">
-          <label for="email" class={labelClass}> Correo electrónico </label>
-          <input
-            type="email"
-            name="email"
-            id="email"
-            maxlength="254"
-            placeholder="tu@empresa.com"
-            required
-            class={inputClass}
-          />
-          <div class="empty-feedback text-red-700 text-sm mt-1">Por favor, indique su correo electrónico.</div>
-          <div class="invalid-feedback text-red-700 text-sm mt-1">Por favor, indique un correo electrónico válido.</div>
-        </div>
-
-        <div class="w-full md:w-1/2">
-          <label for="phone" class={labelClass}> Teléfono </label>
-          <input
-            type="text"
-            name="phone"
-            id="phone"
-            maxlength="50"
-            placeholder="123 456 789"
-            required
-            class={inputClass}
-          />
-          <div class="empty-feedback invalid-feedback text-red-700 text-sm mt-1">
-            Por favor, indique su número de teléfono.
-          </div>
-        </div>
+        <FormField
+          id="email"
+          name="email"
+          label="Correo electrónico"
+          type="email"
+          maxlength={254}
+          placeholder="tu@empresa.com"
+          emptyError="Por favor, indique su correo electrónico."
+          invalidError="Por favor, indique un correo electrónico válido."
+          class="w-full md:w-1/2"
+        />
+        <FormField
+          id="phone"
+          name="phone"
+          label="Teléfono"
+          maxlength={50}
+          placeholder="123 456 789"
+          emptyError="Por favor, indique su número de teléfono."
+          class="w-full md:w-1/2"
+        />
       </div>
       <div class="mb-6">
-        <label for="message" class={labelClass}> Mensaje </label>
-        <textarea
-          rows="5"
-          name="mensaje"
+        <FormField
           id="message"
-          maxlength="5000"
+          name="mensaje"
+          label="Mensaje"
+          type="textarea"
+          maxlength={5000}
           placeholder="Escriba su mensaje"
-          class={inputClass}
-          required
-        ></textarea>
-        <div class="empty-feedback invalid-feedback text-red-700 text-sm mt-1">Por favor, escriba su mensaje.</div>
+          emptyError="Por favor, escriba su mensaje."
+        />
         <div class="mt-2 flex gap-x-4 sm:col-span-2">
           <div class="flex h-6 items-center">
             <label class="relative inline-block w-10 h-6 cursor-pointer" id="privacy-switch-label">
@@ -145,23 +123,12 @@ const inputClass =
 </Layout>
 
 <style>
-  .invalid-feedback,
-  .empty-feedback,
   #privacy-error {
     display: none;
   }
 
-  .was-validated :placeholder-shown:invalid ~ .empty-feedback {
-    display: block;
-  }
-
-  .was-validated :not(:placeholder-shown):invalid ~ .invalid-feedback,
   .was-validated:has(#privacy-policy-checkbox:invalid) #privacy-error {
     display: block;
-  }
-
-  .was-validated :invalid {
-    border-color: #dc3545;
   }
 </style>
 

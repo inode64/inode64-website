@@ -1,10 +1,10 @@
 ---
 import { ClientRouter } from "astro:transitions";
-import "../styles/global.css";
+import "@/styles/global.css";
 import { logoInode, seoConfig } from "@/config/seo-config";
 import { siteConfig } from "@/config/site-config";
 import { absoluteUrl, organizationId, websiteId } from "@/utils/url";
-import favicon from "../assets/favicon.png";
+import favicon from "@/assets/favicon.png";
 
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
@@ -17,7 +17,6 @@ interface Props {
   image?: string | ImageMetadata;
   description?: string;
   robots?: string;
-  canonicalUrl?: string;
   ogType?: string;
   author?: string;
   publishedTime?: string;
@@ -32,7 +31,6 @@ const {
   description = seoConfig.home.description,
   image = logoInode,
   robots = "index, follow",
-  canonicalUrl,
   ogType = "website",
   author = "INODE64",
   publishedTime,
@@ -40,7 +38,7 @@ const {
   structuredData = [],
 } = Astro.props;
 
-const canonicalHref = canonicalUrl ?? Astro.url.href;
+const canonicalHref = Astro.url.href;
 const ogImage: Pick<ImageMetadata, "src"> & Partial<ImageMetadata> = typeof image === "string" ? { src: image } : image;
 const ogImageUrl = absoluteUrl(ogImage.src);
 
@@ -121,9 +119,15 @@ const structuredDataJson = JSON.stringify({
     <meta name="twitter:creator" content={siteConfig.twitterHandle} />
     <meta name="twitter:image" content={ogImageUrl} />
 
-    {ogType === "article" && publishedTime && <meta property="article:published_time" content={publishedTime} />}
-    {ogType === "article" && author && <meta property="article:author" content={author} />}
-    {ogType === "article" && articleTags.map((tag) => <meta property="article:tag" content={tag} />)}
+    {ogType === "article" && (
+      <>
+        <meta property="article:published_time" content={publishedTime} />
+        <meta property="article:author" content={author} />
+        {articleTags.map((tag) => (
+          <meta property="article:tag" content={tag} />
+        ))}
+      </>
+    )}
 
     <GoogleTagManager id={import.meta.env.GTAG_NUMBER} />
 

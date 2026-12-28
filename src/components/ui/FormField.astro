@@ -1,0 +1,58 @@
+---
+interface Props {
+  id: string;
+  name: string;
+  label: string;
+  type?: "text" | "email" | "textarea";
+  maxlength: number;
+  placeholder: string;
+  emptyError: string;
+  invalidError?: string;
+  class?: string;
+}
+
+const {
+  id,
+  name,
+  label,
+  type = "text",
+  maxlength,
+  placeholder,
+  emptyError,
+  invalidError,
+  class: className,
+} = Astro.props;
+const errorClass = "text-red-700 text-sm mt-1";
+const control = {
+  id,
+  name,
+  maxlength,
+  placeholder,
+  required: true,
+  class:
+    "w-full px-3 py-2 placeholder-gray-500 border-2 border-gray-200 rounded-md focus:outline-none focus:ring focus:ring-indigo-100 focus:border-indigo-300 bg-white transition-colors duration-200",
+};
+---
+
+<div class={className}>
+  <label for={id} class="block mb-2 text-sm text-gray-600">{label}</label>
+  {type === "textarea" ? <textarea rows="5" {...control}></textarea> : <input type={type} {...control} />}
+  <div class={`empty-feedback ${errorClass}`}>{emptyError}</div>
+  {invalidError && <div class={`invalid-feedback ${errorClass}`}>{invalidError}</div>}
+</div>
+
+<style>
+  .empty-feedback,
+  .invalid-feedback {
+    display: none;
+  }
+
+  :global(.was-validated) :placeholder-shown:invalid ~ .empty-feedback,
+  :global(.was-validated) :not(:placeholder-shown):invalid ~ .invalid-feedback {
+    display: block;
+  }
+
+  :global(.was-validated) :invalid {
+    border-color: #dc3545;
+  }
+</style>

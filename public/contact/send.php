@@ -45,9 +45,14 @@ function respond(int $status, string $message, bool $success = false): never
     exit;
 }
 
-function unavailable(string $reason): never
+function log_failure(string $reason): void
 {
     error_log('inode64 contact form: ' . $reason);
+}
+
+function unavailable(string $reason): never
+{
+    log_failure($reason);
     respond(503, 'El formulario no está disponible temporalmente.');
 }
 
@@ -97,7 +102,7 @@ function verify_hcaptcha(string $secret, string $sitekey, string $response, stri
         return true;
     }
 
-    error_log('inode64 contact form: hCaptcha rejected the token: ' . implode(', ', $result['error-codes'] ?? []));
+    log_failure('hCaptcha rejected the token: ' . implode(', ', $result['error-codes'] ?? []));
 
     return false;
 }
@@ -287,7 +292,7 @@ try {
 
     $mailer->send($message);
 } catch (Throwable $exception) {
-    error_log('inode64 contact form: ' . $exception->getMessage());
+    log_failure($exception->getMessage());
     respond(500, 'No se pudo enviar el mensaje. Inténtelo de nuevo más tarde.');
 }
 
