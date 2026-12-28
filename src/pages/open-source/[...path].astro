@@ -66,13 +66,7 @@ const schema = project
 >
   <div class="mx-auto max-w-6xl px-6 pb-24 pt-28 sm:px-10">
     <div class="flex items-center justify-between gap-4 border-b border-gray-200 pb-4 font-semibold text-red-800">
-      {project ? (
-        <a href={home} class="hover:underline">
-          ← {heading}
-        </a>
-      ) : (
-        <span>INODE64 / Open Source</span>
-      )}
+      {project ? <a href={home} class="hover:underline"> ← {heading} </a> : <span>INODE64 / Open Source</span>}
       <a href={(en ? root : root + "en/") + suffix} lang={en ? "es" : "en"} class="underline underline-offset-4">
         {en ? "Español" : "English"}
       </a>
@@ -89,11 +83,12 @@ const schema = project
           <a class="underline underline-offset-4" href={repo + "#" + project.guide}>
             {en ? "Read the guide" : "Ver guía"}
           </a>
-          {project.repo === "ui-spec" && (
-            <a class="underline underline-offset-4" href="https://inode64.github.io/ui-spec/demo/">
-              {en ? "Try the demo" : "Probar demo"}
-            </a>
-          )}
+          {project.repo === "ui-spec" && <a
+            class="underline underline-offset-4"
+            href="https://inode64.github.io/ui-spec/demo/"
+          >
+            {en ? "Try the demo" : "Probar demo"}
+          </a>}
         </div>
         <h2 class="text-2xl">{en ? "First steps" : "Primeros pasos"}</h2>
         <p class="text-lg text-gray-700">{project[lang].example}</p>
@@ -140,31 +135,29 @@ const schema = project
           <Image src={illustration} width={1100} format="webp" alt="" loading="eager" />
         </div>
         <ul class="grid gap-x-9 sm:grid-cols-2 lg:grid-cols-3">
-          {projects.map((item) => (
-            <li class="border-t border-gray-300">
-              <a class="group block h-full py-7" href={home + item.slug + "/"}>
-                <div class="flex items-center gap-3 font-mono text-sm text-gray-600">
-                  <svg
-                    class="size-8 text-red-800"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.7"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d={item.icon} />
-                  </svg>
-                  {item.tech}
-                </div>
-                <h2 class="text-xl group-hover:text-red-800 group-hover:underline">
-                  {item.name} <span aria-hidden="true">→</span>
-                </h2>
-                <p class="text-gray-700">{item[lang].summary}</p>
-              </a>
-            </li>
-          ))}
+          {projects.map((item) => <li class="border-t border-gray-300">
+            <a class="group block h-full py-7" href={home + item.slug + "/"}>
+              <div class="flex items-center gap-3 font-mono text-sm text-gray-600">
+                <svg
+                  class="size-8 text-red-800"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d={item.icon} />
+                </svg>
+                {item.tech}
+              </div>
+              <h2 class="text-xl group-hover:text-red-800 group-hover:underline">
+                {item.name} <span aria-hidden="true">→</span>
+              </h2>
+              <p class="text-gray-700">{item[lang].summary}</p>
+            </a>
+          </li>)}
         </ul>
       </>
     )}

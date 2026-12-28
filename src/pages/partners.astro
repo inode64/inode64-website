@@ -20,32 +20,25 @@ import PageHeader from "@/components/ui/PageHeader.astro";
     </PageHeader>
     <div class="mx-auto mt-5 grid max-w-2xl grid-cols-1 gap-x-25 gap-y-16 pt-3 lg:mx-auto lg:max-w-4xl">
       <ul role="list" class="divide-y divide-gray-100">
-        {partners.map((partner) => (
-          <li class="flex flex-col sm:flex-row justify-between gap-x-6 py-5 mb-5">
-            <div class="flex flex-col sm:flex-row min-w-0 gap-x-4 items-center sm:items-start">
-              <Image
-                src={partnerImages[partner.image]}
-                format="webp"
-                class="size-29 border border-gray-200/25 shadow flex-none rounded-full bg-gray-50"
-                loading="lazy"
-                alt={partner.name}
-              />
-              <div class="min-w-0 flex-auto text-center sm:text-left">
-                <p class="text-2xl font-semibold text-gray-900">{partner.name}</p>
-                <p class="mt-3 text-sm/6 text-gray-500">{partner.description}</p>
-                <a
-                  href={partner.url}
-                  class="group mt-4 inline-flex items-center gap-1 text-sm font-medium text-red-800"
-                >
-                  Ir al sitio web
-                  <span aria-hidden="true" class="block transition-all group-hover:ms-0.5 rtl:rotate-180">
-                    &rarr;
-                  </span>
-                </a>
-              </div>
+        {partners.map((partner) => <li class="flex flex-col sm:flex-row justify-between gap-x-6 py-5 mb-5">
+          <div class="flex flex-col sm:flex-row min-w-0 gap-x-4 items-center sm:items-start">
+            <Image
+              src={partnerImages[partner.image]}
+              format="webp"
+              class="size-29 border border-gray-200/25 shadow flex-none rounded-full bg-gray-50"
+              loading="lazy"
+              alt={partner.name}
+            />
+            <div class="min-w-0 flex-auto text-center sm:text-left">
+              <p class="text-2xl font-semibold text-gray-900">{partner.name}</p>
+              <p class="mt-3 text-sm/6 text-gray-500">{partner.description}</p>
+              <a href={partner.url} class="group mt-4 inline-flex items-center gap-1 text-sm font-medium text-red-800">
+                Ir al sitio web
+                <span aria-hidden="true" class="block transition-all group-hover:ms-0.5 rtl:rotate-180"> &rarr; </span>
+              </a>
             </div>
-          </li>
-        ))}
+          </div>
+        </li>)}
       </ul>
     </div>
   </div>

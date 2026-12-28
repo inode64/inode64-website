@@ -31,9 +31,7 @@ const inputClass =
 
       <div class="flex flex-col md:flex-row md:space-x-4 mb-2 space-y-4 md:space-y-0">
         <div class="w-full md:w-1/2">
-          <label for="first_name" class={labelClass}>
-            Nombre
-          </label>
+          <label for="first_name" class={labelClass}> Nombre </label>
           <input
             type="text"
             name="nombre"
@@ -46,9 +44,7 @@ const inputClass =
           <div class="empty-feedback invalid-feedback text-red-400 text-sm mt-1">Por favor, indique su nombre.</div>
         </div>
         <div class="w-full md:w-1/2">
-          <label for="surname" class={labelClass}>
-            Apellidos
-          </label>
+          <label for="surname" class={labelClass}> Apellidos </label>
           <input
             type="text"
             name="apellidos"
@@ -64,9 +60,7 @@ const inputClass =
 
       <div class="flex flex-col md:flex-row md:space-x-4 mb-6 space-y-4 md:space-y-0">
         <div class="w-full md:w-1/2">
-          <label for="email" class={labelClass}>
-            Correo electrónico
-          </label>
+          <label for="email" class={labelClass}> Correo electrónico </label>
           <input
             type="email"
             name="email"
@@ -81,9 +75,7 @@ const inputClass =
         </div>
 
         <div class="w-full md:w-1/2">
-          <label for="phone" class={labelClass}>
-            Teléfono
-          </label>
+          <label for="phone" class={labelClass}> Teléfono </label>
           <input
             type="text"
             name="phone"
@@ -99,9 +91,7 @@ const inputClass =
         </div>
       </div>
       <div class="mb-6">
-        <label for="message" class={labelClass}>
-          Mensaje
-        </label>
+        <label for="message" class={labelClass}> Mensaje </label>
         <textarea
           rows="5"
           name="mensaje"
@@ -126,15 +116,17 @@ const inputClass =
                 aria-describedby="privacy-description privacy-error"
                 required
               />
-              <span class="absolute left-0 top-0 h-6 w-10 rounded-full bg-gray-200 transition-colors duration-200 peer-checked:bg-red-800"></span>
-              <span class="absolute left-0 top-0 h-6 w-6 rounded-full bg-white ring-1 shadow-xs ring-gray-900/5 transform transition-transform duration-200 translate-x-0 peer-checked:translate-x-4"></span>
+              <span
+                class="absolute left-0 top-0 h-6 w-10 rounded-full bg-gray-200 transition-colors duration-200 peer-checked:bg-red-800"
+              ></span>
+              <span
+                class="absolute left-0 top-0 h-6 w-6 rounded-full bg-white ring-1 shadow-xs ring-gray-900/5 transform transition-transform duration-200 translate-x-0 peer-checked:translate-x-4"
+              ></span>
             </label>
           </div>
           <p class="text-sm/6 text-gray-600" id="privacy-description">
             Al seleccionar esto, acepta nuestra
-            <a href="/privacy" class="font-semibold text-red-800">
-              política&nbsp;de&nbsp;privacidad
-            </a>
+            <a href="/privacy" class="font-semibold text-red-800"> política&nbsp;de&nbsp;privacidad </a>
             .
           </p>
         </div>

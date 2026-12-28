@@ -31,9 +31,7 @@ import PageHeader from "@/components/ui/PageHeader.astro";
 
       <h2>Tipos de Cookies</h2>
       <ul>
-        <li>
-          <strong>Cookies necesarias:</strong> imprescindibles para el funcionamiento básico del sitio web.
-        </li>
+        <li><strong>Cookies necesarias:</strong> imprescindibles para el funcionamiento básico del sitio web.</li>
         <li>
           <strong>Cookies de funcionalidad:</strong> permiten recordar preferencias como el idioma o la ubicación.
         </li>
@@ -66,18 +64,12 @@ import PageHeader from "@/components/ui/PageHeader.astro";
         contactarnos:
       </p>
       <ul>
+        <li>Por correo electrónico: <ObfuscatedContact value={import.meta.env.SENDER_CONTACT_EMAIL} type="email" /></li>
         <li>
-          Por correo electrónico: <ObfuscatedContact value={import.meta.env.SENDER_CONTACT_EMAIL} type="email" />
+          Visitando:
+          <a href={new URL("/contact", Astro.site)} target="_blank">{new URL("/contact", Astro.site)}</a>
         </li>
-        <li>
-          Visitando:{" "}
-          <a href={new URL("/contact", Astro.site)} target="_blank">
-            {new URL("/contact", Astro.site)}
-          </a>
-        </li>
-        <li>
-          Por teléfono: <ObfuscatedContact value={import.meta.env.PHONE_NUMBER} type="phone" />
-        </li>
+        <li>Por teléfono: <ObfuscatedContact value={import.meta.env.PHONE_NUMBER} type="phone" /></li>
         <li>Por correo postal: {import.meta.env.PUBLIC_ADDRESS}</li>
       </ul>
     </div>

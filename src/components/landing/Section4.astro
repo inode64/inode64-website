@@ -22,20 +22,20 @@ const logoSizes: Record<string, string> = {
         enorgullece presentar algunos de los nombres que han elegido nuestro compromiso y resultados.
       </p>
     </div>
-    <div class="mx-auto mt-10 grid max-w-lg grid-cols-3 items-center gap-x-8 gap-y-10 sm:max-w-xl sm:grid-cols-5 sm:gap-x-1 lg:mx-0 lg:max-w-none lg:grid-cols-5">
+    <div
+      class="mx-auto mt-10 grid max-w-lg grid-cols-3 items-center gap-x-8 gap-y-10 sm:max-w-xl sm:grid-cols-5 sm:gap-x-1 lg:mx-0 lg:max-w-none lg:grid-cols-5"
+    >
       {clients.map(({ name, logo, url }) => {
         const Wrapper = url ? "a" : "div";
-        return (
-          <Wrapper href={url}>
-            <Image
-              src={clientLogos[logo]}
-              format="webp"
-              class={`${logoSizes[logo] ?? "h-28 max-h-30"} mx-auto col-span-2 w-full object-contain lg:col-span-1`}
-              loading="lazy"
-              alt={name}
-            />
-          </Wrapper>
-        );
+        return <Wrapper href={url}>
+          <Image
+            src={clientLogos[logo]}
+            format="webp"
+            class={`${logoSizes[logo] ?? "h-28 max-h-30"} mx-auto col-span-2 w-full object-contain lg:col-span-1`}
+            loading="lazy"
+            alt={name}
+          />
+        </Wrapper>;
       })}
     </div>
   </div>

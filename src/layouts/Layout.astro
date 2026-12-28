@@ -140,9 +140,8 @@ const structuredDataJson = JSON.stringify({
     <a
       href="#main-content"
       class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-red-600 text-white px-4 py-2 rounded z-50"
+      >{lang === "en" ? "Skip to content" : "Saltar al contenido principal"}</a
     >
-      {lang === "en" ? "Skip to content" : "Saltar al contenido principal"}
-    </a>
     <Header />
     <main id="main-content" tabindex="-1">
       <slot />
@@ -162,14 +161,10 @@ const structuredDataJson = JSON.stringify({
     >
       <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between">
         <div class="text-sm mb-4 sm:mb-0 sm:mr-4">
-          <p id="cookie-consent-title" class="sr-only">
-            Aviso de cookies
-          </p>
+          <p id="cookie-consent-title" class="sr-only">Aviso de cookies</p>
           <p id="cookie-consent-text">
             Utilizamos cookies para mejorar tu experiencia. Al continuar navegando, aceptas nuestro uso de cookies.
-            <a href="/cookies" class="underline hover:no-underline">
-              Más información
-            </a>
+            <a href="/cookies" class="underline hover:no-underline">Más información</a>
           </p>
         </div>
         <button id="accept-cookies" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded text-sm">

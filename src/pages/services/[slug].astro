@@ -44,9 +44,7 @@ const serviceSchema = {
             <p class="mt-4 text-lg text-gray-700">{longDescription}</p>
 
             <ul class="mt-6 list-disc list-inside space-y-2 text-gray-600">
-              {details.map((detail) => (
-                <li>{detail}</li>
-              ))}
+              {details.map((detail) => <li>{detail}</li>)}
             </ul>
 
             <div class="mt-8">
@@ -57,11 +55,11 @@ const serviceSchema = {
             </div>
 
             <div class="mt-6 flex flex-wrap gap-2">
-              {keywords.map((keyword) => (
-                <span class="inline-block rounded-full bg-gray-200 px-3 py-1 text-xs font-medium text-gray-700">
-                  #{keyword}
-                </span>
-              ))}
+              {keywords.map((keyword) => <span
+                class="inline-block rounded-full bg-gray-200 px-3 py-1 text-xs font-medium text-gray-700"
+              >
+                #{keyword}
+              </span>)}
             </div>
           </div>
 

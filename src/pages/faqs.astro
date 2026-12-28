@@ -18,24 +18,24 @@ import PageHeader from "@/components/ui/PageHeader.astro";
     </PageHeader>
     <div class="mx-auto mt-5 pt-6 sm:pt-10 lg:mx-auto lg:max-w-5xl">
       <div class="space-y-4">
-        {faqs.map((faq) => (
-          <details class="group [&_summary::-webkit-details-marker]:hidden">
-            <summary class="flex cursor-pointer items-center justify-between gap-1.5 rounded-lg bg-gray-50 p-4 text-gray-900">
-              <h2 class="font-medium">{faq.question}</h2>
-              <svg
-                class="size-5 shrink-0 shadow-sm transition duration-300 group-open:-rotate-180"
-                xmlns="https://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-              </svg>
-            </summary>
+        {faqs.map((faq) => <details class="group [&_summary::-webkit-details-marker]:hidden">
+          <summary
+            class="flex cursor-pointer items-center justify-between gap-1.5 rounded-lg bg-gray-50 p-4 text-gray-900"
+          >
+            <h2 class="font-medium">{faq.question}</h2>
+            <svg
+              class="size-5 shrink-0 shadow-sm transition duration-300 group-open:-rotate-180"
+              xmlns="https://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
 
-            <p class="mt-4 px-4 leading-relaxed text-gray-700">{faq.answer}</p>
-          </details>
-        ))}
+          <p class="mt-4 px-4 leading-relaxed text-gray-700">{faq.answer}</p>
+        </details>)}
       </div>
     </div>
   </div>

@@ -106,9 +106,10 @@ const articleSchema = {
 
       <div class="mt-8">
         <div class="flex flex-wrap gap-2">
-          {frontmatter.tags.map((tag) => (
-            <span class="inline-block bg-gray-200 text-gray-700 text-xs px-3 py-1 rounded-full">{tag}</span>
-          ))}
+          {frontmatter.tags.map((tag) => <span
+            class="inline-block bg-gray-200 text-gray-700 text-xs px-3 py-1 rounded-full"
+            >{tag}</span
+          >)}
         </div>
       </div>
 
