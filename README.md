@@ -227,6 +227,12 @@ Desplegado en los propios servidores de INODE64, con las siguientes característ
 
 ---
 
+## Licencia
+
+El código se distribuye bajo la GNU General Public License, versión 3 o cualquier versión posterior (`GPL-3.0-or-later`). El texto completo está en [LICENSE](LICENSE).
+
+---
+
 ## Conclusión
 
 Esta guía proporciona los conocimientos necesarios para gestionar y mantener su sitio web de forma autónoma. Gracias a la estructura clara, el uso de Astro y Tailwind CSS, y una arquitectura centrada en la modularidad y el contenido externo, el proyecto es fácilmente escalable y adaptable a futuras necesidades.

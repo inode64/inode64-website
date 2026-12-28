@@ -2,6 +2,7 @@
   "name": "inode64-astro",
   "description": "INODE64 Astro project. A website to explore technological solutions.",
   "homepage": "https://inode64.com",
+  "license": "GPL-3.0-or-later",
   "repository": {
     "type": "git",
     "url": "https://github.com/inode64/inode64-website"
