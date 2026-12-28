@@ -15,7 +15,7 @@ dispositivos específicos.
 
 ## Objetivo de accesibilidad
 
-El trabajo se ha enfocado en alinearnos con los criterios de accesibilidad mas importantes, con especial atención a la
+El trabajo se ha enfocado en alinearnos con los criterios de accesibilidad más importantes, con especial atención a la
 navegación por teclado, la estructura semántica y la legibilidad del contenido.
 
 ## Mejoras aplicadas
@@ -30,7 +30,7 @@ navegación por teclado, la estructura semántica y la legibilidad del contenido
 
 ## Beneficios para usuarios y SEO
 
-Una web accesible mejora la experiencia de todas las personas, reduce fricciones y tambien aporta claridad a buscadores
+Una web accesible mejora la experiencia de todas las personas, reduce fricciones y también aporta claridad a buscadores
 al estructurar mejor el contenido.
 
 ## Seguimiento continuo

@@ -5,7 +5,7 @@ export async function GET() {
   const visiblePosts = await getPublishedPosts();
 
   return rss({
-    title: "Inode64's Blog",
+    title: "Blog de INODE64",
     description: "Últimos artículos y noticias",
     site: import.meta.env.WEBSITE_URL || import.meta.env.SITE,
     items: visiblePosts.map((post) => ({

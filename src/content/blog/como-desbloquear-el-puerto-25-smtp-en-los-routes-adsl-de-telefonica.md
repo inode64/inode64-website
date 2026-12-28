@@ -1,5 +1,5 @@
 ---
-title: Como desbloquear el puerto 25 en los routers ADSL de telefónica
+title: Cómo desbloquear el puerto 25 en los routers ADSL de Telefónica
 date: 2010-09-18
 description: Aprende cómo desbloquear el puerto 25 (SMTP) en los routers ADSL de Telefónica con esta guía paso a paso para resolver problemas de envío de correos electrónicos.
 author: Francisco Javier Félix Belmonte

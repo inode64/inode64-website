@@ -1,5 +1,5 @@
 ---
-title: Reportaje de INODE64 en el Periódico mediterráneo
+title: Reportaje de INODE64 en el Periódico Mediterráneo
 date: 2008-01-23
 description: Un análisis del artículo destacado en el periódico Mediterráneo, que resalta cómo empresarios de Castellón prosperan a pesar de la crisis económica.
 author: Francisco Javier Félix Belmonte

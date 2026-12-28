@@ -1,5 +1,5 @@
 ---
-title: Como es atacado un sistema Joomla (2º Parte)
+title: Cómo es atacado un sistema Joomla (2ª Parte)
 date: 2012-06-18
 description: Descubre cómo los atacantes comprometen sitios Joomla, los métodos utilizados para modificar archivos críticos y cómo proteger tu sitio eliminando código malicioso y reforzando la seguridad.
 author: Francisco Javier Félix Belmonte
@@ -10,7 +10,7 @@ isDraft: false
 ---
 
 Si en la [1º parte](/blog/como-es-atacado-un-joomla/) explicamos cuáles son los métodos de ataque de un **CMS** tipo Joomla o
-Wordpress, ahora comentaremos de qué forma es modificado el Joomla y cómo podemos limpiarlo.
+WordPress, ahora comentaremos de qué forma es modificado el Joomla y cómo podemos limpiarlo.
 
 Normalmente, los ficheros que se modifican primero son `index.php`, pero en Joomla también son modificados:
 

@@ -30,7 +30,7 @@ aportarán nuevos conocimientos, experiencias en un campo tan actual y relevante
 - Servidor de _Minecraft_
 - Optimización **SEO** de la web y campaña de marketing en Internet
 - Caché y proxy de _Internet_
-- Sistema wifi para 150 conexiones simultáneas, implementado con el sistema [UNIFi](https://www.ubnt.com/unifi)
+- Sistema wifi para 150 conexiones simultáneas, implementado con el sistema [UniFi](https://www.ubnt.com/unifi)
   de [Ubiquiti](https://www.ubnt.com)
 
 Os animamos a participar en este importante evento, [inscríbase ya](https://www.vilanetcon.org/inscripcion).

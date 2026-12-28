@@ -1,5 +1,5 @@
 ---
-title: Script de actualización de seguridad critica Joomla 1.5.26
+title: Script de actualización de seguridad crítica Joomla 1.5.26
 date: 2013-08-04
 description: Descubre cómo solucionar un grave problema de seguridad en Joomla 1.5.26 con un script diseñado para proteger tus servidores y mantener tus sitios seguros.
 author: Francisco Javier Félix Belmonte

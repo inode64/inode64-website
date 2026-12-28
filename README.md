@@ -5,7 +5,8 @@
 El catálogo de código abierto publica una ficha por proyecto en español e inglés.
 Para añadir una herramienta, edita [open-source.json](src/data/open-source.json), guarda su imagen
 de 1280 × 640 en `public/open-source/images/<slug>.png` y revisa `/open-source/` y `/open-source/en/`
-con `npm run dev`. El campo `guide` apunta a una sección del README en GitHub.
+con `npm run dev`. El campo `guide` apunta a una sección del README en GitHub e `icon` es el trazado (`d`) de un
+icono SVG de 24 × 24. `command`, la primera orden que se muestra, es opcional.
 
 ## 1. Introducción
 
@@ -43,15 +44,15 @@ npm ci
 Para mostrar los datos de contacto, copiar `.env.template` a `.env` y rellenar las variables de Astro. Sin `.env`, la web
 también compila, pero muestra «[dato no disponible]» en lugar del correo y el teléfono y no enlaza WhatsApp:
 
-| Variable                               | Uso                                                                                |
-| -------------------------------------- | ---------------------------------------------------------------------------------- |
-| `SENDER_CONTACT_EMAIL`, `PHONE_NUMBER` | Correo y teléfono del pie, los textos legales y la página de contacto              |
-| `PUBLIC_ADDRESS`                       | Dirección postal del pie y los textos legales                                      |
-| `WHATSAPP_NUMBER`                      | Número del enlace `https://wa.me/`, con prefijo internacional, sin `+` ni espacios |
-| `GTAG_NUMBER`                          | Contenedor de Google Tag Manager (`GTM-…`). Vacío o con otro formato, no se carga  |
-| `PUBLIC_HCAPTCHA_SITEKEY`              | Clave pública de hCaptcha (apartado 5.3)                                           |
-| `PUBLIC_CONTACT_ENDPOINT`              | Destino del formulario; por defecto, `/contact/send.php`                           |
-| `WEBSITE_URL`                          | Dirección del canal RSS; por defecto, `site` de `astro.config.mjs`                 |
+| Variable                               | Uso                                                                                                                |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `SENDER_CONTACT_EMAIL`, `PHONE_NUMBER` | Correo y teléfono del pie, los textos legales y la página de contacto                                              |
+| `PUBLIC_ADDRESS`                       | Dirección postal del pie y los textos legales                                                                      |
+| `WHATSAPP_NUMBER`                      | Número del enlace `https://wa.me/`, con prefijo internacional, sin `+` ni espacios                                 |
+| `GTAG_NUMBER`                          | Contenedor de Google Tag Manager (`GTM-…`). Vacío o con otro formato, no se carga ni se cita en los textos legales |
+| `PUBLIC_HCAPTCHA_SITEKEY`              | Clave pública de hCaptcha (apartado 5.3)                                                                           |
+| `PUBLIC_CONTACT_ENDPOINT`              | Destino del formulario; por defecto, `/contact/send.php`                                                           |
+| `WEBSITE_URL`                          | Dirección del canal RSS; por defecto, `site` de `astro.config.mjs`                                                 |
 
 El contenedor de Google Tag Manager no tiene etiquetas y la web no pide consentimiento. Antes de añadir una etiqueta de
 análisis o de publicidad, hay que pedirlo en el aviso de cookies y actualizar `/cookies/` y `/privacy/`.
@@ -80,7 +81,7 @@ Esto iniciará el servidor de desarrollo en `http://localhost:4321`
 ### 2.5. Estructura del proyecto
 
 ```text
-├── public/                   # Se publica sin cambios: favicon, .htaccess y formulario PHP
+├── public/                   # Se copia a la web: favicon, .htaccess, formulario PHP e imágenes con dirección fija
 ├── src/                      # Código fuente principal
 │   ├── assets/               # Imágenes e iconos que Astro optimiza
 │   ├── components/           # Componentes Astro reutilizables
@@ -129,7 +130,7 @@ Los campos `image`, `imageName`, `logo` y `screenshot` contienen el nombre, sin 
 Cada entrada es un archivo `.md` cuyo nombre forma la dirección: `por-que-gentoo.md` se publica en `/blog/por-que-gentoo/`. Para añadir una:
 
 1. Copiar `aa-plantilla.md` con el nombre definitivo.
-2. Guardar la portada en `src/assets/images/blog/post/`.
+2. Guardar la portada en `src/assets/images/blog/post/`. Al compilar se crea una copia en JPEG para las redes sociales. Si es un SVG con texto, esa copia usa las fuentes del equipo que compila.
 3. Rellenar los metadatos. Son obligatorios `title`, `date` (`AAAA-MM-DD`), `description`, `author`, `image` (nombre de la portada, sin extensión), `category` y `tags`.
 4. Escribir los apartados desde el segundo nivel (`##`): el título ya es el encabezado principal de la página.
 5. Quitar `isDraft: true` para publicarla. Los borradores no aparecen en la web.
@@ -177,7 +178,7 @@ El servidor valida campos, longitudes, aceptación de privacidad, honeypot, orig
 
 ### 5.3. Configuración y comprobaciones
 
-Configurar `PUBLIC_HCAPTCHA_SITEKEY` en `.env` antes de compilar. Registrar en hCaptcha los dominios que muestran el formulario. Sin sitekey, la interfaz muestra los medios alternativos de contacto y desactiva el envío.
+Configurar `PUBLIC_HCAPTCHA_SITEKEY` en `.env` antes de compilar. Registrar en hCaptcha los dominios que muestran el formulario. Sin sitekey, la interfaz muestra los medios alternativos de contacto y desactiva el envío. Sin JavaScript también queda desactivado y un aviso pide activarlo.
 
 Las variables de ejecución deben llegar al proceso PHP-FPM; PHP no carga `.env` automáticamente. Si falta alguna de las cuatro primeras, el formulario responde 503:
 
@@ -231,7 +232,7 @@ En producción:
 5. Copiar los archivos de la versión anterior que falten en la nueva: `cp -r --update=none dist/_astro <carpeta>/`. Las páginas abiertas o guardadas en caché pueden seguir solicitándolos durante al menos 24 horas.
 6. Sustituir `dist/`. Con coreutils 9.5 o posterior, `mv --exchange -T <carpeta> dist` intercambia las dos carpetas sin interrumpir el servicio y conserva la anterior para volver atrás.
 
-`public/.htaccess` se publica con la web. Contiene las redirecciones y la revalidación del HTML (`Cache-Control: no-cache`); los archivos con hash conservan su caché independiente. Necesita los módulos `alias`, `headers` y `expires` de Apache.
+`public/.htaccess` se publica con la web. Contiene las redirecciones y la revalidación del HTML (`Cache-Control: no-cache`); los archivos con hash conservan su caché independiente. Necesita los módulos `alias`, `headers` y `expires` de Apache y `AllowOverride FileInfo Indexes`: con el valor predeterminado, `None`, Apache ignora el archivo.
 
 ### 6.2. Recomendaciones para hosting propio
 

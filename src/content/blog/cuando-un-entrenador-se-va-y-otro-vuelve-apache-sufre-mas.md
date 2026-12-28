@@ -1,5 +1,5 @@
 ---
-title: Cuando un entrenador se va y otro vuelve apache sufre mas
+title: Cuando un entrenador se va y otro vuelve, Apache sufre más
 date: 2011-12-12
 description: Un análisis de cómo los cambios en el cuerpo técnico del Villarreal CF afectan al rendimiento del servidor Apache, destacando estadísticas y curiosidades.
 author: Francisco Javier Félix Belmonte

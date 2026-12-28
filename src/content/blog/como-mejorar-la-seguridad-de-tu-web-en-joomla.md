@@ -1,5 +1,5 @@
 ---
-title: Como mejorar la seguridad de tu web en Joomla
+title: Cómo mejorar la seguridad de tu web en Joomla
 date: 2011-12-11
 description: Consejos prácticos para mejorar la seguridad de tu sitio web en Joomla, protegiéndolo contra ataques y vulnerabilidades comunes.
 author: Francisco Javier Félix Belmonte
@@ -12,7 +12,7 @@ isDraft: false
 Muchas veces caemos en la falsa sensación de que los ataques de seguridad y el malware son algo lejano, pero nada más
 lejos de la realidad. Los hackers no paran de mejorar sus métodos de infección y buscan constantemente sitios
 vulnerables para instalar programas de envío de SPAM, capturar contraseñas, infectar navegadores, etc., tanto en **CMS**
-como Joomla, Wordpress, Drupal, como en software desarrollado a medida. Existen unas reglas básicas que podemos seguir
+como Joomla, WordPress, Drupal, como en software desarrollado a medida. Existen unas reglas básicas que podemos seguir
 para limitar que nuestro website sea blanco de ataques.
 
 - **Contraseñas**

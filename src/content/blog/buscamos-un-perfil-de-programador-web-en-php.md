@@ -14,7 +14,7 @@ isDraft: false
 ## Requisitos
 
 - Programación en PHP
-- Últimas tecnologías web: HTML5, CSS3, Jquery, AJAX
+- Últimas tecnologías web: HTML5, CSS3, jQuery, AJAX
 - Vivir en las proximidades de Vila-real
 
 ## Se valorará
