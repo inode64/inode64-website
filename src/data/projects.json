@@ -1,7 +1,6 @@
 [
   {
     "name": "Azabache Grupo",
-    "website": "https://www.azabache.es",
     "features": [
       "Optimización web para indexación en buscadores y SEO",
       "Multiidioma (Español, Ruso e Inglés)",
@@ -13,7 +12,6 @@
   },
   {
     "name": "Dizumo",
-    "website": "https://www.dizumo.es",
     "features": [
       "Pasarela de pago VISA y PAYPAL",
       "Optimización web para indexación en buscadores y SEO",
@@ -25,7 +23,6 @@
   },
   {
     "name": "STP-woodflooring",
-    "website": "https://www.stp-woodflooring.com",
     "features": [
       "Maquetación según diseño exclusivo y usabilidad",
       "Descarga de catálogos y planos",
@@ -37,7 +34,6 @@
   },
   {
     "name": "Col·legi Grans i Menuts",
-    "website": "https://www.gransimenuts.com",
     "features": [
       "Boletines",
       "Optimización web para indexación en buscadores y SEO",
@@ -49,7 +45,6 @@
   },
   {
     "name": "Fino y Gómez",
-    "website": "https://www.finoygomez.com",
     "features": [
       "Boletines",
       "Optimización web para indexación en buscadores y SEO",
@@ -62,7 +57,6 @@
   },
   {
     "name": "Babysuommo",
-    "website": "https://www.babysuommo.com",
     "features": [
       "Pasarela de pago VISA",
       "Optimización web para indexación en buscadores y SEO",
@@ -75,7 +69,6 @@
   },
   {
     "name": "Shear",
-    "website": "https://www.shear.es",
     "features": [
       "Boletines y Gráficas informativas y de publicidad",
       "Optimización web para indexación en buscadores y SEO",
@@ -86,19 +79,16 @@
   },
   {
     "name": "Club de Escacs Vila-Real",
-    "website": "https://www.escacsvila-real.com",
     "features": ["Noticias", "Promoción de actividades", "Foro", "Administrable por el cliente"],
     "screenshot": "clubescacs"
   },
   {
     "name": "Preventec",
-    "website": "https://www.preventec.es",
     "features": ["E-commerce", "Zona de clientes", "Enlaces a marcas", "Administrable por el cliente"],
     "screenshot": "preventec"
   },
   {
     "name": "Proarpro",
-    "website": "https://www.proarpro.com",
     "features": [
       "Optimizada para venta de viviendas en el mercado Europeo",
       "Zona de clientes",
@@ -109,7 +99,6 @@
   },
   {
     "name": "Azulejera Alcorense",
-    "website": "https://www.azulejeraalcorense.com",
     "features": [
       "Multiidioma (Español, Inglés, Francés)",
       "Productos, Catálogo interactivo, Panel Books",
