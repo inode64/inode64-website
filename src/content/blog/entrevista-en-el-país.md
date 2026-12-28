@@ -10,5 +10,3 @@ isDraft: false
 ---
 
 Entrevista en el Diario _El País_ sobre la iniciativa **Wireless Vila-real**.
-
-<!-- 📄 [Descargar artículo: Wireless en El País (1.02 MB)](index.php?option=com_docman&task=doc_download&gid=7&Itemid=) -->

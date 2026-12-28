@@ -42,7 +42,7 @@ const linkColumns = [
   },
 ];
 
-const contactItemClass = "-mt-0.5 flex justify-center gap-1.5 ltr:sm:justify-start rtl:sm:justify-end";
+const contactItemClass = "-mt-0.5 flex justify-center gap-1.5 sm:justify-start";
 const legalLinkClass = "inline-block text-red-800 underline transition hover:text-red-700/75";
 ---
 
@@ -71,7 +71,7 @@ const legalLinkClass = "inline-block text-red-800 underline transition hover:tex
           </li>
           {socialLinks.map(({ href, icon, name }) => <li>
             <a href={href} rel="noopener noreferrer" target="_blank">
-              <Image src={icon} alt={name} class={socialIconClass} sizes="24px" />
+              <Image src={icon} alt={name} class={socialIconClass} />
             </a>
           </li>)}
         </ul>
@@ -92,21 +92,21 @@ const legalLinkClass = "inline-block text-red-800 underline transition hover:tex
 
           <ul class="mt-8 space-y-4 text-sm">
             <li class={`items-center ${contactItemClass}`}>
-              <Image src={icons.mail} alt="Icono de correo" class="max-w-6" sizes="24px" />
+              <Image src={icons.mail} alt="Icono de correo" class="max-w-6" />
               <span class="flex-1 text-gray-700">
                 <ObfuscatedContact value={import.meta.env.SENDER_CONTACT_EMAIL} type="email" />
               </span>
             </li>
 
             <li class={`items-center ${contactItemClass}`}>
-              <Image src={icons.phone} alt="Icono de teléfono" class="max-w-6" sizes="24px" />
+              <Image src={icons.phone} alt="Icono de teléfono" class="max-w-6" />
               <span class="flex-1 text-gray-700">
                 <ObfuscatedContact value={import.meta.env.PHONE_NUMBER} type="phone" />
               </span>
             </li>
 
             <li class={`items-start ${contactItemClass}`}>
-              <Image src={icons.location} alt="Icono de localización" class="max-w-6" sizes="24px" />
+              <Image src={icons.location} alt="Icono de localización" class="max-w-6" />
               <address class="-mt-0.5 flex-1 text-gray-700 not-italic">{import.meta.env.PUBLIC_ADDRESS}</address>
             </li>
           </ul>

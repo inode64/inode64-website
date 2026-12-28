@@ -2,13 +2,12 @@
 interface Props {
   value: string;
   type: "email" | "phone" | "link";
-  text?: string;
   imageSrc?: string;
   imageAlt?: string;
   imageClass?: string;
 }
 
-const { value, type, text, imageSrc, imageAlt = "", imageClass = "" } = Astro.props;
+const { value, type, imageSrc, imageAlt = "", imageClass = "" } = Astro.props;
 const xorKey = Math.floor(Math.random() * 255) + 1;
 
 function obfuscate(input: string): string {
@@ -20,7 +19,6 @@ function obfuscate(input: string): string {
 
 <obfuscated-contact
   data-obfuscated={obfuscate(value)}
-  data-text={text ? obfuscate(text) : undefined}
   data-xor={xorKey}
   data-type={type}
   data-image-src={imageSrc}
@@ -61,7 +59,6 @@ function obfuscate(input: string): string {
 
       try {
         const value = deobfuscate(encodedValue, xorKey);
-        const text = this.dataset.text ? deobfuscate(this.dataset.text, xorKey) : value;
         const anchor = document.createElement("a");
 
         anchor.href = type === "email" ? `mailto:${value}` : type === "phone" ? `tel:${value}` : value;
@@ -73,7 +70,7 @@ function obfuscate(input: string): string {
           image.className = this.dataset.imageClass ?? "";
           anchor.append(image);
         } else {
-          anchor.textContent = text;
+          anchor.textContent = value;
         }
 
         this.dataset.ready = "true";

@@ -21,10 +21,7 @@ function env_value(string $name, ?string $default = null): ?string
 
 function wants_json(): bool
 {
-    $accept = $_SERVER['HTTP_ACCEPT'] ?? '';
-    $requestedWith = $_SERVER['HTTP_X_REQUESTED_WITH'] ?? '';
-
-    return str_contains($accept, 'application/json') || strcasecmp($requestedWith, 'XMLHttpRequest') === 0;
+    return str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json');
 }
 
 function respond(int $status, string $message, bool $success = false): never

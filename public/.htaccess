@@ -27,7 +27,6 @@ RedirectMatch 301 ^\/prensa/?$ /blog/1/
 RedirectMatch 301 ^\/info\/rendimiento/?$ /
 RedirectMatch 301 ^\/info\/estadisticas/?$ /
 RedirectMatch 301 ^\/info\/donde-estamos/?$ /contact/
-RedirectMatch 301 ^\/sobre-nosotros\/contacto/?$ /contact/
 RedirectMatch 301 ^\/contacto/?$ /contact/
 RedirectMatch 301 ^\/info/horario/?$ /contact/
 RedirectMatch 301 ^\/presupuesto/?$ /contact/

@@ -2,7 +2,7 @@
 import { Image } from "astro:assets";
 import { postImages } from "@/assets/images/blog/post";
 import PostByline from "@/components/blog/PostByline.astro";
-import { postSlug, type BlogPost } from "@/utils/blog";
+import type { BlogPost } from "@/utils/blog";
 
 interface Props {
   post: BlogPost;
@@ -11,7 +11,6 @@ interface Props {
 
 const { post, class: className } = Astro.props;
 const frontmatter = post.data;
-const slug = postSlug(post);
 ---
 
 <article
@@ -20,14 +19,14 @@ const slug = postSlug(post);
     className,
   ]}
 >
-  <a href={`/blog/${slug}`}>
+  <a href={`/blog/${post.id}`}>
     <div class="group relative">
       <Image
         src={postImages[frontmatter.image]}
         class="w-full rounded-t-lg bg-gray-100 object-cover max-h-48 border-b border-b-gray-100"
         loading="lazy"
         alt={frontmatter.title}
-        transition:name={slug}
+        transition:name={post.id}
       />
       <div class="p-3">
         <h3 class="mt-3 text-lg/6 font-semibold text-gray-900 group-hover:text-gray-600">{frontmatter.title}</h3>
