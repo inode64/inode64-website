@@ -14,7 +14,6 @@ interface Props {
 const { post, className } = Astro.props;
 const frontmatter = post.data;
 const slug = postSlug(post);
-const coverFormat = postImages[frontmatter.image]?.src?.endsWith(".svg") ? "svg" : "webp";
 ---
 
 <article
@@ -26,7 +25,6 @@ const coverFormat = postImages[frontmatter.image]?.src?.endsWith(".svg") ? "svg"
         frontmatter.image && (
           <Image
             src={postImages[frontmatter.image]}
-            format={coverFormat}
             class="w-full rounded-t-lg bg-gray-100 object-cover max-h-48 border-b border-b-gray-100"
             loading="lazy"
             alt={frontmatter.title}

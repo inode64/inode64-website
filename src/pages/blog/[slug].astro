@@ -23,7 +23,6 @@ const { post } = Astro.props;
 const frontmatter = post.data;
 const { Content } = await render(post);
 const ogImage = postImages[frontmatter.image];
-const heroFormat = ogImage?.src?.endsWith(".svg") ? "svg" : "webp";
 const publishedTime = new Date(frontmatter.date).toISOString();
 const pageUrl = Astro.url?.href ?? "";
 const siteUrl = Astro.site?.href?.replace(/\/$/, "") ?? "";
@@ -98,7 +97,6 @@ const articleSchema = {
       <div class="flex justify-center my-4">
         <Image
           src={postImages[frontmatter.image]}
-          format={heroFormat}
           class="w-full max-w-xl"
           loading="lazy"
           alt={frontmatter.title}
