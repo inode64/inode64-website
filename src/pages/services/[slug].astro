@@ -42,7 +42,7 @@ const serviceSchema = {
         <div class="grid grid-cols-1 gap-12 lg:grid-cols-2 md:items-start">
           <div class="order-2 md:order-1">
             <h1 class="text-4xl font-extrabold text-gray-900">{title}</h1>
-            <p class="mt-4 text-lg text-gray-700">{longDescription}</p>
+            <p class="mt-4 text-lg whitespace-pre-line text-gray-700">{longDescription}</p>
 
             <ul class="mt-6 list-disc list-inside space-y-2 text-gray-600">
               {details.map((detail) => <li>{detail}</li>)}
@@ -76,7 +76,7 @@ const serviceSchema = {
           </div>
         </div>
         <div class="mt-6">
-          <a href="/services" class="text-sm font-semibold text-red-800 hover:text-red-700 transition">
+          <a href="/services/" class="text-sm font-semibold text-red-800 hover:text-red-700 transition">
             ← Volver a Servicios
           </a>
         </div>

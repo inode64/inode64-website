@@ -10,19 +10,16 @@ import PageHeader from "@/components/ui/PageHeader.astro";
 const strengths = [
   {
     icon: icons.cloudAbout,
-    iconAlt: "Icono nube",
     title: "Gestión y despliegue eficiente.",
     text: "Implementamos estrategias efectivas para asegurar un funcionamiento óptimo de tus sistemas tecnológicos.",
   },
   {
     icon: icons.lockAbout,
-    iconAlt: "Icono candado",
     title: "Seguridad garantizada con certificados SSL.",
     text: "Protegemos tus datos y los de tus clientes mediante estándares de seguridad de alto nivel.",
   },
   {
     icon: icons.driveAbout,
-    iconAlt: "Icono disco ssd",
     title: "Copias de seguridad automatizadas para tus datos.",
     text: "Aseguramos la continuidad de tu negocio con respaldos regulares y seguros.",
   },
@@ -71,7 +68,7 @@ const customServices = [
         </div>
       </div>
       <div class="lg:sticky lg:top-4 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:overflow-hidden lg:pt-15">
-        <Image src={about} alt="about background" />
+        <Image src={about} alt="Ilustración de un técnico con un portátil entre servidores" />
       </div>
       <div
         class="lg:col-span-2 lg:col-start-1 lg:row-start-2 lg:mx-auto lg:grid lg:w-full lg:max-w-7xl lg:grid-cols-2 lg:gap-x-8 lg:px-8"
@@ -85,8 +82,8 @@ const customServices = [
               de nuestros clientes.
             </p>
             <ul role="list" class="mt-8 space-y-8 text-gray-600">
-              {strengths.map(({ icon, iconAlt, title, text }) => <li class="flex gap-x-3">
-                <Image src={icon} alt={iconAlt} class="size-10" />
+              {strengths.map(({ icon, title, text }) => <li class="flex gap-x-3">
+                <Image src={icon} alt="" class="size-10" />
                 <span> <strong class="font-semibold text-gray-900">{title}</strong> {text} </span>
               </li>)}
             </ul>
@@ -101,7 +98,7 @@ const customServices = [
             </p>
             <ul role="list" class="mt-8 space-y-8 text-gray-600">
               {customServices.map(({ title, text }) => <li class="flex gap-x-3">
-                <Image src={icons.circleAbout} alt="Icono circulo" class="size-8" />
+                <Image src={icons.circleAbout} alt="" class="size-8" />
                 <span> <strong class="font-semibold text-gray-900">{title}</strong> {text} </span>
               </li>)}
             </ul>

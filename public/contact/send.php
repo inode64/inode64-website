@@ -41,7 +41,7 @@ function respond(int $status, string $message, bool $success = false): never
         exit;
     }
 
-    header('Location: ' . ($success ? '/contact/success' : '/contact'), true, 303);
+    header('Location: ' . ($success ? '/contact/success/' : '/contact/'), true, 303);
     exit;
 }
 
@@ -51,17 +51,16 @@ function unavailable(string $reason): never
     respond(503, 'El formulario no está disponible temporalmente.');
 }
 
-function normalize_line(string $value): string
+function normalize_text(string $value): string
 {
     $value = str_replace(["\r\n", "\r"], "\n", trim($value));
-    $value = preg_replace("/\n{3,}/", "\n\n", $value);
 
-    return trim((string) $value);
+    return (string) preg_replace("/\n{3,}/", "\n\n", $value);
 }
 
-function clean_header_value(string $value): string
+function single_line(string $value): string
 {
-    return trim(str_replace(["\r", "\n"], ' ', $value));
+    return trim((string) preg_replace('/[\r\n]+/', ' ', $value));
 }
 
 function verify_hcaptcha(string $secret, string $sitekey, string $response, string $remoteIp): bool
@@ -89,13 +88,18 @@ function verify_hcaptcha(string $secret, string $sitekey, string $response, stri
     $raw = curl_exec($ch);
     $status = curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
 
-    if (!is_string($raw) || $status < 200 || $status >= 300) {
-        return false;
+    $result = is_string($raw) ? json_decode($raw, true) : null;
+    if ($status !== 200 || !is_array($result)) {
+        unavailable("hCaptcha verification failed with status {$status}. " . curl_error($ch));
     }
 
-    $decoded = json_decode($raw, true);
+    if (($result['success'] ?? false) === true) {
+        return true;
+    }
 
-    return is_array($decoded) && ($decoded['success'] ?? false) === true;
+    error_log('inode64 contact form: hCaptcha rejected the token: ' . implode(', ', $result['error-codes'] ?? []));
+
+    return false;
 }
 
 function rate_limit_check(string $ip): bool
@@ -207,11 +211,11 @@ if (trim($fields['botcheck']) !== '') {
     respond(400, 'Solicitud no válida.');
 }
 
-$nombre = normalize_line($fields['nombre']);
-$apellidos = normalize_line($fields['apellidos']);
-$email = clean_header_value($fields['email']);
-$phone = normalize_line($fields['phone']);
-$mensaje = normalize_line($fields['mensaje']);
+$nombre = single_line($fields['nombre']);
+$apellidos = single_line($fields['apellidos']);
+$email = single_line($fields['email']);
+$phone = single_line($fields['phone']);
+$mensaje = normalize_text($fields['mensaje']);
 $captchaResponse = trim($fields['h-captcha-response']);
 
 if ($nombre === '' || $apellidos === '' || $phone === '' || $mensaje === '') {
@@ -253,7 +257,7 @@ if ($mailerDsn === null) {
     unavailable('Mailer transport is not configured.');
 }
 
-$fullName = trim($nombre . ' ' . $apellidos);
+$fullName = "{$nombre} {$apellidos}";
 $subject = 'Nueva consulta desde inode64.com';
 
 $body = implode(
@@ -275,16 +279,16 @@ try {
     $transport = Transport::fromDsn($mailerDsn);
     $mailer = new Mailer($transport);
     $message = (new Email())
-        ->from(new Address($fromEmail, clean_header_value($fromName)))
+        ->from(new Address($fromEmail, $fromName))
         ->to(new Address($recipient))
-        ->replyTo(new Address($email, clean_header_value($fullName)))
+        ->replyTo(new Address($email, $fullName))
         ->subject($subject)
         ->text($body);
 
     $mailer->send($message);
 } catch (Throwable $exception) {
     error_log('inode64 contact form: ' . $exception->getMessage());
-    respond(500, 'No se pudo enviar el mensaje. Inténtalo de nuevo más tarde.');
+    respond(500, 'No se pudo enviar el mensaje. Inténtelo de nuevo más tarde.');
 }
 
 respond(200, 'Mensaje enviado correctamente.', true);

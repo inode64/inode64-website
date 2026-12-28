@@ -38,7 +38,7 @@ const breadcrumbSchema = {
       "@type": "ListItem",
       position: 2,
       name: "Blog",
-      item: absoluteUrl("/blog/1"),
+      item: absoluteUrl("/blog/1/"),
     },
     {
       "@type": "ListItem",
@@ -54,10 +54,10 @@ const articleSchema = {
   headline: frontmatter.title,
   description: frontmatter.description,
   image: [absoluteUrl(cover.src)],
-  author: {
-    "@type": "Person",
-    name: frontmatter.author,
-  },
+  author:
+    frontmatter.author === siteConfig.title
+      ? { "@id": organizationId }
+      : { "@type": "Person", name: frontmatter.author },
   publisher: { "@id": organizationId },
   datePublished: publishedTime,
   mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl },
@@ -96,7 +96,7 @@ const articleSchema = {
 
       <div class="mt-6">
         <a
-          href="/blog"
+          href="/blog/1/"
           class="inline-block rounded-md py-3 text-sm font-semibold text-red-800 hover:text-red-700 transition"
         >
           ← Volver al blog

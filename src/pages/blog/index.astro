@@ -1,18 +1,18 @@
 ---
 import { absoluteUrl } from "@/utils/url";
 
-const canonicalHref = absoluteUrl("/blog/1");
+const canonicalHref = absoluteUrl("/blog/1/");
 ---
 
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="refresh" content="0; url=/blog/1" />
+    <meta http-equiv="refresh" content="0; url=/blog/1/" />
     <meta name="robots" content="noindex, follow" />
     <link rel="canonical" href={canonicalHref} />
     <title>Blog - INODE64</title>
   </head>
   <body>
-    <a href="/blog/1">Ir al blog</a>
+    <a href="/blog/1/">Ir al blog</a>
   </body>
 </html>

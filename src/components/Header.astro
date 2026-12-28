@@ -3,30 +3,29 @@ import { Image } from "astro:assets";
 import logo from "../assets/images/brand/logo.webp";
 
 const links = [
-  { href: "/about", text: "Nosotros" },
-  { href: "/services", text: "Servicios" },
-  { href: "/projects", text: "Proyectos" },
+  { href: "/about/", text: "Nosotros" },
+  { href: "/services/", text: "Servicios" },
+  { href: "/projects/", text: "Proyectos" },
   { href: "/open-source/", text: "Open Source" },
-  { href: "/blog/1", text: "Blog" },
-  { href: "/partners", text: "Partners" },
-  { href: "/resources", text: "Recursos" },
-  { href: "/contact", text: "Contacto" },
+  { href: "/blog/1/", text: "Blog" },
+  { href: "/partners/", text: "Partners" },
+  { href: "/resources/", text: "Recursos" },
+  { href: "/contact/", text: "Contacto" },
 ];
 ---
 
-<header lang="es" class="fixed top-0 left-0 right-0 z-50 bg-white shadow no-print">
+<header lang="es" class="fixed top-0 left-0 right-0 z-50 bg-white shadow print:hidden">
   <nav class="mx-auto flex max-w-7xl items-center justify-between p-3 lg:px-8 lg:p-0" aria-label="Global">
     <div class="flex lg:flex-1">
       <a href="/">
-        <Image src={logo} format="webp" class="w-40 h-auto md:w-34 lg:w-40 p-2" loading="eager" alt="inode64 logo" />
+        <Image src={logo} format="webp" class="w-40 h-auto md:w-34 lg:w-40 p-2" loading="eager" alt="INODE64" />
       </a>
     </div>
     <div class="flex lg:hidden">
       <button
         id="menu-toggle"
         type="button"
-        aria-controls="mobile-menu"
-        aria-expanded="false"
+        aria-haspopup="dialog"
         class="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-gray-700"
       >
         <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
@@ -45,15 +44,15 @@ const links = [
     </div>
   </nav>
 
-  <nav
+  <dialog
     id="mobile-menu"
-    class="opacity-0 pointer-events-none fixed inset-0 overflow-y-auto bg-white z-10 p-3 sm:max-w-xl sm:ring-1 sm:ring-gray-900/10 transition-opacity duration-300 ease-in-out"
-    aria-label="Menú principal"
-    hidden
+    class="h-dvh max-h-none w-full max-w-none overflow-y-auto bg-white p-3 opacity-0 transition-all transition-discrete duration-300 ease-in-out open:opacity-100 starting:open:opacity-0 sm:max-w-xl sm:ring-1 sm:ring-gray-900/10"
+    aria-label="Menú"
+    closedby="any"
   >
     <div class="flex items-center justify-between">
       <a href="/">
-        <Image src={logo} format="webp" class="w-40 h-auto md:w-34 lg:w-40 p-2" loading="lazy" alt="inode64 logo" />
+        <Image src={logo} format="webp" class="w-40 h-auto md:w-34 lg:w-40 p-2" loading="lazy" alt="INODE64" />
       </a>
       <button id="menu-close" type="button" class="-m-2.5 rounded-md p-2.5 text-gray-700">
         <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
@@ -62,63 +61,22 @@ const links = [
         <span class="sr-only">Cerrar menú</span>
       </button>
     </div>
-    <div class="mt-6">
+    <nav class="mt-6" aria-label="Menú principal">
       {links.map(({ href, text }) => <a
         {href}
         class="block px-3 py-2 text-2xl font-semibold text-gray-800 hover:text-red-700"
       >
         {text}
       </a>)}
-    </div>
-  </nav>
+    </nav>
+  </dialog>
 
   <script>
-    const handlePageLoad = () => {
-      const menuToggle = document.getElementById("menu-toggle");
-      const menuClose = document.getElementById("menu-close");
-      const mobileMenu = document.getElementById("mobile-menu");
+    document.addEventListener("astro:page-load", () => {
+      const menu = document.querySelector<HTMLDialogElement>("#mobile-menu");
 
-      if (!menuToggle || !menuClose || !mobileMenu) return;
-
-      let lastFocused: Element | null = null;
-
-      const handleKeydown = (event: KeyboardEvent) => {
-        if (event.key === "Escape") {
-          closeMenu();
-        }
-      };
-
-      const openMenu = () => {
-        if (!mobileMenu.hidden) return;
-        lastFocused = document.activeElement;
-        mobileMenu.hidden = false;
-        requestAnimationFrame(() => {
-          mobileMenu.classList.remove("opacity-0", "pointer-events-none");
-        });
-        menuToggle.setAttribute("aria-expanded", "true");
-        document.addEventListener("keydown", handleKeydown);
-        const firstFocusable = mobileMenu.querySelector("a, button");
-        if (firstFocusable instanceof HTMLElement) {
-          firstFocusable.focus();
-        }
-      };
-
-      const closeMenu = () => {
-        if (mobileMenu.hidden) return;
-        mobileMenu.classList.add("opacity-0", "pointer-events-none");
-        menuToggle.setAttribute("aria-expanded", "false");
-        document.removeEventListener("keydown", handleKeydown);
-        window.setTimeout(() => {
-          mobileMenu.hidden = true;
-          if (lastFocused instanceof HTMLElement) {
-            lastFocused.focus();
-          }
-        }, 300);
-      };
-
-      menuToggle.addEventListener("click", openMenu);
-      menuClose.addEventListener("click", closeMenu);
-    };
-    document.addEventListener("astro:page-load", handlePageLoad);
+      document.getElementById("menu-toggle")?.addEventListener("click", () => menu?.showModal());
+      document.getElementById("menu-close")?.addEventListener("click", () => menu?.close());
+    });
   </script>
 </header>

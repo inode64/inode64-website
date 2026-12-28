@@ -1,7 +1,7 @@
 ---
 title: INODE64 selecciona a G-DATA como mejor antivirus
 date: 2014-06-13
-description: Un análisis crítico sobre el estado actual de guifi.net, sus desafíos y propuestas para mejorar esta red libre y colaborativa.
+description: Comparativa de varias soluciones antivirus en la que G-Data Antivirus resulta la más equilibrada entre protección y rendimiento.
 author: Francisco Javier Félix Belmonte
 image: "inode64-selecciona-a-g-data-como-mejor-antivirus"
 category: "blog"

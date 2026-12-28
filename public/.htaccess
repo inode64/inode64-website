@@ -93,7 +93,7 @@ RedirectMatch 301 ^\/guias\/socialmediaday-castellon/?$ /blog/socialmediaday-cas
 RedirectMatch 301 ^\/guias\/jornadas-enredate-castellon-2012/?$ /blog/jornadas-enrédate-castellón-2012/
 RedirectMatch 301 ^\/prensa\/mediterraneo-fotografia-en-un-cpd-trabajando/?$ /blog/mediterráneo-fotografía-en-cpd-trabajando/
 RedirectMatch 301 ^\/guias\/como-es-atacado-un-joomla-2-parte/?$ /blog/como-es-atacado-un-joomla-2-parte/
-RedirectMatch 301 ^\/blog\/como-es-atacado-un-joomla-2-parte\/como-es-atacado-un-joomla/?$ /blog/como-es-atacado-un-joomla-2-parte/
+RedirectMatch 301 ^\/blog\/como-es-atacado-un-joomla-2-parte\/como-es-atacado-un-joomla/?$ /blog/como-es-atacado-un-joomla/
 RedirectMatch 301 ^\/codigo\/joomla\/componente-content_fake-para-la-creacion-de-contenidos-falsos/?$ /blog/componente-content-fake-para-la-creación-de-contenidos-falsos/
 RedirectMatch 301 ^\/guias\/como-es-atacado-un-joomla/?$ /blog/como-es-atacado-un-joomla/
 RedirectMatch 301 ^\/Guias\/como-es-atacado-un-joomla/?$ /blog/como-es-atacado-un-joomla/

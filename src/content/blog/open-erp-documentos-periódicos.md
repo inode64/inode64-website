@@ -26,7 +26,7 @@ Planificadas**), ejecutándose en cierta fecha y hora (según la configuración 
 cambiando solo aquellos campos que hayamos configurado (uno importante es la fecha del modelo, para que esté actualizada
 a cuando se genera el documento).
 
-### Para configurar una suscripción
+## Para configurar una suscripción
 
 1. Crear el documento base a utilizar (pedido, factura, …).
 2. Crear el Tipo de documento en **Herramientas → Documentos periódicos → Configuración → Tipos de documento**.

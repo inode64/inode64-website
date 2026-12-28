@@ -24,15 +24,15 @@ import PageHeader from "@/components/ui/PageHeader.astro";
           format="webp"
           class="h-50 w-full object-cover rounded-t-lg"
           loading="lazy"
-          alt={service.imageName}
+          alt=""
           transition:name={`${service.imageName}-image`}
         />
 
         <div class="p-4 text-center">
-          <strong class="text-xl font-medium text-gray-900">{service.title}</strong>
+          <h2 class="my-0 text-xl font-medium text-gray-900">{service.title}</h2>
           <p class="mt-2 text-pretty text-gray-700">{service.shortDescription}</p>
           <Button
-            href={`/services/${service.slug}`}
+            href={`/services/${service.slug}/`}
             text="Más información"
             withFull
             srText={`sobre ${service.title.toLowerCase()}`}

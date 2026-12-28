@@ -34,7 +34,7 @@ intentando atacar a otra web menos protegida.
 # Aquí iría el script real, insertado manualmente por el autor
 ```
 
-### Mejoras suplementarias
+## Mejoras suplementarias
 
 - Si el cliente no necesita añadir ninguna imagen nueva, también se puede proteger todo el directorio `/images`.
 - Como existen infinidad de módulos, componentes y configuraciones, en caso de encontrar algún componente que no

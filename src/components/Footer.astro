@@ -6,7 +6,7 @@ import services from "../data/services.json";
 import ObfuscatedContact from "@/components/ObfuscatedContact.astro";
 
 const year = new Date().getFullYear();
-const whatsappLink = `https://wa.me/${import.meta.env.WHATSAPP_NUMBER}`;
+const whatsappNumber = import.meta.env.WHATSAPP_NUMBER;
 
 const socialIconClass = "transition duration-200 hover:brightness-120";
 const socialLinks = [
@@ -21,23 +21,23 @@ const linkColumns = [
   {
     title: "Sobre INODE64",
     links: [
-      { href: "/about", text: "Quiénes somos" },
+      { href: "/about/", text: "Quiénes somos" },
       { href: "/#clientes", text: "Nuestros clientes" },
-      { href: "/blog", text: "Blog & Noticias" },
+      { href: "/blog/1/", text: "Blog & Noticias" },
     ],
   },
   {
     title: "Servicios",
     links: services
       .filter((service) => service.shortTitle)
-      .map((service) => ({ href: `/services/${service.slug}`, text: service.shortTitle })),
+      .map((service) => ({ href: `/services/${service.slug}/`, text: service.shortTitle })),
   },
   {
     title: "Empresa",
     links: [
-      { href: "/faqs", text: "FAQs" },
-      { href: "/resources", text: "Recursos" },
-      { href: "/accessibility", text: "Accesibilidad" },
+      { href: "/faqs/", text: "FAQs" },
+      { href: "/resources/", text: "Recursos" },
+      { href: "/accessibility/", text: "Accesibilidad" },
     ],
   },
 ];
@@ -46,12 +46,12 @@ const contactItemClass = "-mt-0.5 flex justify-center gap-1.5 sm:justify-start";
 const legalLinkClass = "inline-block text-red-800 underline transition hover:text-red-700/75";
 ---
 
-<footer lang="es" class="bg-white no-print">
+<footer lang="es" class="bg-white print:hidden">
   <div class="mx-auto max-w-screen-xl px-4 pt-8 pb-6 sm:px-6 lg:px-6 lg:pt-4">
     <div class="grid grid-cols-1 gap-8 lg:grid-cols-3">
       <div>
         <div class="flex justify-center text-red-800 sm:justify-start">
-          <Image src={logo} format="webp" class="w-24 h-auto md:w-32 lg:w-40" loading="lazy" alt="Logo Empresa" />
+          <Image src={logo} format="webp" class="w-24 h-auto md:w-32 lg:w-40" loading="lazy" alt="INODE64" />
         </div>
 
         <p class="mt-6 max-w-md text-center leading-relaxed text-gray-500 sm:max-w-xs sm:text-left">
@@ -60,15 +60,15 @@ const legalLinkClass = "inline-block text-red-800 underline transition hover:tex
         </p>
 
         <ul class="mt-8 flex justify-center gap-8 sm:justify-center md:gap-7 sm:max-w-xs">
-          <li>
+          {whatsappNumber && <li>
             <ObfuscatedContact
-              value={whatsappLink}
+              value={`https://wa.me/${whatsappNumber}`}
               type="link"
               imageSrc={icons.whatsapp.src}
               imageAlt="WhatsApp"
               imageClass={socialIconClass}
             />
-          </li>
+          </li>}
           {socialLinks.map(({ href, icon, name }) => <li>
             <a href={href} rel="noopener noreferrer" target="_blank">
               <Image src={icon} alt={name} class={socialIconClass} />
@@ -92,21 +92,21 @@ const legalLinkClass = "inline-block text-red-800 underline transition hover:tex
 
           <ul class="mt-8 space-y-4 text-sm">
             <li class={`items-center ${contactItemClass}`}>
-              <Image src={icons.mail} alt="Icono de correo" class="max-w-6" />
+              <Image src={icons.mail} alt="" class="max-w-6" />
               <span class="flex-1 text-gray-700">
                 <ObfuscatedContact value={import.meta.env.SENDER_CONTACT_EMAIL} type="email" />
               </span>
             </li>
 
             <li class={`items-center ${contactItemClass}`}>
-              <Image src={icons.phone} alt="Icono de teléfono" class="max-w-6" />
+              <Image src={icons.phone} alt="" class="max-w-6" />
               <span class="flex-1 text-gray-700">
                 <ObfuscatedContact value={import.meta.env.PHONE_NUMBER} type="phone" />
               </span>
             </li>
 
             <li class={`items-start ${contactItemClass}`}>
-              <Image src={icons.location} alt="Icono de localización" class="max-w-6" />
+              <Image src={icons.location} alt="" class="max-w-6" />
               <address class="-mt-0.5 flex-1 text-gray-700 not-italic">{import.meta.env.PUBLIC_ADDRESS}</address>
             </li>
           </ul>
@@ -119,11 +119,11 @@ const legalLinkClass = "inline-block text-red-800 underline transition hover:tex
         <p class="text-sm text-gray-500">
           <span class="block sm:inline">Todos los derechos reservados.</span>
 
-          <a class={legalLinkClass} href="/terms">Términos</a>
+          <a class={legalLinkClass} href="/terms/">Términos</a>
           <span>&middot;</span>
-          <a class={legalLinkClass} href="/privacy">Privacidad</a>
+          <a class={legalLinkClass} href="/privacy/">Privacidad</a>
           <span>&middot;</span>
-          <a class={legalLinkClass} href="/cookies">Cookies</a>
+          <a class={legalLinkClass} href="/cookies/">Cookies</a>
         </p>
         <p class="mt-4 text-sm text-gray-500 sm:order-first sm:mt-0">&copy; {year} INODE64 Alternativas Informáticas</p>
       </div>

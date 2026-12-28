@@ -13,7 +13,7 @@ Este artículo presenta un test de rendimiento entre las diferentes versiones de
 plantillas ("Template Engine") como Django, Cheetah, Kid, Genshi, Mako y Tenjin. Los benchmarks fueron realizados
 utilizando herramientas proporcionadas por [Tenjin](https://www.kuwata-lab.com/tenjin/).
 
-### Configuración del entorno de pruebas
+## Configuración del entorno de pruebas
 
 El banco de pruebas se realizó en un ordenador con Gentoo Linux 64 Bits con las siguientes especificaciones:
 
@@ -35,9 +35,9 @@ mako             : 0.4.2
 Tenjin           : 1.0.2
 ```
 
-### Resultados de los benchmarks
+## Resultados de los benchmarks
 
-#### Python 2.6.6
+### Python 2.6.6
 
 ```bash
                utime     stime     total     real
@@ -51,7 +51,7 @@ mako           3.2700    0.0000    3.2700    3.3075
 jinja2         4.1800    0.0000    4.1800    4.1941
 ```
 
-#### Python 2.7.2
+### Python 2.7.2
 
 ```bash
                utime     stime     total     real
@@ -65,7 +65,7 @@ mako           2.8600    0.0100    2.8700    2.8641
 jinja2         3.5600    0.0100    3.5700    3.5751
 ```
 
-#### Python 2.7.2 y GCC 4.5.3
+### Python 2.7.2 y GCC 4.5.3
 
 ```bash
                utime     stime     total     real
@@ -79,12 +79,12 @@ mako           2.7700    0.0000    2.7700    2.7746
 jinja2         3.5700    0.0100    3.5800    3.5831
 ```
 
-### Benchmarks adicionales
+## Benchmarks adicionales
 
 Los siguientes resultados se basan en el código
 de [Spitfire performance tests](https://code.google.com/p/spitfire/source/browse/trunk/tests/perf/bigtable.py):
 
-#### Python 2.6.6 (spitfire)
+### Python 2.6.6 (spitfire)
 
 ```bash
 Genshi tag builder                308.61 ms
@@ -98,7 +98,7 @@ cStringIO                           8.07 ms
 list concat                         5.09 ms
 ```
 
-#### Python 2.7.2 (spitfire)
+### Python 2.7.2 (spitfire)
 
 ```bash
 Genshi tag builder                313.95 ms
@@ -112,7 +112,7 @@ cStringIO                           7.30 ms
 list concat                         4.90 ms
 ```
 
-#### Python 2.7.2 y GCC 4.5.3 (spitfire)
+### Python 2.7.2 y GCC 4.5.3 (spitfire)
 
 ```bash
 Genshi tag builder                305.27 ms
@@ -126,7 +126,7 @@ cStringIO                           6.86 ms
 list concat                         4.66 ms
 ```
 
-### Conclusiones
+## Conclusiones
 
 - **Python 2.7** es ligeramente más rápido que la versión 2.6.
 - El cambio de **GCC 4.4.6 a 4.5.3** mejora el rendimiento en algunas áreas, pero introduce regresiones en otras.

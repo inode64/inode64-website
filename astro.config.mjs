@@ -8,6 +8,8 @@ const noindexPages = ["/accessibility/", "/blog/", "/contact/success/", "/cookie
 
 export default defineConfig({
   site: "https://inode64.com",
+  // Apache redirects a page requested without the slash, so links that lack it cost an extra request.
+  trailingSlash: "always",
   compressHTML: true,
   markdown: {
     // The default theme, github-dark, shows comments with a contrast of 3:1; WCAG AA requires 4.5:1.

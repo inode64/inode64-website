@@ -22,7 +22,7 @@ Los usuarios, pensando que la web es completamente legítima, pueden ser infecta
 enlaces de productos ficticios (como viagras, pastillas, etc.), lo que perjudica seriamente la reputación de la web y de
 la empresa. Esto incluso puede poner en peligro las relaciones con los clientes.
 
-### Cómo detectar si tu web está comprometida
+## Cómo detectar si tu web está comprometida
 
 1. **Búsqueda en Google**
    Realiza una búsqueda como la siguiente para comprobar si tu web está comprometida con enlaces externos:
@@ -50,7 +50,7 @@ la empresa. Esto incluso puede poner en peligro las relaciones con los clientes.
    - [rokmodule](https://www.rockettheme.com/extensions-downloads/free/1012-rokmodule) ([CVE-2010-1479](https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2010-1479))
    - Otros componentes como Play, Sport, Etree, Tag, Adagency, Storedirectory, etc.
 
-### Cómo actúan los atacantes
+## Cómo actúan los atacantes
 
 Los atacantes suelen seguir estos pasos:
 
@@ -61,7 +61,7 @@ Los atacantes suelen seguir estos pasos:
 Este proceso puede llevar días o incluso meses antes de que se ejecute el ataque final. Normalmente, los ataques son
 automáticos y se seleccionan las webs con mayor repercusión.
 
-### Ejemplo de ataque
+## Ejemplo de ataque
 
 En este caso, se encontró un componente vulnerable (`com_rokmodule`) que fue explotado para modificar la contraseña del
 administrador. Aquí un extracto de los logs:
@@ -71,7 +71,7 @@ administrador. Aquí un extracto de los logs:
 79.142.73.67 - - [11/Apr/2012:05:32:14 +0200] "GET /index.php?option=com_rokmodule&tmpl=component&type=raw&moduleid=2+and((/*!select*/ord(substr(password,65,1))from(%23__users)+where+gid=25+and(id)between(1)and(99999)+having(min(1)=1))=108) HTTP/1.1" 200 1 "-" "Opera/9.80 (Windows NT 7.0; U; en) Presto/2.9.211 Version/12.00"
 ```
 
-### Recomendaciones finales
+## Recomendaciones finales
 
 - Elimina módulos, componentes, plugins y plantillas que no uses.
 - Asegúrate de que los elementos instalados estén actualizados y no tengan problemas de seguridad reportados.
@@ -79,4 +79,4 @@ administrador. Aquí un extracto de los logs:
   si se ha modificado el código, ya que podrías dejar la web inoperativa.
 - Considera contratar a un experto en seguridad o contactar a los profesionales que desarrollaron la web.
 
-[Sigue leyendo la 2º Parte](/blog/como-es-atacado-un-joomla-2-parte)
+[Sigue leyendo la 2º Parte](/blog/como-es-atacado-un-joomla-2-parte/)

@@ -94,6 +94,6 @@ CONNECTION='mysql://usuario:password@localhost/basededatos/a4821_users';
 Hemos quitado del original `AUTO_INCREMENT`, cambiado `ENGINE` y, por supuesto, la conexión a la otra base de
 datos.
 
-### Referencias
+## Referencias
 
 - [Sincronizar dos tablas en MySQL](https://www.avargas.info/index.php?option=com_content&task=view&id=9&Itemid=1)

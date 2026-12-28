@@ -48,7 +48,7 @@ done
 
 ---
 
-### Actualizaciones Joomla 1.5
+## Actualizaciones Joomla 1.5
 
 - 📦 [joomla-10_11.diff (299.14 kB)](https://inode64.com)
 - 📦 [joomla-11_12.diff (3.85 MB)](https://inode64.com)

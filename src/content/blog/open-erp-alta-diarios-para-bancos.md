@@ -25,7 +25,7 @@ diarios:
 La configuración de los diarios se realiza desde el menú:
 **Contabilidad > Configuración > Contabilidad financiera > Diarios > Nuevo**
 
-### Campos del formulario diario
+## Campos del formulario diario
 
 - Nombre del diario.
 - Código del diario.
@@ -37,4 +37,4 @@ La configuración de los diarios se realiza desde el menú:
 - Permitir cancelación de asientos: A tener en cuenta en diarios de ventas y compras. Si está desactivado, no se pueden
   cancelar las facturas.
 
-### Ejemplo para crear un banco
+## Ejemplo para crear un banco

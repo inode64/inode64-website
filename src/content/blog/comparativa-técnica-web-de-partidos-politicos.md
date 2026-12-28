@@ -23,7 +23,7 @@ permite emular el funcionamiento de un rastreador tipo Google y aproximarnos a l
 
 ![Estadísticas renderizado de partidos políticos](/blog/render.png)
 
-### CONCLUSIONES
+## CONCLUSIONES
 
 1. ONO es más rápido que Telefónica.
 2. Como norma general, la latencia es buena. Esto ayudará a una carga de elementos más rápida, con excepción de _Unión

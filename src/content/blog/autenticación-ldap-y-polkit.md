@@ -40,7 +40,7 @@ polkit.addRule(function (action, subject) {
 A partir de ese momento, todos los usuarios tendrán permisos. Luego se pueden ir creando reglas adicionales para quitar
 permisos a usuarios o grupos concretos.
 
-### Referencias
+## Referencias
 
 - [Homepage Polkit](https://www.freedesktop.org/wiki/Software/polkit/)
 - [Ubuntu LDAP Admins and GUI Root Passwords](https://www.ossramblings.com/ubuntu-with-ldap-user-root-password-issue)

@@ -15,7 +15,7 @@ definitivos.
 
 ---
 
-### Características
+## Características
 
 - Soporte de SEF
 - Textos de ejemplo: _LOREM IPSUM_, _Don Quijote_, _Moby Dick_, _Erlebnisse einsamer Menschen_
@@ -23,7 +23,7 @@ definitivos.
 
 ---
 
-### Changelog
+## Changelog
 
 - **0.0.1** (2012-06-13): Versión inicial
 - **0.0.2** (2012-06-14): Solución de pequeños errores gracias a los betatesters
@@ -38,10 +38,10 @@ definitivos.
 
 ---
 
-### Tutorial en Inglés
+## Tutorial en Inglés
 
 `{youtube}xk80Um7xCtY|600|450|0{/youtube}`
 
-### Tutorial en Holandés
+## Tutorial en Holandés
 
 `{youtube}lobHzcXjjX8|600|450|0{/youtube}`

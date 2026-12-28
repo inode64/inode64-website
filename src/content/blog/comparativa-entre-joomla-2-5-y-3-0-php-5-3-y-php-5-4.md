@@ -31,7 +31,7 @@ significativo. Lo más destacado es usar un sistema de caché para **PHP** como 
 o [APC](https://pecl.php.net/package/APC), pero este último nos ha dado algún problema y lo hemos tenido que reemplazar
 en nuestros servidores de producción.
 
-### Sistema de evaluación usado
+## Sistema de evaluación usado
 
 ```bash
 PHP 5.3.23

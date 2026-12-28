@@ -11,22 +11,22 @@ isDraft: false
 
 Este mes, la asesoría **DK Assessors - TAX** celebró su **25 aniversario** y tuve la suerte de asistir como invitado a uno de los actos conmemorativos: una conferencia muy especial titulada "Empresas en clave de ROCK", impartida por **SalvaROCK**, músico y conferenciante inspiracional.
 
-### "Empresas en clave de ROCK": una charla para recordar
+## "Empresas en clave de ROCK": una charla para recordar
 
 Más que una charla empresarial al uso, **SalvaROCK** nos ofreció un viaje cargado de música, historia e ideas. A través de ejemplos del mundo del rock —desde The Beatles hasta Foo Fighters— nos mostró cómo los grandes artistas han sabido adaptarse a lo largo del tiempo a los cambios tecnológicos, culturales y sociales.
 
 Y esa capacidad de adaptación, de evolución constante sin perder la esencia, es también lo que muchas empresas necesitan para sobrevivir y destacar.
 
-### Ideas que me llevo
+## Ideas que me llevo
 
-#### Algunas de las ideas más potentes que me resonaron durante la conferencia
+### Algunas de las ideas más potentes que me resonaron durante la conferencia
 
 - La **innovación** nace muchas veces de la necesidad.
 - La **resiliencia** es una actitud clave frente a lo imprevisto.
 - **Escuchar al entorno** permite adelantarse al cambio.
 - Y como en una buena banda: el **trabajo en equipo** lo es todo.
 
-### Una celebración diferente
+## Una celebración diferente
 
 _SalvaROCK durante su ponencia, combinando música y reflexión empresarial._
 

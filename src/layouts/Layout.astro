@@ -147,9 +147,8 @@ const structuredDataJson = JSON.stringify({
     <div
       lang="es"
       id="cookie-consent"
-      class="fixed bottom-0 left-0 right-0 bg-gray-800 text-white p-4 z-50"
+      class="fixed bottom-0 left-0 right-0 bg-gray-800 text-white p-4 z-50 print:hidden"
       role="dialog"
-      aria-modal="true"
       aria-labelledby="cookie-consent-title"
       aria-describedby="cookie-consent-text"
       hidden
@@ -159,10 +158,14 @@ const structuredDataJson = JSON.stringify({
           <p id="cookie-consent-title" class="sr-only">Aviso de cookies</p>
           <p id="cookie-consent-text">
             Solo utilizamos cookies técnicas de hCaptcha, que protegen el formulario de contacto.
-            <a href="/cookies" class="underline hover:no-underline">Más información</a>
+            <a href="/cookies/" class="underline hover:no-underline">Más información</a>
           </p>
         </div>
-        <button id="accept-cookies" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded text-sm">
+        <button
+          id="accept-cookies"
+          type="button"
+          class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded text-sm"
+        >
           Entendido
         </button>
       </div>
@@ -188,32 +191,4 @@ const structuredDataJson = JSON.stringify({
       });
     </script>
   </body>
-  <style media="print">
-    .no-print {
-      display: none !important;
-    }
-    body {
-      font-size: 12pt;
-      line-height: 1.4;
-    }
-    h1,
-    h2,
-    h3,
-    h4,
-    h5,
-    h6 {
-      page-break-after: avoid;
-    }
-    img {
-      max-width: 100%;
-      height: auto;
-    }
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-    a[href^="http"]:after {
-      content: " (" attr(href) ")";
-    }
-  </style>
 </html>

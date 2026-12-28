@@ -16,11 +16,11 @@ oficial de Microsoft:
 
 👉 [https://support.microsoft.com/kb/324764](https://support.microsoft.com/kb/324764)
 
-O bien usar la utilidad [MergeIDE](https://inode64.com), que automatiza el proceso.
+O bien usar la utilidad [MergeIDE](https://www.virtualbox.org/wiki/Migrate_Windows), que automatiza el proceso.
 
 ---
 
-### Pasos para la conversión
+## Pasos para la conversión
 
 1. Desinstalar las VMware Tools.
 2. Ejecutar en el disco C: la herramienta **MergeIDE**.

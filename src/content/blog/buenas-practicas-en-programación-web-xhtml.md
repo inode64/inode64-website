@@ -9,7 +9,7 @@ tags: [xhtml, clean code]
 isDraft: false
 ---
 
-### Las principales ventajas del XHTML sobre el HTML son
+## Las principales ventajas del XHTML sobre el HTML son
 
 1. Se pueden incorporar elementos de
    distintos [espacios de nombres](https://es.wikipedia.org/w/index.php?title=Espacio_de_nombres&action=edit&redlink=1) [XML](https://es.wikipedia.org/wiki/XML) (
@@ -20,7 +20,7 @@ isDraft: false
 3. Como es XML se pueden utilizar fácilmente herramientas creadas para procesamiento de documentos XML genéricos (
    editores, [XSLT](https://es.wikipedia.org/wiki/XSLT), etc.).
 
-### Lista de reglas que diferencian XHTML 1.0 de [HTML](https://es.wikipedia.org/wiki/HTML) 4.01
+## Lista de reglas que diferencian XHTML 1.0 de [HTML](https://es.wikipedia.org/wiki/HTML) 4.01
 
 Muchas de estas diferencias vienen con el cambio de ser una aplicación [SGML](https://es.wikipedia.org/wiki/SGML) a ser
 una aplicación del más estricto [XML](https://es.wikipedia.org/wiki/XML):
@@ -101,7 +101,7 @@ defer="defer" ismap="ismap" nohref="nohref" noshade="noshade" nowrap="nowrap" mu
     estilo en cascada es recomendado.
   - Se recomienda eliminar el uso de _font_ y de _div_ en su lugar usar hojas de estilo.
 
-### Reglas para DTD estrictos
+## Reglas para DTD estrictos
 
 - El texto no debe ser insertado directamente en el cuerpo (dentro de la etiqueta "body").
   - Incorrecto: `<body>Texto plano</body>`
@@ -111,7 +111,7 @@ defer="defer" ismap="ismap" nohref="nohref" noshade="noshade" nowrap="nowrap" mu
   - Incorrecto: `<em><h2>Título</h2></em>`
   - Correcto: `<h2><em>Título</em></h2>`
 
-### Referencias
+## Referencias
 
 1. [https://www.w3.org/TR/xhtml1/#xhtml](https://www.w3.org/TR/xhtml1/#xhtml) Sección 'What is XHTML?' en _XHTML™ 1.0 The
    Extensible HyperText Markup Language (Second Edition)_ A Reformulation of HTML 4 in XML 1.0 _W3C Recommendation 26
@@ -120,7 +120,7 @@ defer="defer" ismap="ismap" nohref="nohref" noshade="noshade" nowrap="nowrap" mu
 3. [World Wide Web Consortium (W3C) Members](https://www.w3.org/Consortium/Member/List)
 4. [https://hixie.ch/advocacy/xhtml](https://hixie.ch/advocacy/xhtml)
 
-### Fuentes
+## Fuentes
 
 1. [https://es.wikipedia.org/wiki/XHTML](https://es.wikipedia.org/wiki/XHTML)
 2. [https://www.ignside.net/man/html/a_xhtml.php](https://www.ignside.net/man/html/a_xhtml.php)

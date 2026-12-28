@@ -18,7 +18,7 @@ En el proceso de migración de un sistema **Gentoo** de 32 bits a 64 bits existe
 creamos un _chroot_ con todo el sistema desde cero y luego vamos copiando la configuración. Esto nos permite actualizar
 el servidor sin apenas tiempo de desconexión.
 
-### Pasos previos
+## Pasos previos
 
 - Actualizar el portage, emerge e instalar el último _kernel_ estable:
 
@@ -28,7 +28,7 @@ emerge -1 portage
 emerge gentoo-sources
 ```
 
-### Creando el compilador de 64 bits (Cross Compiler)
+## Creando el compilador de 64 bits (Cross Compiler)
 
 El primer proceso en la migración a 64 bits es la instalación de un compilador que permita generar código para otra
 plataforma. Para ello, necesitamos las utilidades de `crossdev`.
@@ -50,7 +50,7 @@ Y compilamos el compilador y su entorno:
 crossdev -S -s1 --target x86_64-pc-linux-gnu
 ```
 
-### Compilación del kernel
+## Compilación del kernel
 
 Compilamos el kernel y lo activamos en nuestro gestor de arranque (**grub** / **lilo**):
 
@@ -63,7 +63,7 @@ Activamos también "**IA32 Emulation**" y ajustamos los cambios pertinentes del 
 
 Reiniciamos la máquina y ya tendremos el kernel de 64 bits funcionando con el resto de aplicaciones de 32 bits.
 
-### Entorno chroot 64 bits
+## Entorno chroot 64 bits
 
 Descargamos el [stage3 apropiado](https://distfiles.gentoo.org/releases/amd64/autobuilds/current-stage3/) y creamos un
 entorno en `/mnt/64bits`.
@@ -96,7 +96,7 @@ Movemos los directorios anteriores del sistema a `/mnt/32bits` por si tenemos qu
 el sistema de 64 bits a su ubicación normal. Luego, con reiniciar, es suficiente para tener todo el sistema a 64 bits
 con apenas tiempos de parada.
 
-### Referencias
+## Referencias
 
 - [Migration from x86 to x86_64](https://www.odi.ch/weblog/posting.php?posting=572)
 - [Notes on an in-place migration from Gentoo/i686 to multilib Gentoo/x86_64](https://www.parp.homeunix.net/articles/migration.html)

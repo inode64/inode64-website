@@ -25,17 +25,8 @@ function obfuscate(input: string): string {
   data-image-alt={imageAlt}
   data-image-class={imageClass}
 >
-  [espere, por favor]
+  <noscript>[active JavaScript para ver este dato]</noscript>
 </obfuscated-contact>
-
-<noscript>
-  <span>[active JavaScript para ver este dato]</span>
-  <style>
-    obfuscated-contact {
-      display: none;
-    }
-  </style>
-</noscript>
 
 <script>
   function deobfuscate(value: string, xorKey: number): string {
@@ -61,7 +52,8 @@ function obfuscate(input: string): string {
         const value = deobfuscate(encodedValue, xorKey);
         const anchor = document.createElement("a");
 
-        anchor.href = type === "email" ? `mailto:${value}` : type === "phone" ? `tel:${value}` : value;
+        anchor.href =
+          type === "email" ? `mailto:${value}` : type === "phone" ? `tel:${value.replace(/\s/g, "")}` : value;
 
         if (this.dataset.imageSrc) {
           const image = document.createElement("img");

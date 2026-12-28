@@ -9,7 +9,7 @@ tags: [openerp, unidades, pedidos]
 isDraft: false
 ---
 
-### **Pedidos de venta con unidades en negativo**
+## **Pedidos de venta con unidades en negativo**
 
 Queremos realizar un pedido para después facturarlo y tenemos que devolver la cantidad del servicio o producto a un
 cliente, sea por equivocación, producto defectuoso, etc.

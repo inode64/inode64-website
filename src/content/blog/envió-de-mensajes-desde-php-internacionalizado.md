@@ -1,7 +1,7 @@
 ---
 title: Envió de mensajes desde PHP internacionalizado
 date: 2010-06-04
-description: Aprende cómo enviar correos electrónicos internacionalizados en PHP utilizando `mb_send_mail()` y mejores prácticas para garantizar compatibilidad y soporte multilenguaje.
+description: Aprende cómo enviar correos electrónicos internacionalizados en PHP utilizando mb_send_mail() y mejores prácticas para garantizar compatibilidad y soporte multilenguaje.
 author: Francisco Javier Félix Belmonte
 image: "envió-de-mensajes-desde-php-internacionalizado"
 category: "blog"
@@ -18,7 +18,7 @@ encontramos con algunos desafíos comunes:
 
 ---
 
-### Solución propuesta
+## Solución propuesta
 
 Una solución eficiente es usar la función `mb_send_mail()` de PHP, que permite manejar codificaciones multibyte y
 establecer correctamente los encabezados.
@@ -40,7 +40,7 @@ mb_send_mail($to, $subject, $message, $headers);
 
 ---
 
-### Recomendaciones
+## Recomendaciones
 
 - Siempre usar `UTF-8` como codificación por defecto.
 - Validar que el servidor tenga habilitado `mbstring`.
@@ -49,7 +49,7 @@ mb_send_mail($to, $subject, $message, $headers);
 
 ---
 
-### Referencias
+## Referencias
 
 - [MIME - Wikipedia](https://es.wikipedia.org/wiki/MIME)
 - [Envío de emails desde PHP usando varios métodos](https://www.phpbsd.net/2007/02/04/envio-de-emails-desde-php-usando-varios-metodos-pear-mail_mime-mail-y-error_log/)

@@ -9,7 +9,7 @@ tags: [zigbee, zigbee2mqtt, domótica, iot, motor-tubular, adeo-wsd005, home-ass
 isDraft: false
 ---
 
-# Soporte Zigbee para el motor tubular ENKI Lexman Ø40 mm · 10 Nm (Leroy Merlin) en Zigbee2MQTT
+## Soporte Zigbee para el motor tubular ENKI Lexman Ø40 mm · 10 Nm (Leroy Merlin) en Zigbee2MQTT
 
 > Hemos contribuido a la comunidad **Zigbee2MQTT** añadiendo compatibilidad con el motor tubular **ENKI Lexman Ø40 mm · 10 Nm** (referencia **ADEO WSD005**).
 > Esto permite controlar persianas con **Zigbee** desde **Home Assistant** (y cualquier plataforma compatible con Zigbee2MQTT), incluyendo **abrir / cerrar / stop / posición**.
@@ -26,4 +26,4 @@ isDraft: false
 
 - Pagina del dispositovo <https://www.zigbee2mqtt.io/devices/WSD005.html>
 
-#### Gracias a estas aportaciones, el motor se reconoce en Zigbee2MQTT como **actuador de persiana** y expone las acciones habituales (**abrir**, **cerrar**, **detener** y **posición**).
+### Gracias a estas aportaciones, el motor se reconoce en Zigbee2MQTT como **actuador de persiana** y expone las acciones habituales (**abrir**, **cerrar**, **detener** y **posición**).

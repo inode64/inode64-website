@@ -14,9 +14,9 @@ simplemente cambiando de idioma con JoomFish.
 
 ---
 
-### Changelog
+## Changelog
 
-#### Versión 0.01
+### Versión 0.01
 
 - Versión inicial
 

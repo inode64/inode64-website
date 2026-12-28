@@ -9,7 +9,7 @@ tags: [Joomla, PHP]
 isDraft: false
 ---
 
-### Buscamos un perfil de programador WEB en PHP
+## Buscamos un perfil de programador WEB en PHP
 
 ## Requisitos
 
@@ -37,7 +37,7 @@ selección recibimos muchas ofertas de personas que no sabían programar.
 El test consiste en coger el código de uno de nuestros scripts y añadir una funcionalidad (añadir soporte para módulo o
 plugin), encontrar un bug o cualquier otra cosa.
 
-[Ver código del test aquí](https://www.inode64.com/codigo/joomla/componente-content_fake-para-la-creacion-de-contenidos-falsos)
+[Ver código del test aquí](/blog/componente-content-fake-para-la-creación-de-contenidos-falsos/)
 
 Luego, debes enviar el código y explicar los cambios realizados, cómo se ha hecho, tu valoración, etc.
 

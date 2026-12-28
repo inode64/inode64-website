@@ -141,6 +141,14 @@ async function fakeMailServer(t) {
   return { messages, dsn: `smtp://127.0.0.1:${await listen(t, server)}?auto_tls=false` };
 }
 
+function mailEnvironment(dsn) {
+  return {
+    MAILER_DSN: dsn,
+    CONTACT_FORM_TO_EMAIL: "destino@example.test",
+    CONTACT_FORM_FROM_EMAIL: "web@example.test",
+  };
+}
+
 function decodeQuotedPrintable(text) {
   const bytes = text.replace(/=\n/g, "").replace(/=([0-9A-F]{2})/g, (_, hex) => String.fromCharCode(`0x${hex}`));
   return Buffer.from(bytes, "latin1").toString("utf8");
@@ -241,12 +249,7 @@ test("a valid request is delivered with the visitor's data", async (t) => {
   const response = await request({
     fields: { ...validFields, mensaje: "Primera línea\r\nSegunda línea", "h-captcha-response": "token" },
     ini: captcha.ini,
-    env: {
-      ...captcha.env,
-      MAILER_DSN: mail.dsn,
-      CONTACT_FORM_TO_EMAIL: "destino@example.test",
-      CONTACT_FORM_FROM_EMAIL: "web@example.test",
-    },
+    env: { ...captcha.env, ...mailEnvironment(mail.dsn) },
   });
   assert.deepEqual([response.status, response.body.success], [200, true], response.log);
   assert.deepEqual(captcha.requests, [
@@ -270,4 +273,40 @@ test("a valid request is delivered with the visitor's data", async (t) => {
     ),
     message,
   );
+});
+
+test("a single-line field cannot add lines to the message", async (t) => {
+  const request = await fixture(t);
+  const captcha = await fakeCaptcha(t, 200, { success: true });
+  const mail = await fakeMailServer(t);
+  const response = await request({
+    fields: {
+      ...validFields,
+      nombre: "Prueba\nEmail: otro@example.test",
+      phone: "000\r\nIP: 203.0.113.9",
+      "h-captcha-response": "token",
+    },
+    ini: captcha.ini,
+    env: { ...captcha.env, ...mailEnvironment(mail.dsn) },
+  });
+  assert.equal(response.status, 200, response.log);
+  const message = decodeQuotedPrintable(mail.messages[0]);
+  assert.match(
+    message,
+    /^Nombre: Prueba Email: otro@example\.test Local\nEmail: test@example\.invalid\nTeléfono: 000 IP: /m,
+  );
+});
+
+test("a captcha rejection is the visitor's error and a failed check is ours, and both are logged", async (t) => {
+  const request = await fixture(t);
+  const fields = { ...validFields, "h-captcha-response": "token" };
+  const rejected = await fakeCaptcha(t, 200, { success: false, "error-codes": ["sitekey-secret-mismatch"] });
+  const rejection = await request({ fields, ini: rejected.ini, env: rejected.env });
+  assert.equal(rejection.status, 422);
+  assert.match(rejection.log, /sitekey-secret-mismatch/);
+
+  const broken = await fakeCaptcha(t, 500, {});
+  const failure = await request({ fields, ini: broken.ini, env: broken.env });
+  assert.equal(failure.status, 503);
+  assert.match(failure.log, /hCaptcha.*500/);
 });

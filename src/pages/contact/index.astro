@@ -10,7 +10,7 @@ const hCaptchaSiteKey = import.meta.env.PUBLIC_HCAPTCHA_SITEKEY || "";
 const contactEmail = import.meta.env.SENDER_CONTACT_EMAIL || "";
 const labelClass = "block mb-2 text-sm text-gray-600";
 const inputClass =
-  "w-full px-3 py-2 placeholder-gray-300 border-2 border-gray-200 rounded-md focus:outline-none focus:ring focus:ring-indigo-100 focus:border-indigo-300 bg-white transition-colors duration-200";
+  "w-full px-3 py-2 placeholder-gray-500 border-2 border-gray-200 rounded-md focus:outline-none focus:ring focus:ring-indigo-100 focus:border-indigo-300 bg-white transition-colors duration-200";
 ---
 
 <Layout {...seoConfig.contact}>
@@ -37,7 +37,7 @@ const inputClass =
             required
             class={inputClass}
           />
-          <div class="empty-feedback invalid-feedback text-red-400 text-sm mt-1">Por favor, indique su nombre.</div>
+          <div class="empty-feedback invalid-feedback text-red-700 text-sm mt-1">Por favor, indique su nombre.</div>
         </div>
         <div class="w-full md:w-1/2">
           <label for="surname" class={labelClass}> Apellidos </label>
@@ -50,7 +50,7 @@ const inputClass =
             required
             class={inputClass}
           />
-          <div class="empty-feedback invalid-feedback text-red-400 text-sm mt-1">Por favor, indique sus apellidos.</div>
+          <div class="empty-feedback invalid-feedback text-red-700 text-sm mt-1">Por favor, indique sus apellidos.</div>
         </div>
       </div>
 
@@ -66,8 +66,8 @@ const inputClass =
             required
             class={inputClass}
           />
-          <div class="empty-feedback text-red-400 text-sm mt-1">Por favor, indique su correo electrónico.</div>
-          <div class="invalid-feedback text-red-400 text-sm mt-1">Por favor, indique un correo electrónico válido.</div>
+          <div class="empty-feedback text-red-700 text-sm mt-1">Por favor, indique su correo electrónico.</div>
+          <div class="invalid-feedback text-red-700 text-sm mt-1">Por favor, indique un correo electrónico válido.</div>
         </div>
 
         <div class="w-full md:w-1/2">
@@ -81,7 +81,7 @@ const inputClass =
             required
             class={inputClass}
           />
-          <div class="empty-feedback invalid-feedback text-red-400 text-sm mt-1">
+          <div class="empty-feedback invalid-feedback text-red-700 text-sm mt-1">
             Por favor, indique su número de teléfono.
           </div>
         </div>
@@ -97,7 +97,7 @@ const inputClass =
           class={inputClass}
           required
         ></textarea>
-        <div class="empty-feedback invalid-feedback text-red-400 text-sm mt-1">Por favor, escriba su mensaje.</div>
+        <div class="empty-feedback invalid-feedback text-red-700 text-sm mt-1">Por favor, escriba su mensaje.</div>
         <div class="mt-2 flex gap-x-4 sm:col-span-2">
           <div class="flex h-6 items-center">
             <label class="relative inline-block w-10 h-6 cursor-pointer" id="privacy-switch-label">
@@ -112,7 +112,7 @@ const inputClass =
                 required
               />
               <span
-                class="absolute left-0 top-0 h-6 w-10 rounded-full bg-gray-200 transition-colors duration-200 peer-checked:bg-red-800"
+                class="absolute left-0 top-0 h-6 w-10 rounded-full bg-gray-200 outline-offset-2 outline-red-800 transition-colors duration-200 peer-checked:bg-red-800 peer-focus-visible:outline-2"
               ></span>
               <span
                 class="absolute left-0 top-0 h-6 w-6 rounded-full bg-white ring-1 shadow-xs ring-gray-900/5 transform transition-transform duration-200 translate-x-0 peer-checked:translate-x-4"
@@ -121,10 +121,10 @@ const inputClass =
           </div>
           <p class="text-sm/6 text-gray-600" id="privacy-description">
             Al seleccionar esto, acepta nuestra
-            <a href="/privacy" class="font-semibold text-red-800">política&nbsp;de&nbsp;privacidad</a>.
+            <a href="/privacy/" class="font-semibold text-red-800">política&nbsp;de&nbsp;privacidad</a>.
           </p>
         </div>
-        <div id="privacy-error" class="text-red-400 text-sm mt-1 hidden" role="alert">
+        <div id="privacy-error" class="text-red-700 text-sm mt-1" role="alert">
           Debe aceptar la política de privacidad
         </div>
       </div>
@@ -139,20 +139,15 @@ const inputClass =
       <div class="mb-6">
         <Button type="submit" text="Enviar consulta" withFull disabled={!hCaptchaSiteKey} />
       </div>
-      <p
-        class="text-base text-center text-gray-400 mt-4 min-h-[1.5rem]"
-        id="result"
-        role="status"
-        aria-live="polite"
-        aria-atomic="true"
-      ></p>
+      <p id="result" class="mt-4 min-h-6 text-center text-base text-red-700" role="status"></p>
     </form>
   </PageContainer>
 </Layout>
 
 <style>
   .invalid-feedback,
-  .empty-feedback {
+  .empty-feedback,
+  #privacy-error {
     display: none;
   }
 
@@ -160,7 +155,8 @@ const inputClass =
     display: block;
   }
 
-  .was-validated :not(:placeholder-shown):invalid ~ .invalid-feedback {
+  .was-validated :not(:placeholder-shown):invalid ~ .invalid-feedback,
+  .was-validated:has(#privacy-policy-checkbox:invalid) #privacy-error {
     display: block;
   }
 
@@ -210,13 +206,19 @@ const inputClass =
   document.addEventListener("astro:page-load", async () => {
     const form = document.querySelector<HTMLFormElement>("#form");
     const result = document.getElementById("result");
-    const privacyCheckbox = document.querySelector<HTMLInputElement>("#privacy-policy-checkbox");
-    const privacyError = document.getElementById("privacy-error");
     const captchaContainer = form?.querySelector<HTMLElement>(".h-captcha");
     const submitButton = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
     if (!form || !result || !submitButton) return;
     let submitting = false;
     let widgetId: string | undefined;
+
+    const showResult = (message: string, isError = true) => {
+      result.textContent = message;
+      result.classList.toggle("text-red-700", isError);
+      result.classList.toggle("text-green-700", !isError);
+    };
+    const showCaptchaFailure = () =>
+      showResult("No se pudo cargar la verificación. Recargue la página o contacte por correo.");
 
     const markCaptchaResponse = () => {
       const hcaptchaResponse = form.querySelector('textarea[name="h-captcha-response"]');
@@ -243,31 +245,19 @@ const inputClass =
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      e.stopPropagation();
 
       if (submitting || !captchaContainer) return;
-      result.className = "text-base text-center text-red-700 mt-4 min-h-[1.5rem]";
-
-      if (privacyCheckbox && !privacyCheckbox.checked) {
-        privacyCheckbox.setAttribute("aria-invalid", "true");
-        if (privacyError) privacyError.classList.remove("hidden");
-        privacyCheckbox.focus();
-        return;
-      } else {
-        if (privacyError) privacyError.classList.add("hidden");
-        privacyCheckbox?.removeAttribute("aria-invalid");
-      }
+      showResult("");
+      form.classList.add("was-validated");
 
       if (!form.checkValidity()) {
-        const firstInvalid = form.querySelector<HTMLElement>(":invalid");
-        if (firstInvalid) firstInvalid.focus();
-        form.classList.add("was-validated");
+        form.querySelector<HTMLElement>(":invalid")?.focus();
         return;
       }
 
       const captchaResponse = form.querySelector<HTMLTextAreaElement>('textarea[name="h-captcha-response"]');
       if (!captchaResponse?.value) {
-        result.textContent = "Por favor, complete la verificación captcha.";
+        showResult("Por favor, complete la verificación captcha.");
         return;
       }
 
@@ -275,8 +265,7 @@ const inputClass =
       submitting = true;
       submitButton.disabled = true;
       let succeeded = false;
-      result.textContent = "Enviando...";
-      result.className = "text-base text-center mt-4 min-h-[1.5rem] text-green-700 font-semibold";
+      showResult("Enviando...", false);
 
       try {
         const response = await fetch(form.action, {
@@ -289,19 +278,16 @@ const inputClass =
 
         const isJson = response.headers.get("content-type")?.includes("application/json");
         const data = isJson ? await response.json() : { success: false, message: "Respuesta inesperada del servidor." };
-        result.textContent = data.message || "No se pudo enviar el mensaje. Inténtelo de nuevo.";
+        succeeded = response.ok && data.success;
+        showResult(data.message, !succeeded);
 
-        if (response.ok && data.success) {
-          succeeded = true;
+        if (succeeded) {
           form.reset();
           form.classList.remove("was-validated");
-          window.location.href = "/contact/success";
-        } else {
-          result.className = "text-base text-center text-red-700 mt-4 min-h-[1.5rem]";
+          window.location.href = "/contact/success/";
         }
       } catch {
-        result.textContent = "No se pudo enviar el mensaje. Compruebe su conexión e inténtelo de nuevo.";
-        result.className = "text-base text-center mt-4 min-h-[1.5rem] text-red-700 font-semibold";
+        showResult("No se pudo enviar el mensaje. Compruebe su conexión e inténtelo de nuevo.");
       } finally {
         submitting = false;
         submitButton.disabled = false;
@@ -316,18 +302,12 @@ const inputClass =
         if (!form.isConnected) return;
         widgetId = captchaWindow.hcaptcha!.render(captchaContainer, {
           sitekey: captchaContainer.dataset.sitekey,
-          "error-callback": () => {
-            result.textContent = "No se pudo cargar la verificación. Recargue la página o contacte por correo.";
-          },
-          "expired-callback": () => {
-            result.textContent = "La verificación ha caducado. Complete el captcha de nuevo.";
-          },
+          "error-callback": showCaptchaFailure,
+          "expired-callback": () => showResult("La verificación ha caducado. Complete el captcha de nuevo."),
         });
         markCaptchaResponse();
       } catch {
-        if (!form.isConnected) return;
-        result.textContent = "No se pudo cargar la verificación. Recargue la página o contacte por correo.";
-        result.className = "text-base text-center text-red-700 mt-4 min-h-[1.5rem]";
+        showCaptchaFailure();
       }
     }
   });

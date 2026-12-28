@@ -30,7 +30,7 @@ Cancelar una factura tiene el efecto de modificar automáticamente los asientos 
 Cuando la factura ha sido cancelada, se podrá regresar al estado borrador. Así, podrá modificarse y aprobarse nuevamente
 más tarde.
 
-### Advertencia: Numeración de facturas
+## Advertencia: Numeración de facturas
 
 Después de cancelar una factura que no está regenerando, se encontrará con una ruptura en la numeración. Tendrá que ir y
 modificar la secuencia, rehacer la factura y reemplazar el número de secuencia con su valor original.

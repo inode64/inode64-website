@@ -9,7 +9,7 @@ tags: [Joomla, ataques, cms]
 isDraft: false
 ---
 
-Si en la [1º parte](como-es-atacado-un-joomla) explicamos cuáles son los métodos de ataque de un **CMS** tipo Joomla o
+Si en la [1º parte](/blog/como-es-atacado-un-joomla/) explicamos cuáles son los métodos de ataque de un **CMS** tipo Joomla o
 Wordpress, ahora comentaremos de qué forma es modificado el Joomla y cómo podemos limpiarlo.
 
 Normalmente, los ficheros que se modifican primero son `index.php`, pero en Joomla también son modificados:
@@ -39,8 +39,8 @@ copia no alterada.
 Luego buscaríamos estos patrones en el resto de ficheros y también podemos buscar por fecha de modificación.
 
 Hay que estar atento a los ficheros modificados, porque también pueden incluir una puerta trasera. Y aunque limpiemos
-los ficheros o activemos sistemas de seguridad como [**suhosin**](https://www.hardened-php.net/suhosin/index.html) o [\*
-\*mod_security\*\*](https://www.modsecurity.org/), hay que buscar este código y eliminarlo.
+los ficheros o activemos sistemas de seguridad como [**suhosin**](https://www.hardened-php.net/suhosin/index.html) o
+[**mod_security**](https://www.modsecurity.org/), hay que buscar este código y eliminarlo.
 (_suhosin permite limitar el uso de `eval`, pero se necesitan conocimientos porque se podría dejar de funcionar ciertas
 partes de nuestra web._)
 
