@@ -2,16 +2,15 @@
 import Layout from "@/layouts/Layout.astro";
 import { seoConfig } from "@/config/seo-config";
 import ObfuscatedContact from "@/components/ObfuscatedContact.astro";
+import PageContainer from "@/components/ui/PageContainer.astro";
 import PageHeader from "@/components/ui/PageHeader.astro";
+import { absoluteUrl } from "@/utils/url";
+
+const contactUrl = absoluteUrl("/contact");
 ---
 
-<Layout
-  title={seoConfig.cookies.title}
-  description={seoConfig.cookies.description}
-  image={seoConfig.cookies.image}
-  robots={seoConfig.cookies.robots}
->
-  <div class="lg:pt-24 sm:pt-24 pt-24 px-6 py-10 sm:py-12 lg:px-8">
+<Layout {...seoConfig.cookies}>
+  <PageContainer>
     <PageHeader title="Política de Cookies" />
     <div class="mx-auto mt-10 max-w-2xl border-t border-gray-200 pt-10 sm:mt-16 sm:pt-16 lg:mx-auto lg:max-w-5xl">
       <p>
@@ -112,12 +111,12 @@ import PageHeader from "@/components/ui/PageHeader.astro";
         <li>Por correo electrónico: <ObfuscatedContact value={import.meta.env.SENDER_CONTACT_EMAIL} type="email" /></li>
         <li>
           Visitando:
-          <a href={new URL("/contact", Astro.site)} target="_blank">{new URL("/contact", Astro.site)}</a>
+          <a href={contactUrl} target="_blank">{contactUrl}</a>
         </li>
         <li>Por teléfono: <ObfuscatedContact value={import.meta.env.PHONE_NUMBER} type="phone" /></li>
         <li>Por correo postal: {import.meta.env.PUBLIC_ADDRESS}</li>
       </ul>
       <p>Última actualización: 28 de diciembre de 2026.</p>
     </div>
-  </div>
+  </PageContainer>
 </Layout>

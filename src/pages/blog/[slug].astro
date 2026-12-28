@@ -3,27 +3,26 @@ import { Image } from "astro:assets";
 import { render } from "astro:content";
 import type { GetStaticPaths } from "astro";
 import Layout from "@/layouts/Layout.astro";
-import { Formatter } from "@/utils/formatter";
 import { siteConfig } from "@/config/site-config";
 import { getPublishedPosts, postSlug } from "@/utils/blog";
 import { absoluteUrl, organizationId } from "@/utils/url";
 
+import PostByline from "@/components/blog/PostByline.astro";
 import { postImages } from "@/assets/images/blog/post";
-import felixAvatar from "../../assets/images/team/felix.webp";
 
 export const getStaticPaths = (async () => {
   const visiblePosts = await getPublishedPosts();
 
   return visiblePosts.map((post) => ({
     params: { slug: postSlug(post) },
-    props: { post: post },
+    props: { post },
   }));
 }) satisfies GetStaticPaths;
 
 const { post } = Astro.props;
 const frontmatter = post.data;
 const { Content } = await render(post);
-const ogImage = postImages[frontmatter.image];
+const cover = postImages[frontmatter.image];
 const publishedTime = frontmatter.date.toISOString();
 const pageUrl = Astro.url.href;
 const breadcrumbSchema = {
@@ -54,7 +53,7 @@ const articleSchema = {
   "@id": `${pageUrl}#article`,
   headline: frontmatter.title,
   description: frontmatter.description,
-  image: [absoluteUrl(ogImage.src)],
+  image: [absoluteUrl(cover.src)],
   author: {
     "@type": "Person",
     name: frontmatter.author,
@@ -69,7 +68,7 @@ const articleSchema = {
 <Layout
   title={`${frontmatter.title} | Blog ${siteConfig.title}`}
   description={frontmatter.description}
-  image={ogImage}
+  image={cover}
   ogType="article"
   author={frontmatter.author}
   publishedTime={publishedTime}
@@ -79,22 +78,10 @@ const articleSchema = {
   <div class="lg:pt-14 sm:pt-14 pt-5 px-6 lg:px-8">
     <div class="mx-auto mt-10 pt-10 sm:mt-6 sm:pt-6 lg:mx-auto lg:max-w-4xl">
       <h1 class="text-2xl mb-0">{frontmatter.title}</h1>
-      <div class="relative mt-5 flex items-center gap-x-4">
-        <Image
-          src={felixAvatar}
-          format="webp"
-          class="size-12 rounded-full shadow"
-          loading="lazy"
-          alt={frontmatter.author}
-        />
-        <div class="text-sm/6">
-          <p class="text-gray-500">{Formatter.formatDate(frontmatter.date)}</p>
-          <p class="font-semibold text-gray-900">{frontmatter.author}</p>
-        </div>
-      </div>
+      <PostByline post={post} class="mt-5" />
       <div class="flex justify-center my-4">
         <Image
-          src={postImages[frontmatter.image]}
+          src={cover}
           class="w-full max-w-xl"
           loading="lazy"
           alt={frontmatter.title}

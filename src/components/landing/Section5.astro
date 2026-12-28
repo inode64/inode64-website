@@ -24,13 +24,13 @@ const blogPosts = (await getPublishedPosts()).slice(0, 3);
       <div class="container px-2 lg:px-6 py-10 mx-auto">
         <div class="grid grid-cols-1 gap-8 mt-8 md:mt-6 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3">
           {blogPosts.map((post, i) => (
-            <TypedBlogPost post={post} className={`${i === 2 ? "hidden lg:block" : ""}`} />
+            <TypedBlogPost post={post} class={i === 2 ? "hidden lg:block" : undefined} />
           ))}
         </div>
       </div>
     </section>
     <div class="mt-10 text-center">
-      <Button type="button" text="Ver más publicaciones" href="/blog" />
+      <Button text="Ver más publicaciones" href="/blog" />
     </div>
   </div>
 </section>

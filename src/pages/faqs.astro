@@ -2,16 +2,12 @@
 import Layout from "@/layouts/Layout.astro";
 import { seoConfig } from "@/config/seo-config";
 import faqs from "../data/faqs.json";
+import PageContainer from "@/components/ui/PageContainer.astro";
 import PageHeader from "@/components/ui/PageHeader.astro";
 ---
 
-<Layout
-  title={seoConfig.faqs.title}
-  description={seoConfig.faqs.description}
-  image={seoConfig.faqs.image}
-  robots={seoConfig.faqs.robots}
->
-  <div class="lg:pt-24 sm:pt-24 pt-24 px-6 py-10 sm:py-12 lg:px-8">
+<Layout {...seoConfig.faqs}>
+  <PageContainer>
     <PageHeader title="Preguntas frecuentes">
       Encuentra respuestas a las preguntas más comunes de nuestros servicios y cómo podemos ayudarte a alcanzar tus
       objetivos. Si tienes más dudas, no dudes en contactar.
@@ -38,5 +34,5 @@ import PageHeader from "@/components/ui/PageHeader.astro";
         </details>)}
       </div>
     </div>
-  </div>
+  </PageContainer>
 </Layout>

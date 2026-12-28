@@ -2,15 +2,48 @@
 import { Image } from "astro:assets";
 import logo from "../assets/images/brand/logo.webp";
 import { icons } from "@/assets/icons";
-import allServices from "../data/services.json";
+import services from "../data/services.json";
 import ObfuscatedContact from "@/components/ObfuscatedContact.astro";
 
-const servicesForFooter = allServices.filter((service) => service.shortTitle && service.shortTitle.trim() !== "");
-
 const year = new Date().getFullYear();
+const whatsappLink = `https://wa.me/${import.meta.env.WHATSAPP_NUMBER}`;
 
-const whatsappNumber = import.meta.env.WHATSAPP_NUMBER;
-const fullWhatsappLink = `https://wa.me/${whatsappNumber}`;
+const socialIconClass = "transition duration-200 hover:brightness-120";
+const socialLinks = [
+  { href: "https://www.linkedin.com/in/ffelix/", icon: icons.linkedin, name: "Linkedin" },
+  { href: "https://www.youtube.com/user/inode64", icon: icons.youtube, name: "YouTube" },
+  { href: "https://twitter.com/inode64", icon: icons.twitter, name: "Twitter" },
+  { href: "https://github.com/inode64", icon: icons.github, name: "Github" },
+  { href: "https://www.flickr.com/photos/inode64/", icon: icons.flickr, name: "Flickr" },
+];
+
+const linkColumns = [
+  {
+    title: "Sobre INODE64",
+    links: [
+      { href: "/about", text: "Quiénes somos" },
+      { href: "/#clientes", text: "Nuestros clientes" },
+      { href: "/blog", text: "Blog & Noticias" },
+    ],
+  },
+  {
+    title: "Servicios",
+    links: services
+      .filter((service) => service.shortTitle)
+      .map((service) => ({ href: `/services/${service.slug}`, text: service.shortTitle })),
+  },
+  {
+    title: "Empresa",
+    links: [
+      { href: "/faqs", text: "FAQs" },
+      { href: "/resources", text: "Recursos" },
+      { href: "/accessibility", text: "Accesibilidad" },
+    ],
+  },
+];
+
+const contactItemClass = "-mt-0.5 flex justify-center gap-1.5 ltr:sm:justify-start rtl:sm:justify-end";
+const legalLinkClass = "inline-block text-red-800 underline transition hover:text-red-700/75";
 ---
 
 <footer lang="es" class="bg-white no-print">
@@ -29,132 +62,50 @@ const fullWhatsappLink = `https://wa.me/${whatsappNumber}`;
         <ul class="mt-8 flex justify-center gap-8 sm:justify-center md:gap-7 sm:max-w-xs">
           <li>
             <ObfuscatedContact
-              value={fullWhatsappLink}
+              value={whatsappLink}
               type="link"
               imageSrc={icons.whatsapp.src}
               imageAlt="WhatsApp"
-              imageClass="transition duration-200 hover:brightness-120"
+              imageClass={socialIconClass}
             />
           </li>
-
-          <li>
-            <a href="https://www.linkedin.com/in/ffelix/" rel="noopener noreferrer" target="_blank">
-              <Image
-                src={icons.linkedin}
-                alt="Linkedin"
-                class="transition duration-200 hover:brightness-120"
-                sizes="24px"
-              />
+          {socialLinks.map(({ href, icon, name }) => <li>
+            <a href={href} rel="noopener noreferrer" target="_blank">
+              <Image src={icon} alt={name} class={socialIconClass} sizes="24px" />
             </a>
-          </li>
-
-          <li>
-            <a href="https://www.youtube.com/user/inode64" rel="noopener noreferrer" target="_blank">
-              <Image
-                src={icons.youtube}
-                alt="YouTube"
-                class="transition duration-200 hover:brightness-120"
-                sizes="24px"
-              />
-            </a>
-          </li>
-
-          <li>
-            <a href="https://twitter.com/inode64" target="_blank" rel="noopener noreferrer">
-              <Image
-                src={icons.twitter}
-                alt="Twitter"
-                class="transition duration-200 hover:brightness-120"
-                sizes="24px"
-              />
-            </a>
-          </li>
-
-          <li>
-            <a href="https://github.com/inode64" rel="noopener noreferrer" target="_blank">
-              <Image
-                src={icons.github}
-                alt="Github"
-                class="transition duration-200 hover:brightness-110"
-                sizes="24px"
-              />
-            </a>
-          </li>
-          <li>
-            <a href="https://www.flickr.com/photos/inode64/" rel="noopener noreferrer" target="_blank">
-              <Image
-                src={icons.flickr}
-                alt="Flickr"
-                class="transition duration-200 hover:brightness-110"
-                sizes="24px"
-              />
-            </a>
-          </li>
+          </li>)}
         </ul>
       </div>
 
       <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-4 lg:col-span-2">
-        <div class="text-center sm:text-left">
-          <p class="text-lg font-medium text-gray-900">Sobre INODE64</p>
+        {linkColumns.map(({ title, links }) => <div class="text-center sm:text-left">
+          <p class="text-lg font-medium text-gray-900">{title}</p>
           <ul class="mt-8 space-y-4 text-sm">
-            <li>
-              <a class="text-gray-700 transition hover:text-gray-700/75" href="/about">Quiénes somos</a>
-            </li>
-            <li>
-              <a class="text-gray-700 transition hover:text-gray-700/75" href="/#clientes">Nuestros clientes</a>
-            </li>
-            <li>
-              <a class="text-gray-700 transition hover:text-gray-700/75" href="/blog">Blog & Noticias</a>
-            </li>
-          </ul>
-        </div>
-
-        {servicesForFooter.length > 0 && <div class="text-center sm:text-left">
-          <p class="text-lg font-medium text-gray-900">Servicios</p>
-          <ul class="mt-8 space-y-4 text-sm">
-            {servicesForFooter.map((service) => <li>
-              <a class="text-gray-700 transition hover:text-gray-700/75" href={`/services/${service.slug}`}>
-                {service.shortTitle}
-              </a>
+            {links.map(({ href, text }) => <li>
+              <a class="text-gray-700 transition hover:text-gray-700/75" href={href}>{text}</a>
             </li>)}
           </ul>
-        </div>}
-
-        <div class="text-center sm:text-left">
-          <p class="text-lg font-medium text-gray-900">Empresa</p>
-
-          <ul class="mt-8 space-y-4 text-sm">
-            <li>
-              <a class="text-gray-700 transition hover:text-gray-700/75" href="/faqs">FAQs</a>
-            </li>
-            <li>
-              <a class="text-gray-700 transition hover:text-gray-700/75" href="/resources">Recursos</a>
-            </li>
-            <li>
-              <a class="text-gray-700 transition hover:text-gray-700/75" href="/accessibility">Accesibilidad</a>
-            </li>
-          </ul>
-        </div>
+        </div>)}
 
         <div class="text-center sm:text-left">
           <p class="text-lg font-medium text-gray-900">Contáctenos</p>
 
           <ul class="mt-8 space-y-4 text-sm">
-            <li class="-mt-0.5 flex items-center justify-center gap-1.5 ltr:sm:justify-start rtl:sm:justify-end">
+            <li class={`items-center ${contactItemClass}`}>
               <Image src={icons.mail} alt="Icono de correo" class="max-w-6" sizes="24px" />
               <span class="flex-1 text-gray-700">
                 <ObfuscatedContact value={import.meta.env.SENDER_CONTACT_EMAIL} type="email" />
               </span>
             </li>
 
-            <li class="-mt-0.5 flex items-center justify-center gap-1.5 ltr:sm:justify-start rtl:sm:justify-end">
+            <li class={`items-center ${contactItemClass}`}>
               <Image src={icons.phone} alt="Icono de teléfono" class="max-w-6" sizes="24px" />
               <span class="flex-1 text-gray-700">
                 <ObfuscatedContact value={import.meta.env.PHONE_NUMBER} type="phone" />
               </span>
             </li>
 
-            <li class="-mt-0.5 flex items-start justify-center gap-1.5 ltr:sm:justify-start rtl:sm:justify-end">
+            <li class={`items-start ${contactItemClass}`}>
               <Image src={icons.location} alt="Icono de localización" class="max-w-6" sizes="24px" />
               <address class="-mt-0.5 flex-1 text-gray-700 not-italic">{import.meta.env.PUBLIC_ADDRESS}</address>
             </li>
@@ -168,11 +119,11 @@ const fullWhatsappLink = `https://wa.me/${whatsappNumber}`;
         <p class="text-sm text-gray-500">
           <span class="block sm:inline">Todos los derechos reservados.</span>
 
-          <a class="inline-block text-red-800 underline transition hover:text-red-700/75" href="/terms">Términos</a>
+          <a class={legalLinkClass} href="/terms">Términos</a>
           <span>&middot;</span>
-          <a class="inline-block text-red-800 underline transition hover:text-red-700/75" href="/privacy">Privacidad</a>
+          <a class={legalLinkClass} href="/privacy">Privacidad</a>
           <span>&middot;</span>
-          <a class="inline-block text-red-800 underline transition hover:text-red-700/75" href="/cookies">Cookies</a>
+          <a class={legalLinkClass} href="/cookies">Cookies</a>
         </p>
         <p class="mt-4 text-sm text-gray-500 sm:order-first sm:mt-0">&copy; {year} INODE64 Alternativas Informáticas</p>
       </div>

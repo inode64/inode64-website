@@ -44,12 +44,7 @@ function respond(int $status, string $message, bool $success = false): never
         exit;
     }
 
-    if ($success) {
-        header('Location: /contact/success', true, 303);
-        exit;
-    }
-
-    header('Location: /contact', true, 303);
+    header('Location: ' . ($success ? '/contact/success' : '/contact'), true, 303);
     exit;
 }
 
@@ -202,25 +197,25 @@ $fieldLimits = [
     'privacy_accepted' => 3,
     'h-captcha-response' => 16384,
 ];
+$fields = [];
 foreach ($fieldLimits as $field => $maxBytes) {
     $value = $_POST[$field] ?? '';
     if (!is_string($value) || strlen($value) > $maxBytes) {
         respond(422, 'Los datos del formulario no son válidos o son demasiado largos.');
     }
+    $fields[$field] = $value;
 }
 
-$botcheck = trim((string) ($_POST['botcheck'] ?? ''));
-if ($botcheck !== '') {
+if (trim($fields['botcheck']) !== '') {
     respond(400, 'Solicitud no válida.');
 }
 
-$nombre = normalize_line((string) ($_POST['nombre'] ?? ''));
-$apellidos = normalize_line((string) ($_POST['apellidos'] ?? ''));
-$email = clean_header_value((string) ($_POST['email'] ?? ''));
-$phone = normalize_line((string) ($_POST['phone'] ?? ''));
-$mensaje = normalize_line((string) ($_POST['mensaje'] ?? ''));
-$privacyAccepted = (string) ($_POST['privacy_accepted'] ?? '') === 'yes';
-$captchaResponse = trim((string) ($_POST['h-captcha-response'] ?? ''));
+$nombre = normalize_line($fields['nombre']);
+$apellidos = normalize_line($fields['apellidos']);
+$email = clean_header_value($fields['email']);
+$phone = normalize_line($fields['phone']);
+$mensaje = normalize_line($fields['mensaje']);
+$captchaResponse = trim($fields['h-captcha-response']);
 
 if ($nombre === '' || $apellidos === '' || $phone === '' || $mensaje === '') {
     respond(422, 'Debe completar todos los campos obligatorios.');
@@ -230,7 +225,7 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     respond(422, 'Debe indicar un correo electrónico válido.');
 }
 
-if (!$privacyAccepted) {
+if ($fields['privacy_accepted'] !== 'yes') {
     respond(422, 'Debe aceptar la política de privacidad.');
 }
 

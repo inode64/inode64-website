@@ -7,7 +7,7 @@ export function postSlug(post: BlogPost): string {
 }
 
 export async function getPublishedPosts(): Promise<BlogPost[]> {
-  const posts = await getCollection("blog", (post) => post.data.isDraft !== true);
+  const posts = await getCollection("blog", ({ data }) => !data.isDraft);
 
-  return posts.sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime());
+  return posts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 }

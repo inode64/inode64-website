@@ -6,6 +6,7 @@ import services from "../../data/services.json";
 import { siteConfig } from "@/config/site-config";
 import { serviceImages } from "@/assets/images/services";
 import { absoluteUrl, organizationId } from "@/utils/url";
+import PageContainer from "@/components/ui/PageContainer.astro";
 
 export const getStaticPaths = (() =>
   services.map((service) => ({
@@ -15,14 +16,14 @@ export const getStaticPaths = (() =>
 
 const { title, shortDescription, longDescription, details, imageName, keywords, price, priceUnit } =
   Astro.props.service;
-const ogImage = serviceImages[imageName];
+const image = serviceImages[imageName];
 const pageUrl = Astro.url.href;
 const serviceSchema = {
   "@type": "Service",
   "@id": `${pageUrl}#service`,
   name: title,
   description: shortDescription,
-  image: [absoluteUrl(ogImage.src)],
+  image: [absoluteUrl(image.src)],
   url: pageUrl,
   provider: { "@id": organizationId },
   inLanguage: siteConfig.language,
@@ -32,10 +33,10 @@ const serviceSchema = {
 <Layout
   title={`${title} | Servicios ${siteConfig.title}`}
   description={shortDescription}
-  image={ogImage}
-  structuredData={serviceSchema}
+  image={image}
+  structuredData={[serviceSchema]}
 >
-  <div class="lg:pt-24 sm:pt-24 pt-24 px-6 py-10 sm:py-12 lg:px-8">
+  <PageContainer>
     <section>
       <div class="mx-auto max-w-screen-xl px-4 py-8 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 gap-12 lg:grid-cols-2 md:items-start">
@@ -65,7 +66,7 @@ const serviceSchema = {
 
           <div class="flex justify-center lg:justify-end order-1 md:order-2">
             <Image
-              src={serviceImages[imageName]}
+              src={image}
               format="webp"
               class="w-full max-w-md rounded-lg shadow-xl object-cover"
               loading="lazy"
@@ -81,5 +82,5 @@ const serviceSchema = {
         </div>
       </div>
     </section>
-  </div>
+  </PageContainer>
 </Layout>

@@ -3,16 +3,12 @@ import Layout from "@/layouts/Layout.astro";
 import { seoConfig } from "@/config/seo-config";
 import resources from "../data/resources.json";
 import Button from "@/components/ui/Button.astro";
+import PageContainer from "@/components/ui/PageContainer.astro";
 import PageHeader from "@/components/ui/PageHeader.astro";
 ---
 
-<Layout
-  title={seoConfig.resources.title}
-  description={seoConfig.resources.description}
-  image={seoConfig.resources.image}
-  robots={seoConfig.resources.robots}
->
-  <div class="lg:pt-24 sm:pt-24 pt-24 px-6 py-10 sm:py-12 lg:px-8">
+<Layout {...seoConfig.resources}>
+  <PageContainer>
     <PageHeader title="Recursos">
       INODE64 recomienda herramientas gratuitas de software para facilitar tu trabajo y potenciar tus habilidades
       tecnológicas. Explora estas opciones seleccionadas para aprovechar al máximo las tecnologías disponibles.
@@ -27,8 +23,8 @@ import PageHeader from "@/components/ui/PageHeader.astro";
           {app.name}
         </h3>
         <p class="mt-2 text-sm text-gray-600 text-center sm:text-left py-2 mb-4">{app.description}</p>
-        <Button type="button" text="Descargar" href={app.url} />
+        <Button text="Descargar" href={app.url} />
       </div>)}
     </div>
-  </div>
+  </PageContainer>
 </Layout>

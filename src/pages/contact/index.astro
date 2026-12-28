@@ -3,6 +3,7 @@ import Layout from "../../layouts/Layout.astro";
 import { seoConfig } from "@/config/seo-config.ts";
 import Button from "../../components/ui/Button.astro";
 import ObfuscatedContact from "../../components/ObfuscatedContact.astro";
+import PageContainer from "@/components/ui/PageContainer.astro";
 
 const contactEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT || "/contact/send.php";
 const hCaptchaSiteKey = import.meta.env.PUBLIC_HCAPTCHA_SITEKEY || "";
@@ -12,13 +13,8 @@ const inputClass =
   "w-full px-3 py-2 placeholder-gray-300 border-2 border-gray-200 rounded-md focus:outline-none focus:ring focus:ring-indigo-100 focus:border-indigo-300 bg-white transition-colors duration-200";
 ---
 
-<Layout
-  title={seoConfig.contact.title}
-  description={seoConfig.contact.description}
-  image={seoConfig.contact.image}
-  robots={seoConfig.contact.robots}
->
-  <div class="lg:pt-24 sm:pt-24 pt-24 px-6 py-10 sm:py-12 lg:px-8">
+<Layout {...seoConfig.contact}>
+  <PageContainer>
     <div class="mx-auto max-w-250 text-center">
       <h1 class="text-4xl font-semibold tracking-tight text-balance text-gray-900 sm:text-5xl">Contáctenos</h1>
       <p class="mt-5 text-lg leading-relaxed text-gray-600">
@@ -141,7 +137,7 @@ const inputClass =
         </p>
       )}
       <div class="mb-6">
-        <Button type="submit" text="Enviar consulta" withFull={true} disabled={!hCaptchaSiteKey} />
+        <Button type="submit" text="Enviar consulta" withFull disabled={!hCaptchaSiteKey} />
       </div>
       <p
         class="text-base text-center text-gray-400 mt-4 min-h-[1.5rem]"
@@ -151,7 +147,7 @@ const inputClass =
         aria-atomic="true"
       ></p>
     </form>
-  </div>
+  </PageContainer>
 </Layout>
 
 <style>

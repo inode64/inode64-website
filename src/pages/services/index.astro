@@ -5,16 +5,12 @@ import { seoConfig } from "@/config/seo-config";
 import services from "../../data/services.json";
 import Button from "@/components/ui/Button.astro";
 import { serviceImages } from "@/assets/images/services";
+import PageContainer from "@/components/ui/PageContainer.astro";
 import PageHeader from "@/components/ui/PageHeader.astro";
 ---
 
-<Layout
-  title={seoConfig.services.title}
-  description={seoConfig.services.description}
-  image={seoConfig.services.image}
-  robots={seoConfig.services.robots}
->
-  <div class="lg:pt-24 sm:pt-24 pt-24 px-6 py-10 sm:py-12 lg:px-8">
+<Layout {...seoConfig.services}>
+  <PageContainer>
     <PageHeader title="Nuestros servicios">
       Ofrecemos una amplia gama de servicios diseñados para satisfacer las necesidades de nuestros clientes. Desde
       consultoría especializada hasta soluciones personalizadas, estamos aquí para ayudarte a alcanzar tus objetivos.
@@ -38,11 +34,11 @@ import PageHeader from "@/components/ui/PageHeader.astro";
           <Button
             href={`/services/${service.slug}`}
             text="Más información"
-            withFull={true}
+            withFull
             srText={`sobre ${service.title.toLowerCase()}`}
           />
         </div>
       </div>)}
     </div>
-  </div>
+  </PageContainer>
 </Layout>

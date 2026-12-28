@@ -2,8 +2,7 @@
 import services from "../../data/services.json";
 import Button from "../ui/Button.astro";
 
-// Filtrar primero los servicios que se van a mostrar (landing: true)
-const servicesToDisplay = services.filter((service) => service.landing === true);
+const servicesToDisplay = services.filter((service) => service.landing);
 ---
 
 <section
@@ -36,8 +35,7 @@ const servicesToDisplay = services.filter((service) => service.landing === true)
           <p class="mt-2 pb-4 text-gray-700">{service.shortDescription}</p>
         </div>
         <Button
-          type="button"
-          withFull={true}
+          withFull
           text="Más información"
           href={`/services/${service.slug}`}
           srText={`sobre ${service.title.toLowerCase()}`}
@@ -47,7 +45,7 @@ const servicesToDisplay = services.filter((service) => service.landing === true)
       <div class="p-6 lg:px-8">
         <p class="text-lg font-medium text-gray-900 sm:text-xl">Incluye:</p>
 
-        {service.details && Array.isArray(service.details) && <ul class="mt-2 space-y-2 sm:mt-4">
+        <ul class="mt-2 space-y-2 sm:mt-4">
           {service.details.map((detail) => <li class="flex items-center gap-1">
             <svg
               xmlns="https://www.w3.org/2000/svg"
@@ -62,11 +60,11 @@ const servicesToDisplay = services.filter((service) => service.landing === true)
 
             <span class="text-gray-700 text-sm">{detail}</span>
           </li>)}
-        </ul>}
+        </ul>
       </div>
     </div>)}
   </div>
   <div class="mt-8 text-center">
-    <Button type="button" text="Ver todos los servicios" href="/services" />
+    <Button text="Ver todos los servicios" href="/services" />
   </div>
 </section>

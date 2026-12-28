@@ -4,6 +4,7 @@ import type { GetStaticPaths } from "astro";
 import Layout from "@/layouts/Layout.astro";
 import projects from "@/data/open-source.json";
 import illustration from "@/assets/images/blog/post/inode64-infrastructure.png";
+import { absoluteUrl } from "@/utils/url";
 
 export const getStaticPaths = (() =>
   (["es", "en"] as const).flatMap((lang) =>
@@ -19,21 +20,18 @@ interface Props {
 }
 const { lang, project } = Astro.props;
 const en = lang === "en";
-const root = "/open-source/";
-const home = en ? root + "en/" : root;
-const suffix = project ? project.slug + "/" : "";
-const alternates = {
-  es: new URL(root + suffix, Astro.site).href,
-  en: new URL(root + "en/" + suffix, Astro.site).href,
-};
+const homes = { es: "/open-source/", en: "/open-source/en/" };
+const home = homes[lang];
+const suffix = project ? `${project.slug}/` : "";
+const alternates = { es: absoluteUrl(homes.es + suffix), en: absoluteUrl(homes.en + suffix) };
 const heading = en ? "Open source tools" : "Herramientas de código abierto";
 const description =
   project?.[lang].summary ??
   (en
     ? "Explore INODE64 tools for Linux, networking and software development. Try a demo or follow the first steps for each project."
     : "Explora las herramientas de INODE64 para Linux, redes y desarrollo. Prueba una demo o sigue los primeros pasos de cada proyecto.");
-const repo = project && "https://github.com/inode64/" + project.repo;
-const image = project ? "/open-source/images/" + project.slug + ".png" : illustration;
+const repo = project && `https://github.com/inode64/${project.repo}`;
+const projectImage = project && `/open-source/images/${project.slug}.png`;
 const schema = project
   ? {
       "@type": "SoftwareSourceCode",
@@ -49,7 +47,7 @@ const schema = project
         "@type": "ListItem",
         position: index + 1,
         name: item.name,
-        url: new URL(home + item.slug + "/", Astro.site).href,
+        url: absoluteUrl(`${home}${item.slug}/`),
       })),
     };
 ---
@@ -60,14 +58,13 @@ const schema = project
   title={`${project?.name ?? heading} | INODE64`}
   description={description}
   canonicalUrl={alternates[lang]}
-  image={image}
-  robots="index, follow"
-  structuredData={schema}
+  image={projectImage ?? illustration}
+  structuredData={[schema]}
 >
   <div class="mx-auto max-w-6xl px-6 pb-24 pt-28 sm:px-10">
     <div class="flex items-center justify-between gap-4 border-b border-gray-200 pb-4 font-semibold text-red-800">
       {project ? <a href={home} class="hover:underline"> ← {heading} </a> : <span>INODE64 / Open Source</span>}
-      <a href={(en ? root : root + "en/") + suffix} lang={en ? "es" : "en"} class="underline underline-offset-4">
+      <a href={homes[en ? "es" : "en"] + suffix} lang={en ? "es" : "en"} class="underline underline-offset-4">
         {en ? "Español" : "English"}
       </a>
     </div>
@@ -80,7 +77,7 @@ const schema = project
           <a class="rounded-md bg-red-800 px-5 py-3 text-white hover:bg-red-950" href={repo}>
             {en ? "View on GitHub" : "Ver en GitHub"} ↗
           </a>
-          <a class="underline underline-offset-4" href={repo + "#" + project.guide}>
+          <a class="underline underline-offset-4" href={`${repo}#${project.guide}`}>
             {en ? "Read the guide" : "Ver guía"}
           </a>
           {project.repo === "ui-spec" && <a
@@ -117,7 +114,7 @@ const schema = project
           </figure>
         ) : (
           <img
-            src={`/open-source/images/${project.slug}.png`}
+            src={projectImage}
             class="mt-10 w-full rounded-lg border border-gray-200"
             alt=""
             width="1280"
@@ -136,7 +133,7 @@ const schema = project
         </div>
         <ul class="grid gap-x-9 sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((item) => <li class="border-t border-gray-300">
-            <a class="group block h-full py-7" href={home + item.slug + "/"}>
+            <a class="group block h-full py-7" href={`${home}${item.slug}/`}>
               <div class="flex items-center gap-3 font-mono text-sm text-gray-600">
                 <svg
                   class="size-8 text-red-800"

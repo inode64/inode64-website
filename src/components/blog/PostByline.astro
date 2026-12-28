@@ -1,0 +1,22 @@
+---
+import { Image } from "astro:assets";
+import type { BlogPost } from "@/utils/blog";
+import { formatDate } from "@/utils/formatter";
+import felixAvatar from "@/assets/images/team/felix.webp";
+
+interface Props {
+  post: BlogPost;
+  class?: string;
+}
+
+const { post, class: className } = Astro.props;
+const { author, date } = post.data;
+---
+
+<div class:list={["relative flex items-center gap-x-4", className]}>
+  <Image src={felixAvatar} format="webp" class="size-12 rounded-full shadow" loading="lazy" alt={author} />
+  <div class="text-sm/6">
+    <p class="text-gray-500">{formatDate(date)}</p>
+    <p class="font-semibold text-gray-900">{author}</p>
+  </div>
+</div>

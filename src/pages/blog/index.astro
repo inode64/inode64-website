@@ -1,5 +1,7 @@
 ---
-const canonicalHref = new URL("/blog/1", Astro.site).href;
+import { absoluteUrl } from "@/utils/url";
+
+const canonicalHref = absoluteUrl("/blog/1");
 ---
 
 <html lang="es">

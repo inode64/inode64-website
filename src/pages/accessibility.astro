@@ -2,15 +2,11 @@
 import Layout from "@/layouts/Layout.astro";
 import { seoConfig } from "@/config/seo-config";
 import ObfuscatedContact from "@/components/ObfuscatedContact.astro";
+import PageContainer from "@/components/ui/PageContainer.astro";
 ---
 
-<Layout
-  title={seoConfig.accessibility.title}
-  description={seoConfig.accessibility.description}
-  image={seoConfig.accessibility.image}
-  robots={seoConfig.accessibility.robots}
->
-  <div class="lg:pt-24 sm:pt-24 pt-24 px-6 py-10 sm:py-12 lg:px-8">
+<Layout {...seoConfig.accessibility}>
+  <PageContainer>
     <div class="mx-auto max-w-4xl">
       <h1 class="text-4xl font-semibold tracking-tight text-balance text-gray-900 sm:text-5xl">
         Declaración de Accesibilidad
@@ -59,5 +55,5 @@ import ObfuscatedContact from "@/components/ObfuscatedContact.astro";
         <p class="text-gray-600">Esta declaración fue actualizada por última vez el 17 de enero de 2026.</p>
       </section>
     </div>
-  </div>
+  </PageContainer>
 </Layout>

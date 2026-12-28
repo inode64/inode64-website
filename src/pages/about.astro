@@ -4,16 +4,48 @@ import Layout from "@/layouts/Layout.astro";
 import { Image } from "astro:assets";
 import { icons } from "@/assets/icons";
 import about from "../assets/images/about/about.svg";
+import PageContainer from "@/components/ui/PageContainer.astro";
 import PageHeader from "@/components/ui/PageHeader.astro";
+
+const strengths = [
+  {
+    icon: icons.cloudAbout,
+    iconAlt: "Icono nube",
+    title: "Gestión y despliegue eficiente.",
+    text: "Implementamos estrategias efectivas para asegurar un funcionamiento óptimo de tus sistemas tecnológicos.",
+  },
+  {
+    icon: icons.lockAbout,
+    iconAlt: "Icono candado",
+    title: "Seguridad garantizada con certificados SSL.",
+    text: "Protegemos tus datos y los de tus clientes mediante estándares de seguridad de alto nivel.",
+  },
+  {
+    icon: icons.driveAbout,
+    iconAlt: "Icono disco ssd",
+    title: "Copias de seguridad automatizadas para tus datos.",
+    text: "Aseguramos la continuidad de tu negocio con respaldos regulares y seguros.",
+  },
+];
+
+const customServices = [
+  {
+    title: "Consultoría especializada.",
+    text: "Ofrecemos asesoramiento técnico para identificar las mejores soluciones tecnológicas para tu negocio.",
+  },
+  {
+    title: "Soporte técnico 24/7.",
+    text: "Nuestro equipo está disponible en todo momento para resolver cualquier incidencia o consulta técnica.",
+  },
+  {
+    title: "Integración de sistemas.",
+    text: "Facilitamos la conexión entre diferentes plataformas y herramientas para optimizar tus procesos.",
+  },
+];
 ---
 
-<Layout
-  title={seoConfig.about.title}
-  description={seoConfig.about.description}
-  image={seoConfig.about.image}
-  robots={seoConfig.about.robots}
->
-  <div class="lg:pt-24 sm:pt-24 pt-24 px-6 py-10 sm:py-12 lg:px-8">
+<Layout {...seoConfig.about}>
+  <PageContainer>
     <PageHeader title="Quiénes Somos">
       Ofrecemos soluciones tecnológicas para empresas, incluyendo administración de sistemas, hospedaje web, soluciones
       en la nube y mantenimiento de software. Nuestra misión es mejorar el rendimiento de tu negocio con tecnología
@@ -53,27 +85,10 @@ import PageHeader from "@/components/ui/PageHeader.astro";
               de nuestros clientes.
             </p>
             <ul role="list" class="mt-8 space-y-8 text-gray-600">
-              <li class="flex gap-x-3">
-                <Image src={icons.cloudAbout} alt="Icono nube" class="size-10" sizes="40px" />
-                <span>
-                  <strong class="font-semibold text-gray-900">Gestión y despliegue eficiente.</strong> Implementamos
-                  estrategias efectivas para asegurar un funcionamiento óptimo de tus sistemas tecnológicos.
-                </span>
-              </li>
-              <li class="flex gap-x-3">
-                <Image src={icons.lockAbout} alt="Icono candado" class="size-10" sizes="40px" />
-                <span>
-                  <strong class="font-semibold text-gray-900">Seguridad garantizada con certificados SSL.</strong>
-                  Protegemos tus datos y los de tus clientes mediante estándares de seguridad de alto nivel.
-                </span>
-              </li>
-              <li class="flex gap-x-3">
-                <Image src={icons.driveAbout} alt="Icono disco ssd" class="size-10" sizes="40px" />
-                <span>
-                  <strong class="font-semibold text-gray-900">Copias de seguridad automatizadas para tus datos.</strong>
-                  Aseguramos la continuidad de tu negocio con respaldos regulares y seguros.
-                </span>
-              </li>
+              {strengths.map(({ icon, iconAlt, title, text }) => <li class="flex gap-x-3">
+                <Image src={icon} alt={iconAlt} class="size-10" sizes="40px" />
+                <span> <strong class="font-semibold text-gray-900">{title}</strong> {text} </span>
+              </li>)}
             </ul>
             <p class="mt-8">
               Nos comprometemos a ofrecer un servicio excepcional, adaptándonos a las necesidades cambiantes del mercado
@@ -85,27 +100,10 @@ import PageHeader from "@/components/ui/PageHeader.astro";
               implementación de tecnología Thin Client para optimizar el uso de recursos.
             </p>
             <ul role="list" class="mt-8 space-y-8 text-gray-600">
-              <li class="flex gap-x-3">
+              {customServices.map(({ title, text }) => <li class="flex gap-x-3">
                 <Image src={icons.circleAbout} alt="Icono circulo" class="size-8" sizes="32px" />
-                <span>
-                  <strong class="font-semibold text-gray-900">Consultoría especializada.</strong> Ofrecemos
-                  asesoramiento técnico para identificar las mejores soluciones tecnológicas para tu negocio.
-                </span>
-              </li>
-              <li class="flex gap-x-3">
-                <Image src={icons.circleAbout} alt="Icono circulo" class="size-8" sizes="32px" />
-                <span>
-                  <strong class="font-semibold text-gray-900">Soporte técnico 24/7.</strong> Nuestro equipo está
-                  disponible en todo momento para resolver cualquier incidencia o consulta técnica.
-                </span>
-              </li>
-              <li class="flex gap-x-3">
-                <Image src={icons.circleAbout} alt="Icono circulo" class="size-8" sizes="32px" />
-                <span>
-                  <strong class="font-semibold text-gray-900">Integración de sistemas.</strong> Facilitamos la conexión
-                  entre diferentes plataformas y herramientas para optimizar tus procesos.
-                </span>
-              </li>
+                <span> <strong class="font-semibold text-gray-900">{title}</strong> {text} </span>
+              </li>)}
             </ul>
             <p class="mt-8">
               Nuestro enfoque está en construir relaciones a largo plazo con nuestros clientes, basadas en la confianza,
@@ -116,5 +114,5 @@ import PageHeader from "@/components/ui/PageHeader.astro";
         </div>
       </div>
     </div>
-  </div>
+  </PageContainer>
 </Layout>

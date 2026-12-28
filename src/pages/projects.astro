@@ -4,16 +4,12 @@ import Layout from "@/layouts/Layout.astro";
 import { seoConfig } from "@/config/seo-config";
 import { porfolioImages } from "@/assets/images/porfolio";
 import projects from "../data/projects.json";
+import PageContainer from "@/components/ui/PageContainer.astro";
 import PageHeader from "@/components/ui/PageHeader.astro";
 ---
 
-<Layout
-  title={seoConfig.projects.title}
-  description={seoConfig.projects.description}
-  image={seoConfig.projects.image}
-  robots={seoConfig.projects.robots}
->
-  <div class="lg:pt-24 sm:pt-24 pt-24 px-6 py-10 sm:py-12 lg:px-8">
+<Layout {...seoConfig.projects}>
+  <PageContainer>
     <PageHeader title="Proyectos web">
       Descubre una selección de proyectos que destacan por su originalidad, impacto y dedicación a la calidad. Cada
       proyecto es un testimonio de nuestro esfuerzo por ofrecer soluciones excepcionales y resultados sobresalientes.
@@ -38,5 +34,5 @@ import PageHeader from "@/components/ui/PageHeader.astro";
         </div>
       </article>)}
     </div>
-  </div>
+  </PageContainer>
 </Layout>

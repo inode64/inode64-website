@@ -2,6 +2,53 @@
 import Button from "../ui/Button.astro";
 import { Image } from "astro:assets";
 import { icons } from "@/assets/icons";
+
+const solutions = [
+  {
+    icon: icons.loading,
+    iconAlt: "Icono cargando",
+    title: "Administración de Sistemas",
+    description: "Gestión, configuración y mantenimiento de servidores y redes empresariales.",
+    features: [
+      "Monitorización proactiva 24/7",
+      "Administración de sistemas Linux y Windows",
+      "Automatización con Ansible y scripts personalizados",
+    ],
+  },
+  {
+    icon: icons.lock,
+    iconAlt: "Icono candado",
+    title: "Hospedaje Web Profesional",
+    description: "Soluciones de hosting seguras, rápidas y escalables para tu empresa.",
+    features: [
+      "Servidores dedicados o compartidos",
+      "Certificados SSL y backups automáticos",
+      "Panel de control personalizado",
+    ],
+  },
+  {
+    icon: icons.cloud,
+    iconAlt: "Icono nube",
+    title: "Servicios en la Nube",
+    description: "Infraestructura cloud para almacenamiento, gestión de datos y aplicaciones empresariales.",
+    features: [
+      "Soluciones híbridas o 100% en la nube",
+      "Integración con Google Cloud, AWS y Azure",
+      "Escalabilidad según demanda",
+    ],
+  },
+  {
+    icon: icons.finger,
+    iconAlt: "Icono huella",
+    title: "Mantenimiento de Software y Hardware",
+    description: "Soporte técnico especializado para garantizar el funcionamiento de tus equipos y sistemas.",
+    features: [
+      "Diagnóstico y reparación de hardware",
+      "Actualización de software y sistemas operativos",
+      "Mantenimiento preventivo y correctivo",
+    ],
+  },
+];
 ---
 
 <section id="soluciones" class="bg-gray-50 py-24 sm:py-22">
@@ -18,74 +65,24 @@ import { icons } from "@/assets/icons";
     </div>
     <div class="mx-auto mt-16 max-w-2xl sm:mt-20 lg:mt-24 lg:max-w-4xl">
       <dl class="grid max-w-xl grid-cols-1 gap-x-8 gap-y-10 lg:max-w-none lg:grid-cols-2 lg:gap-y-16">
-        <div class="relative pl-16">
+        {solutions.map(({ icon, iconAlt, title, description, features }) => <div class="relative pl-16">
           <dt class="text-base/7 font-semibold text-gray-900">
             <div class="absolute top-0 left-0 flex size-10 items-center justify-center rounded-lg bg-red-800">
-              <Image src={icons.loading} class="p-2" loading="lazy" alt="Icono cargando" sizes="40px" />
+              <Image src={icon} class="p-2" loading="lazy" alt={iconAlt} sizes="40px" />
             </div>
-            Administración de Sistemas
+            {title}
           </dt>
           <dd class="mt-2 text-base/7 text-gray-600">
-            Gestión, configuración y mantenimiento de servidores y redes empresariales.
+            {description}
             <ul class="mt-2 list-disc list-inside text-sm text-gray-500">
-              <li>Monitorización proactiva 24/7</li>
-              <li>Administración de sistemas Linux y Windows</li>
-              <li>Automatización con Ansible y scripts personalizados</li>
+              {features.map((feature) => <li>{feature}</li>)}
             </ul>
           </dd>
-        </div>
-        <div class="relative pl-16">
-          <dt class="text-base/7 font-semibold text-gray-900">
-            <div class="absolute top-0 left-0 flex size-10 items-center justify-center rounded-lg bg-red-800">
-              <Image src={icons.lock} class="p-2" loading="lazy" alt="Icono candado" sizes="40px" />
-            </div>
-            Hospedaje Web Profesional
-          </dt>
-          <dd class="mt-2 text-base/7 text-gray-600">
-            Soluciones de hosting seguras, rápidas y escalables para tu empresa.
-            <ul class="mt-2 list-disc list-inside text-sm text-gray-500">
-              <li>Servidores dedicados o compartidos</li>
-              <li>Certificados SSL y backups automáticos</li>
-              <li>Panel de control personalizado</li>
-            </ul>
-          </dd>
-        </div>
-        <div class="relative pl-16">
-          <dt class="text-base/7 font-semibold text-gray-900">
-            <div class="absolute top-0 left-0 flex size-10 items-center justify-center rounded-lg bg-red-800">
-              <Image src={icons.cloud} class="p-2" loading="lazy" alt="Icono nube" sizes="40px" />
-            </div>
-            Servicios en la Nube
-          </dt>
-          <dd class="mt-2 text-base/7 text-gray-600">
-            Infraestructura cloud para almacenamiento, gestión de datos y aplicaciones empresariales.
-            <ul class="mt-2 list-disc list-inside text-sm text-gray-500">
-              <li>Soluciones híbridas o 100% en la nube</li>
-              <li>Integración con Google Cloud, AWS y Azure</li>
-              <li>Escalabilidad según demanda</li>
-            </ul>
-          </dd>
-        </div>
-        <div class="relative pl-16">
-          <dt class="text-base/7 font-semibold text-gray-900">
-            <div class="absolute top-0 left-0 flex size-10 items-center justify-center rounded-lg bg-red-800">
-              <Image src={icons.finger} class="p-2" loading="lazy" alt="Icono huella" sizes="40px" />
-            </div>
-            Mantenimiento de Software y Hardware
-          </dt>
-          <dd class="mt-2 text-base/7 text-gray-600">
-            Soporte técnico especializado para garantizar el funcionamiento de tus equipos y sistemas.
-            <ul class="mt-2 list-disc list-inside text-sm text-gray-500">
-              <li>Diagnóstico y reparación de hardware</li>
-              <li>Actualización de software y sistemas operativos</li>
-              <li>Mantenimiento preventivo y correctivo</li>
-            </ul>
-          </dd>
-        </div>
+        </div>)}
       </dl>
     </div>
     <div class="mt-10 mb-15 text-center">
-      <Button type="button" text="Solicite una auditoría gratuita" href="/contact" />
+      <Button text="Solicite una auditoría gratuita" href="/contact" />
     </div>
   </div>
 </section>

@@ -1,10 +1,15 @@
 import assert from "node:assert/strict";
-import { spawn } from "node:child_process";
-import { mkdtemp, rm } from "node:fs/promises";
+import { execFileSync, spawn } from "node:child_process";
+import { once } from "node:events";
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { createServer as createHttpServer } from "node:http";
+import { createServer as createHttpsServer } from "node:https";
+import { createServer as createTcpServer } from "node:net";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import test from "node:test";
 
+const php = process.env.PHP_BINARY || "php";
 const runner = `
 $_SERVER = json_decode(getenv('TEST_SERVER'), true);
 $_POST = json_decode(getenv('TEST_POST'), true);
@@ -23,11 +28,12 @@ const validFields = {
 async function fixture(t) {
   const directory = await mkdtemp(join(tmpdir(), "contact-test-"));
   t.after(() => rm(directory, { recursive: true, force: true }));
-  return async ({ fields = {}, server = {}, env = {}, storage = directory } = {}) => {
+  return async ({ fields = {}, server = {}, env = {}, ini = [], storage = directory } = {}) => {
     const inherited = Object.fromEntries(
       Object.entries(process.env).filter(([key]) => !/^(CONTACT_|MAILER_|SENDER_CONTACT_)/.test(key)),
     );
-    const child = spawn(process.env.PHP_BINARY || "php", ["-d", `sys_temp_dir=${storage}`, "-r", runner], {
+    const options = [`sys_temp_dir=${storage}`, ...ini].flatMap((option) => ["-d", option]);
+    const child = spawn(php, [...options, "-r", runner], {
       env: {
         ...inherited,
         MAILER_DSN: "null://null",
@@ -56,8 +62,88 @@ async function fixture(t) {
     assert.equal(exitCode, 0, stderr);
     const match = stderr.match(/STATUS=(\d+)/);
     assert.ok(match, stderr);
-    return { status: Number(match[1]), body: JSON.parse(stdout) };
+    return { status: Number(match[1]), body: JSON.parse(stdout), log: stderr };
   };
+}
+
+async function listen(t, server) {
+  server.listen(0, "127.0.0.1");
+  await once(server, "listening");
+  t.after(() => server.close());
+  return server.address().port;
+}
+
+// Stands in for hCaptcha behind a proxy, so the endpoint runs unchanged and no request leaves the machine.
+async function fakeCaptcha(t, status, answer) {
+  const { key, cert } = JSON.parse(
+    execFileSync(php, [
+      "-r",
+      `$key = openssl_pkey_new(['private_key_type' => OPENSSL_KEYTYPE_EC, 'curve_name' => 'prime256v1']);
+      $cert = openssl_csr_sign(openssl_csr_new(['commonName' => 'api.hcaptcha.com'], $key), null, $key, 1);
+      openssl_pkey_export($key, $keyPem);
+      openssl_x509_export($cert, $certPem);
+      echo json_encode(['key' => $keyPem, 'cert' => $certPem]);`,
+    ]),
+  );
+  const directory = await mkdtemp(join(tmpdir(), "contact-test-ca-"));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  const authority = join(directory, "ca.pem");
+  await writeFile(authority, cert);
+
+  const requests = [];
+  const captcha = createHttpsServer({ key, cert }, async (request, response) => {
+    const body = (await request.toArray()).join("");
+    requests.push({ host: request.headers.host, url: request.url, ...Object.fromEntries(new URLSearchParams(body)) });
+    response.writeHead(status, { "Content-Type": "application/json", Connection: "close" }).end(JSON.stringify(answer));
+  });
+  const proxy = createHttpServer().on("connect", (_, socket) => {
+    socket.write("HTTP/1.1 200 Connection established\r\n\r\n");
+    captcha.emit("connection", socket);
+  });
+  const port = await listen(t, proxy);
+
+  return {
+    requests,
+    ini: [`curl.cainfo=${authority}`],
+    env: {
+      https_proxy: `http://127.0.0.1:${port}`,
+      no_proxy: "",
+      NO_PROXY: "",
+      CONTACT_HCAPTCHA_SECRET: "secret",
+      CONTACT_HCAPTCHA_SITEKEY: "sitekey",
+    },
+  };
+}
+
+async function fakeMailServer(t) {
+  const messages = [];
+  const server = createTcpServer((socket) => {
+    let pending = "";
+    let message;
+    socket.write("220 test\r\n");
+    socket.on("data", (data) => {
+      const lines = (pending + data).split("\r\n");
+      pending = lines.pop();
+      for (const line of lines) {
+        if (message && line === ".") {
+          messages.push(message.join("\n"));
+          message = undefined;
+          socket.write("250 OK\r\n");
+        } else if (message) message.push(line);
+        else if (line === "DATA") {
+          message = [];
+          socket.write("354 OK\r\n");
+        } else if (line === "QUIT") socket.end("221 OK\r\n");
+        else socket.write("250 OK\r\n");
+      }
+    });
+  });
+  return { messages, dsn: `smtp://127.0.0.1:${await listen(t, server)}?auto_tls=false` };
+}
+
+function decodeQuotedPrintable(text) {
+  const bytes = text.replace(/=\n/g, "").replace(/=([0-9A-F]{2})/g, (_, hex) => String.fromCharCode(`0x${hex}`));
+  return Buffer.from(bytes, "latin1").toString("utf8");
 }
 
 test("GET is rejected as JSON", async (t) => {
@@ -146,4 +232,42 @@ test("parallel requests share the five-attempt limit", async (t) => {
 test("unavailable rate limit storage fails closed", async (t) => {
   const request = await fixture(t);
   assert.equal((await request({ storage: "/nonexistent-contact-test-directory" })).status, 503);
+});
+
+test("a valid request is delivered with the visitor's data", async (t) => {
+  const request = await fixture(t);
+  const captcha = await fakeCaptcha(t, 200, { success: true });
+  const mail = await fakeMailServer(t);
+  const response = await request({
+    fields: { ...validFields, mensaje: "Primera línea\r\nSegunda línea", "h-captcha-response": "token" },
+    ini: captcha.ini,
+    env: {
+      ...captcha.env,
+      MAILER_DSN: mail.dsn,
+      CONTACT_FORM_TO_EMAIL: "destino@example.test",
+      CONTACT_FORM_FROM_EMAIL: "web@example.test",
+    },
+  });
+  assert.deepEqual([response.status, response.body.success], [200, true], response.log);
+  assert.deepEqual(captcha.requests, [
+    {
+      host: "api.hcaptcha.com",
+      url: "/siteverify",
+      secret: "secret",
+      sitekey: "sitekey",
+      response: "token",
+      remoteip: "192.0.2.1",
+    },
+  ]);
+  assert.equal(mail.messages.length, 1);
+  const message = decodeQuotedPrintable(mail.messages[0]);
+  assert.match(message, /^From: INODE64 <web@example\.test>$/m);
+  assert.match(message, /^To: destino@example\.test$/m);
+  assert.match(message, /^Reply-To: Prueba Local <test@example\.invalid>$/m);
+  assert.ok(
+    message.endsWith(
+      "Nombre: Prueba Local\nEmail: test@example.invalid\nTeléfono: 000000000\nIP: 192.0.2.1\n\nMensaje:\nPrimera línea\nSegunda línea",
+    ),
+    message,
+  );
 });

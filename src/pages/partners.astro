@@ -4,16 +4,12 @@ import Layout from "@/layouts/Layout.astro";
 import { seoConfig } from "@/config/seo-config";
 import { partnerImages } from "@/assets/images/partners";
 import partners from "../data/partners.json";
+import PageContainer from "@/components/ui/PageContainer.astro";
 import PageHeader from "@/components/ui/PageHeader.astro";
 ---
 
-<Layout
-  title={seoConfig.partners.title}
-  description={seoConfig.partners.description}
-  image={seoConfig.partners.image}
-  robots={seoConfig.partners.robots}
->
-  <div class="lg:pt-24 sm:pt-24 pt-24 px-6 py-10 sm:py-12 lg:px-8">
+<Layout {...seoConfig.partners}>
+  <PageContainer>
     <PageHeader title="Partners">
       Descubre las empresas que colaboran con INODE64, formando alianzas estratégicas para impulsar la innovación y el
       desarrollo de soluciones tecnológicas avanzadas. Juntos, creamos un impacto positivo en la industria.
@@ -41,5 +37,5 @@ import PageHeader from "@/components/ui/PageHeader.astro";
         </li>)}
       </ul>
     </div>
-  </div>
+  </PageContainer>
 </Layout>

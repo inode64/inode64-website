@@ -1,7 +1,7 @@
 ---
 import { ClientRouter } from "astro:transitions";
 import "../styles/global.css";
-import { seoConfig, logoInode } from "@/config/seo-config";
+import { logoInode, seoConfig } from "@/config/seo-config";
 import { siteConfig } from "@/config/site-config";
 import { absoluteUrl, organizationId, websiteId } from "@/utils/url";
 import favicon from "../assets/favicon.png";
@@ -22,7 +22,7 @@ interface Props {
   author?: string;
   publishedTime?: string;
   articleTags?: string[];
-  structuredData?: Record<string, unknown> | Array<Record<string, unknown>>;
+  structuredData?: Array<Record<string, unknown>>;
 }
 
 const {
@@ -30,20 +30,19 @@ const {
   alternates,
   title = seoConfig.home.title,
   description = seoConfig.home.description,
-  image = seoConfig.home.image,
-  robots = seoConfig.home.robots,
+  image = logoInode,
+  robots = "index, follow",
   canonicalUrl,
   ogType = "website",
   author = "INODE64",
   publishedTime,
   articleTags = [],
-  structuredData,
+  structuredData = [],
 } = Astro.props;
 
 const canonicalHref = canonicalUrl ?? Astro.url.href;
-const ogImageUrl = absoluteUrl(typeof image === "string" ? image : image.src);
-const ogImageWidth = typeof image === "string" ? undefined : image.width;
-const ogImageHeight = typeof image === "string" ? undefined : image.height;
+const ogImage: Pick<ImageMetadata, "src"> & Partial<ImageMetadata> = typeof image === "string" ? { src: image } : image;
+const ogImageUrl = absoluteUrl(ogImage.src);
 
 const organizationSchema = {
   "@type": "Organization",
@@ -73,10 +72,9 @@ const webPageSchema = {
   inLanguage: lang,
 };
 
-const extraStructuredData = Array.isArray(structuredData) ? structuredData : structuredData ? [structuredData] : [];
 const structuredDataJson = JSON.stringify({
   "@context": "https://schema.org",
-  "@graph": [organizationSchema, websiteSchema, webPageSchema, ...extraStructuredData],
+  "@graph": [organizationSchema, websiteSchema, webPageSchema, ...structuredData],
 });
 ---
 
@@ -105,8 +103,8 @@ const structuredDataJson = JSON.stringify({
     <meta property="og:site_name" content={siteConfig.title} />
     <meta property="og:locale" content={lang === "en" ? "en_US" : siteConfig.locale} />
     <meta property="og:image:alt" content={title} />
-    {ogImageWidth && <meta property="og:image:width" content={ogImageWidth.toString()} />}
-    {ogImageHeight && <meta property="og:image:height" content={ogImageHeight.toString()} />}
+    {ogImage.width && <meta property="og:image:width" content={String(ogImage.width)} />}
+    {ogImage.height && <meta property="og:image:height" content={String(ogImage.height)} />}
 
     <meta name="robots" content={robots} />
 
@@ -114,7 +112,7 @@ const structuredDataJson = JSON.stringify({
     <link rel="alternate" hreflang="es" href={alternates?.es ?? canonicalHref} />
     {alternates && <link rel="alternate" hreflang="en" href={alternates.en} />}
 
-    <link rel="alternate" type="application/rss+xml" title="INODE64's Blog" href={new URL("rss.xml", Astro.site)} />
+    <link rel="alternate" type="application/rss+xml" title="INODE64's Blog" href={absoluteUrl("/rss.xml")} />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
@@ -149,12 +147,12 @@ const structuredDataJson = JSON.stringify({
     <div
       lang="es"
       id="cookie-consent"
-      class="fixed bottom-0 left-0 right-0 bg-gray-800 text-white p-4 z-50 hidden"
+      class="fixed bottom-0 left-0 right-0 bg-gray-800 text-white p-4 z-50"
       role="dialog"
       aria-modal="true"
       aria-labelledby="cookie-consent-title"
       aria-describedby="cookie-consent-text"
-      aria-hidden="true"
+      hidden
     >
       <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between">
         <div class="text-sm mb-4 sm:mb-0 sm:mr-4">
@@ -174,29 +172,19 @@ const structuredDataJson = JSON.stringify({
       document.addEventListener("astro:page-load", () => {
         const banner = document.getElementById("cookie-consent");
         const acceptBtn = document.getElementById("accept-cookies");
-        let lastFocused: Element | null = null;
+        if (!banner || !acceptBtn || localStorage.getItem("cookies-accepted")) return;
 
-        if (banner && !localStorage.getItem("cookies-accepted")) {
-          lastFocused = document.activeElement;
-          banner.classList.remove("hidden");
-          banner.setAttribute("aria-hidden", "false");
-          if (acceptBtn instanceof HTMLElement) {
-            acceptBtn.focus();
+        const lastFocused = document.activeElement;
+        banner.hidden = false;
+        acceptBtn.focus();
+
+        acceptBtn.addEventListener("click", () => {
+          localStorage.setItem("cookies-accepted", "true");
+          banner.hidden = true;
+          if (lastFocused instanceof HTMLElement) {
+            lastFocused.focus();
           }
-        }
-
-        if (acceptBtn) {
-          acceptBtn.addEventListener("click", () => {
-            localStorage.setItem("cookies-accepted", "true");
-            if (banner) {
-              banner.classList.add("hidden");
-              banner.setAttribute("aria-hidden", "true");
-            }
-            if (lastFocused instanceof HTMLElement) {
-              lastFocused.focus();
-            }
-          });
-        }
+        });
       });
     </script>
   </body>

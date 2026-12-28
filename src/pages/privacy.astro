@@ -2,18 +2,14 @@
 import Layout from "@/layouts/Layout.astro";
 import { seoConfig } from "@/config/seo-config";
 import ObfuscatedContact from "@/components/ObfuscatedContact.astro";
+import PageContainer from "@/components/ui/PageContainer.astro";
 import PageHeader from "@/components/ui/PageHeader.astro";
 
 const SITE = import.meta.env.SITE;
 ---
 
-<Layout
-  title={seoConfig.privacy.title}
-  description={seoConfig.privacy.description}
-  image={seoConfig.privacy.image}
-  robots={seoConfig.privacy.robots}
->
-  <div class="lg:pt-24 sm:pt-24 pt-24 px-6 py-10 sm:py-12 lg:px-8">
+<Layout {...seoConfig.privacy}>
+  <PageContainer>
     <PageHeader title="Política de privacidad" />
     <div class="mx-auto mt-10 max-w-2xl border-t border-gray-200 pt-10 sm:mt-16 sm:pt-16 lg:mx-auto lg:max-w-5xl">
       <h2 class="text-2xl font-semibold text-gray-900">1. Responsable del tratamiento</h2>
@@ -127,5 +123,5 @@ const SITE = import.meta.env.SITE;
       <p class="mt-8 text-gray-700">Alojamiento de la página Web: OVH, 140, quai Sartel, 59 000 ROUBAIX, Francia.</p>
       <p class="mt-4 text-gray-700">Última actualización: 28 de diciembre de 2026.</p>
     </div>
-  </div>
+  </PageContainer>
 </Layout>
