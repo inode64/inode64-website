@@ -83,40 +83,22 @@ function verify_hcaptcha(string $secret, string $sitekey, string $response, stri
         ]
     );
 
-    if (function_exists('curl_init')) {
-        $ch = curl_init('https://api.hcaptcha.com/siteverify');
-        curl_setopt_array(
-            $ch,
-            [
-                CURLOPT_POST => true,
-                CURLOPT_POSTFIELDS => $payload,
-                CURLOPT_RETURNTRANSFER => true,
-                CURLOPT_TIMEOUT => 10,
-                CURLOPT_HTTPHEADER => ['Content-Type: application/x-www-form-urlencoded'],
-            ]
-        );
-        $raw = curl_exec($ch);
-        $status = curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
-        curl_close($ch);
+    $ch = curl_init('https://api.hcaptcha.com/siteverify');
+    curl_setopt_array(
+        $ch,
+        [
+            CURLOPT_POST => true,
+            CURLOPT_POSTFIELDS => $payload,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_TIMEOUT => 10,
+            CURLOPT_HTTPHEADER => ['Content-Type: application/x-www-form-urlencoded'],
+        ]
+    );
+    $raw = curl_exec($ch);
+    $status = curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
 
-        if (!is_string($raw) || $status < 200 || $status >= 300) {
-            return false;
-        }
-    } else {
-        $context = stream_context_create(
-            [
-                'http' => [
-                    'method' => 'POST',
-                    'header' => "Content-Type: application/x-www-form-urlencoded\r\n",
-                    'content' => $payload,
-                    'timeout' => 10,
-                ],
-            ]
-        );
-        $raw = @file_get_contents('https://api.hcaptcha.com/siteverify', false, $context);
-        if (!is_string($raw) || $raw === '') {
-            return false;
-        }
+    if (!is_string($raw) || $status < 200 || $status >= 300) {
+        return false;
     }
 
     $decoded = json_decode($raw, true);
@@ -182,7 +164,7 @@ if (!is_file($autoloadPath)) {
 
 require_once $autoloadPath;
 
-$allowedOrigins = env_value('CONTACT_ALLOWED_ORIGINS', env_value('CONTACT_ALLOWED_ORIGIN'));
+$allowedOrigins = env_value('CONTACT_ALLOWED_ORIGINS');
 if ($allowedOrigins === null) {
     unavailable('Allowed origins are not configured.');
 }
@@ -265,7 +247,7 @@ if ($captchaResponse === '' || !verify_hcaptcha($captchaSecret, $captchaSitekey,
 $recipient = env_value('CONTACT_FORM_TO_EMAIL', env_value('SENDER_CONTACT_EMAIL'));
 $fromEmail = env_value('CONTACT_FORM_FROM_EMAIL', $recipient);
 $fromName = env_value('CONTACT_FORM_FROM_NAME', 'INODE64');
-$mailerDsn = env_value('MAILER_DSN', env_value('CONTACT_MAILER_DSN'));
+$mailerDsn = env_value('MAILER_DSN');
 
 if ($recipient === null || !filter_var($recipient, FILTER_VALIDATE_EMAIL)) {
     unavailable('Recipient is not configured.');

@@ -1,7 +1,6 @@
 [
   {
     "name": "Azabache Grupo",
-    "logo": "azabache.webp",
     "website": "https://www.azabache.es",
     "features": [
       "Optimización web para indexación en buscadores y SEO",
@@ -14,7 +13,6 @@
   },
   {
     "name": "Dizumo",
-    "logo": "dizumo-logo.png",
     "website": "https://www.dizumo.es",
     "features": [
       "Pasarela de pago VISA y PAYPAL",
@@ -27,7 +25,6 @@
   },
   {
     "name": "STP-woodflooring",
-    "logo": "stpwoodflooring-logo.png",
     "website": "https://www.stp-woodflooring.com",
     "features": [
       "Maquetación según diseño exclusivo y usabilidad",
@@ -40,7 +37,6 @@
   },
   {
     "name": "Col·legi Grans i Menuts",
-    "logo": "gransimenuts-logo.png",
     "website": "https://www.gransimenuts.com",
     "features": [
       "Boletines",
@@ -53,7 +49,6 @@
   },
   {
     "name": "Fino y Gómez",
-    "logo": "finoygomez-logo.png",
     "website": "https://www.finoygomez.com",
     "features": [
       "Boletines",
@@ -67,7 +62,6 @@
   },
   {
     "name": "Babysuommo",
-    "logo": "babysuommo-logo.png",
     "website": "https://www.babysuommo.com",
     "features": [
       "Pasarela de pago VISA",
@@ -81,7 +75,6 @@
   },
   {
     "name": "Shear",
-    "logo": "shear-logo.png",
     "website": "https://www.shear.es",
     "features": [
       "Boletines y Gráficas informativas y de publicidad",
@@ -93,21 +86,18 @@
   },
   {
     "name": "Club de Escacs Vila-Real",
-    "logo": "escacsvilareal-logo.png",
     "website": "https://www.escacsvila-real.com",
     "features": ["Noticias", "Promoción de actividades", "Foro", "Administrable por el cliente"],
     "screenshot": "clubescacs"
   },
   {
     "name": "Preventec",
-    "logo": "preventec-logo.png",
     "website": "https://www.preventec.es",
     "features": ["E-commerce", "Zona de clientes", "Enlaces a marcas", "Administrable por el cliente"],
     "screenshot": "preventec"
   },
   {
     "name": "Proarpro",
-    "logo": "proarpro-logo.png",
     "website": "https://www.proarpro.com",
     "features": [
       "Optimizada para venta de viviendas en el mercado Europeo",
@@ -119,7 +109,6 @@
   },
   {
     "name": "Azulejera Alcorense",
-    "logo": "alcorense-logo.png",
     "website": "https://www.azulejeraalcorense.com",
     "features": [
       "Multiidioma (Español, Inglés, Francés)",
