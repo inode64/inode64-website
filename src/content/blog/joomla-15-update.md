@@ -44,7 +44,7 @@ do
 done
 ```
 
-📄 <a href="/downloads/update_joomla15.sh" download>Descargar update_joomla15.sh (411 bytes)</a>
+📄 <a href="/downloads/update_joomla15.txt" download="update_joomla15.sh">Descargar update_joomla15.sh (411 bytes)</a>
 
 ---
 
