@@ -8,4 +8,4 @@
 ## Parameters
 
 - Line color: #9f0811
-- Icon Size: 200px
+- Icon Size: 800px

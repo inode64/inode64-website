@@ -1,5 +1,5 @@
 ---
-title: Envió de mensajes desde PHP internacionalizado
+title: Envío de mensajes desde PHP internacionalizado
 date: 2010-06-04
 description: Aprende cómo enviar correos electrónicos internacionalizados en PHP utilizando mb_send_mail() y mejores prácticas para garantizar compatibilidad y soporte multilenguaje.
 author: Francisco Javier Félix Belmonte

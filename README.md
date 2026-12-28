@@ -41,7 +41,7 @@ npm ci
 ```
 
 Para mostrar los datos de contacto, copiar `.env.template` a `.env` y rellenar las variables de Astro. Sin `.env`, la web
-también compila, pero esos datos quedan vacíos:
+también compila, pero muestra «[dato no disponible]» en lugar del correo y el teléfono y no enlaza WhatsApp:
 
 | Variable                               | Uso                                                                                |
 | -------------------------------------- | ---------------------------------------------------------------------------------- |
@@ -80,7 +80,7 @@ Esto iniciará el servidor de desarrollo en `http://localhost:4321`
 ### 2.5. Estructura del proyecto
 
 ```text
-├── public/                   # Recursos estáticos (favicon, logos, etc.)
+├── public/                   # Se publica sin cambios: favicon, .htaccess y formulario PHP
 ├── src/                      # Código fuente principal
 │   ├── assets/               # Imágenes e iconos que Astro optimiza
 │   ├── components/           # Componentes Astro reutilizables
@@ -131,14 +131,19 @@ Cada entrada es un archivo `.md` cuyo nombre forma la dirección: `por-que-gento
 1. Copiar `aa-plantilla.md` con el nombre definitivo.
 2. Guardar la portada en `src/assets/images/blog/post/`.
 3. Rellenar los metadatos. Son obligatorios `title`, `date` (`AAAA-MM-DD`), `description`, `author`, `image` (nombre de la portada, sin extensión), `category` y `tags`.
-4. Quitar `isDraft: true` para publicarla. Los borradores no aparecen en la web.
-5. Ejecutar `npm test`, que avisa si falta la portada.
+4. Escribir los apartados desde el segundo nivel (`##`): el título ya es el encabezado principal de la página.
+5. Quitar `isDraft: true` para publicarla. Los borradores no aparecen en la web.
+6. Ejecutar `npm test`, que avisa si falta la portada.
 
 ### 3.3. Configuración del sitio y SEO
 
-Existe un archivo de configuración `seo-config.ts` donde se centralizan los metadatos por sección. Esto permite una gestión global del SEO y compartir estructura entre páginas.
+`src/config/seo-config.ts` reúne el título y la descripción de cada sección. Una página que no indica `image` ni `robots` usa el logotipo y `index, follow`.
 
 Una página con `noindex` en `robots` debe figurar también en `noindexPages`, en `astro.config.mjs`, para que el sitemap no la incluya.
+
+### 3.4. Enlaces internos
+
+Terminan en barra (`/about/`), también en el blog y en los archivos JSON. Sin ella, Apache responde con una redirección y `npm run dev`, con un error 404.
 
 ---
 
@@ -174,13 +179,16 @@ El servidor valida campos, longitudes, aceptación de privacidad, honeypot, orig
 
 Configurar `PUBLIC_HCAPTCHA_SITEKEY` en `.env` antes de compilar. Registrar en hCaptcha los dominios que muestran el formulario. Sin sitekey, la interfaz muestra los medios alternativos de contacto y desactiva el envío.
 
-Las variables de ejecución deben llegar al proceso PHP-FPM; PHP no carga `.env` automáticamente:
+Las variables de ejecución deben llegar al proceso PHP-FPM; PHP no carga `.env` automáticamente. Si falta alguna de las cuatro primeras, el formulario responde 503:
 
 - `CONTACT_HCAPTCHA_SITEKEY`: la misma sitekey pública usada al compilar.
 - `CONTACT_HCAPTCHA_SECRET`: secreto privado de hCaptcha, nunca una variable `PUBLIC_*`.
 - `CONTACT_ALLOWED_ORIGINS`: orígenes HTTPS separados por comas, sin barra final, por ejemplo `https://inode64.com,https://www.inode64.com`.
 - `MAILER_DSN`: transporte de Symfony. Para un MTA local que acepte correo desde loopback, puede usarse `smtp://127.0.0.1:25?auto_tls=false`; las conexiones a servidores remotos deben usar TLS. Con `sendmail://default`, comprobar que el MTA respeta el remitente de retorno y no lo sustituye por el usuario del proceso PHP.
-- `CONTACT_FORM_TO_EMAIL`, `CONTACT_FORM_FROM_EMAIL` y `CONTACT_FORM_FROM_NAME`: destinatario y remitente propios. El correo del visitante se usa como `Reply-To`.
+- `CONTACT_FORM_TO_EMAIL`: destinatario. Si no está definido, se usa `SENDER_CONTACT_EMAIL`; sin ninguno de los dos, el formulario también responde 503.
+- `CONTACT_FORM_FROM_EMAIL` y `CONTACT_FORM_FROM_NAME`: remitente. Por defecto, el destinatario e `INODE64`. El correo del visitante se usa como `Reply-To`.
+
+El motivo de cada respuesta 503, los rechazos de hCaptcha y los errores de entrega quedan en el registro de errores de PHP con el prefijo `inode64 contact form:`.
 
 Instalar las dependencias PHP desde la raíz con `composer install --no-dev --prefer-dist --optimize-autoloader`. El DocumentRoot debe ser `dist/`, con `vendor/` y `.env` fuera del acceso público. Configurar un handler PHP para `/contact/send.php`, impedir servir otros archivos PHP como texto y limitar el cuerpo de la petición a 64 KiB. No usar claves de prueba de hCaptcha en producción.
 
@@ -190,7 +198,7 @@ Instalar las dependencias PHP desde la raíz con `composer install --no-dev --pr
 npm test
 ```
 
-Las pruebas de `tests/contact.test.mjs` no envían correo ni consultan hCaptcha. Cubren validación, orígenes, configuración ausente y límite de intentos concurrentes. La entrega real requiere una prueba adicional con el MTA y hCaptcha configurados.
+Las pruebas de `tests/contact.test.mjs` sustituyen hCaptcha y el servidor de correo por otros locales, así que no salen del equipo. Cubren validación, orígenes, configuración ausente, límite de intentos concurrentes, rechazos de hCaptcha y contenido del mensaje. La entrega real requiere una prueba adicional con el MTA y hCaptcha configurados.
 
 ---
 
@@ -214,14 +222,23 @@ Puedes hacer una vista previa de producción con:
 npm run preview
 ```
 
-En producción, generar primero el build en un directorio temporal del mismo sistema de archivos y comprobarlo antes de sustituir `dist/`. Conservar durante al menos 24 horas los archivos de `_astro/` de la versión anterior, sin sobrescribir los nuevos: las páginas abiertas o guardadas en caché pueden seguir solicitándolos. `public/.htaccess` configura la revalidación del HTML (`Cache-Control: no-cache`) y debe publicarse también; los archivos con hash conservan su caché independiente.
+En producción:
+
+1. Actualizar el checkout con `git pull --ff-only`.
+2. Si ha cambiado `package-lock.json`, ejecutar `npm ci`. Si ha cambiado `composer.lock`, repetir el `composer install` del apartado 5.3.
+3. Ejecutar `npm test`.
+4. Generar la web en una carpeta temporal del mismo sistema de archivos y comprobarla: `npm run build -- --outDir <carpeta>`.
+5. Copiar los archivos de la versión anterior que falten en la nueva: `cp -r --update=none dist/_astro <carpeta>/`. Las páginas abiertas o guardadas en caché pueden seguir solicitándolos durante al menos 24 horas.
+6. Sustituir `dist/`. Con coreutils 9.5 o posterior, `mv --exchange -T <carpeta> dist` intercambia las dos carpetas sin interrumpir el servicio y conserva la anterior para volver atrás.
+
+`public/.htaccess` se publica con la web. Contiene las redirecciones y la revalidación del HTML (`Cache-Control: no-cache`); los archivos con hash conservan su caché independiente. Necesita los módulos `alias`, `headers` y `expires` de Apache.
 
 ### 6.2. Recomendaciones para hosting propio
 
 Desplegado en los propios servidores de INODE64, con las siguientes características:
 
 - Uso de Apache 2.4.x para servir `/dist`
-- HTTPS con (Let's Encrypt)
+- HTTPS con Let's Encrypt
 - Permitido el uso de redirecciones y compresión Gzip/Brotli
 - Automatizar el despliegue con Git o CI/CD
 - Copias de seguridad diarias y remotas del site
