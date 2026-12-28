@@ -99,4 +99,3 @@ con apenas tiempos de parada.
 ## Referencias
 
 - [Migration from x86 to x86_64](https://www.odi.ch/weblog/posting.php?posting=572)
-- [Notes on an in-place migration from Gentoo/i686 to multilib Gentoo/x86_64](https://www.parp.homeunix.net/articles/migration.html)

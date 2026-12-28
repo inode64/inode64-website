@@ -9,7 +9,7 @@ tags: [socialMediaDay, castellón, resumen]
 isDraft: false
 ---
 
-Otro año más se celebró en Castellón el [**II Social Media Day Castellón**](https://www.socialmediaday.es/), el Día
+Otro año más se celebró en Castellón el **II Social Media Day Castellón**, el Día
 Mundial de los Medios Sociales en el que se reúnen miles de personas de todo el mundo para celebrar eventos en torno a
 las redes y medios sociales.
 

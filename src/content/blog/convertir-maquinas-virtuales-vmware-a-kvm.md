@@ -11,12 +11,8 @@ isDraft: false
 
 Cuando se migran máquinas Windows, por alguna razón que desconozco, Windows memoriza con cuál controladora IDE/ATA fue
 instalado y no permite arrancar en caso de algún cambio de hardware, produciendo el típico pantallazo azul de la muerte.
-La solución pasa por realizar unos cambios en el registro para aceptar varias controladoras, según la documentación
-oficial de Microsoft:
-
-👉 [https://support.microsoft.com/kb/324764](https://support.microsoft.com/kb/324764)
-
-O bien usar la utilidad [MergeIDE](https://www.virtualbox.org/wiki/Migrate_Windows), que automatiza el proceso.
+La solución pasa por realizar unos cambios en el registro para aceptar varias controladoras,
+o bien usar la utilidad [MergeIDE](https://www.virtualbox.org/wiki/Migrate_Windows), que automatiza el proceso.
 
 ---
 

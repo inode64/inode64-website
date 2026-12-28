@@ -29,7 +29,7 @@ isDraft: false
 - Formación continua
 
 No envíes el Curriculum Vitae indicando "Programador WEB" en las
-notas. [Consulta la oferta de empleo aquí](https://www.inode64.com/oferta-de-empleo).
+notas.
 
 Para agilizar el proceso de selección, hemos ideado un pequeño test antes de la entrevista personal. En la última
 selección recibimos muchas ofertas de personas que no sabían programar.

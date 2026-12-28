@@ -116,9 +116,8 @@ defer="defer" ismap="ismap" nohref="nohref" noshade="noshade" nowrap="nowrap" mu
 1. [https://www.w3.org/TR/xhtml1/#xhtml](https://www.w3.org/TR/xhtml1/#xhtml) Sección 'What is XHTML?' en _XHTML™ 1.0 The
    Extensible HyperText Markup Language (Second Edition)_ A Reformulation of HTML 4 in XML 1.0 _W3C Recommendation 26
    January 2000, revised 1 August 2002_
-2. [OneStat Website Statistics and website metrics—Press Room](https://www.onestat.com/html/aboutus_pressbox40_browser_market_firefox_growing.html)
-3. [World Wide Web Consortium (W3C) Members](https://www.w3.org/Consortium/Member/List)
-4. [https://hixie.ch/advocacy/xhtml](https://hixie.ch/advocacy/xhtml)
+2. [World Wide Web Consortium (W3C) Members](https://www.w3.org/Consortium/Member/List)
+3. [https://hixie.ch/advocacy/xhtml](https://hixie.ch/advocacy/xhtml)
 
 ## Fuentes
 

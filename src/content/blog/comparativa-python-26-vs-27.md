@@ -11,7 +11,7 @@ isDraft: false
 
 Este artículo presenta un test de rendimiento entre las diferentes versiones de Python (2.6 y 2.7) y varios motores de
 plantillas ("Template Engine") como Django, Cheetah, Kid, Genshi, Mako y Tenjin. Los benchmarks fueron realizados
-utilizando herramientas proporcionadas por [Tenjin](https://www.kuwata-lab.com/tenjin/).
+utilizando herramientas proporcionadas por Tenjin.
 
 ## Configuración del entorno de pruebas
 

@@ -27,7 +27,7 @@ contenido más parecido a una web real.
 
 En conclusión, vemos que es un poco más rápida la versión de _Joomla_ 3.0, pero esa diferencia es imperceptible cuando
 se activa la _caché progresiva_. Algo similar sucede con **PHP** 5.4, donde el aumento de velocidad no es muy
-significativo. Lo más destacado es usar un sistema de caché para **PHP** como son [XCache](https://xcache.lighttpd.net/)
+significativo. Lo más destacado es usar un sistema de caché para **PHP** como son XCache
 o [APC](https://pecl.php.net/package/APC), pero este último nos ha dado algún problema y lo hemos tenido que reemplazar
 en nuestros servidores de producción.
 
