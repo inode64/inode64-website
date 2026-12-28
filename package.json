@@ -25,22 +25,22 @@
     "optimize-images": "node scripts/optimize-images.js"
   },
   "dependencies": {
-    "@astrojs/rss": "^4.0.19",
-    "@astrojs/sitemap": "^3.7.4",
-    "@tailwindcss/vite": "^4.3.3",
-    "astro": "^7.4.4",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.3",
     "astro-robots-txt": "^1.0.0",
-    "glob": "14.0.3",
+    "glob": "15.0.17",
     "imagemin": "^9.0.1",
     "imagemin-pngquant": "^10.0.0",
     "imagemin-svgo": "^12.0.0",
     "imagemin-webp": "^8.0.0",
-    "tailwindcss": "^4.3.3"
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@types/nodemailer": "^8.0.2",
     "pa11y": "^10.0.0",
-    "prettier": "^3.9.10",
+    "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2"
   },
   "cspell": {

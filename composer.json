@@ -1,5 +1,5 @@
 {
   "require": {
-    "symfony/mailer": "^8.1.10"
+    "symfony/mailer": "^8.2.2"
   }
 }
