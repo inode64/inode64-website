@@ -16,56 +16,95 @@ const SITE = import.meta.env.SITE;
   <div class="lg:pt-24 sm:pt-24 pt-24 px-6 py-10 sm:py-12 lg:px-8">
     <PageHeader title="Política de privacidad" />
     <div class="mx-auto mt-10 max-w-2xl border-t border-gray-200 pt-10 sm:mt-16 sm:pt-16 lg:mx-auto lg:max-w-5xl">
-      <h2 class="text-2xl font-semibold text-gray-900">Ley protección de datos</h2>
+      <h2 class="text-2xl font-semibold text-gray-900">1. Responsable del tratamiento</h2>
       <p class="mt-4 text-gray-700">
-        INODE64 SISTEMAS garantiza que todos los datos recogidos a través del formulario serán utilizados en la forma y
-        con las limitaciones y derechos que concede la Ley Orgánica 15/1999, de 13 de diciembre de Protección de Datos
-        de Carácter Personal (LOPD). El tratamiento y gestión de los mismos cumple lo estipulado en el Real Decreto
-        994/1999, de 11 de Junio, por el que se aprueba el Reglamento de medidas de seguridad de los ficheros
-        automatizados que contengan datos de carácter personal. Vd. autoriza a INODE64 SISTEMAS, para el uso y
-        tratamiento informático de los datos personales que facilite, que serán empleados para proporcionarle
-        información de nuestras condiciones de distribución, la promoción de los productos y servicios de INODE64
-        SISTEMAS, y con fines históricos. Vd. podrá ejercitar sus derechos de acceso, rectificación, oposición y
-        cancelación de sus datos personales, de conformidad con lo establecido en la normativa vigente sobre protección
-        de datos personales, dirigiéndose a INODE64 SISTEMAS.
+        El responsable de los datos personales que se recogen en {SITE} es Fco. Javier Félix Belmonte (INODE64
+        SISTEMAS):
+      </p>
+      <ul class="mt-4 list-disc space-y-2 pl-6 text-gray-700">
+        <li>Dirección: {import.meta.env.PUBLIC_ADDRESS}</li>
+        <li>Correo electrónico: <ObfuscatedContact value={import.meta.env.SENDER_CONTACT_EMAIL} type="email" /></li>
+        <li>Teléfono: <ObfuscatedContact value={import.meta.env.PHONE_NUMBER} type="phone" /></li>
+      </ul>
+      <p class="mt-4 text-gray-700">
+        Los datos se tratan conforme al Reglamento (UE) 2016/679, General de Protección de Datos (RGPD), y a la Ley
+        Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales.
       </p>
 
-      <h2 class="mt-8 text-2xl font-semibold text-gray-900">1. General</h2>
+      <h2 class="mt-8 text-2xl font-semibold text-gray-900">2. Qué datos tratamos y para qué</h2>
+      <ul class="mt-4 list-disc space-y-2 pl-6 text-gray-700">
+        <li>
+          <strong>Formulario de contacto:</strong> nombre, apellidos, correo electrónico, teléfono y mensaje, para
+          responder a su consulta. La base legal es su consentimiento, que puede retirar en cualquier momento, y la
+          aplicación de medidas precontractuales cuando solicita un presupuesto.
+        </li>
+        <li>
+          <strong>Clientes y pedidos:</strong> razón social, C.I.F., nombre y apellidos, dirección, teléfono y correo
+          electrónico, para gestionar los pedidos, los servicios contratados y la facturación. La base legal es la
+          ejecución del contrato y el cumplimiento de obligaciones legales.
+        </li>
+        <li>
+          <strong>Seguridad de la web:</strong> dirección IP y datos técnicos de la conexión, que quedan en los
+          registros del servidor y permiten limitar los envíos abusivos del formulario. La base legal es nuestro interés
+          legítimo en proteger la web.
+        </li>
+        <li>
+          <strong>Comunicaciones comerciales:</strong> solo las enviamos si las ha autorizado o si ya es cliente y
+          tratan de productos o servicios similares a los contratados, según el artículo 21 de la Ley 34/2002 (LSSI).
+          Puede oponerse a ellas en cualquier momento.
+        </li>
+      </ul>
+
+      <h2 class="mt-8 text-2xl font-semibold text-gray-900">3. Quién recibe los datos</h2>
       <p class="mt-4 text-gray-700">
-        INODE64 SISTEMAS, como propietario de {SITE}, garantiza expresamente que los datos que usted nos facilite son
-        mantenidos con absoluta confidencialidad.
+        INODE64 SISTEMAS no vende sus datos ni los cede a terceros, salvo obligación legal. La web utiliza estos
+        proveedores:
+      </p>
+      <ul class="mt-4 list-disc space-y-2 pl-6 text-gray-700">
+        <li><strong>OVH:</strong> aloja la página web.</li>
+        <li>
+          <strong>hCaptcha</strong> (Intuition Machines, Inc., Estados Unidos): comprueba que el formulario de contacto
+          lo envía una persona. Recibe la dirección IP, datos del navegador y datos de interacción, como los movimientos
+          del ratón. Consulte su <a class="underline" href="https://www.hcaptcha.com/privacy">política de privacidad</a>
+          (en inglés).
+        </li>
+        {import.meta.env.GTAG_NUMBER && <li>
+          <strong>Google Tag Manager</strong> (Google): se carga en todas las páginas, sin etiquetas de análisis ni de
+          publicidad. Google recibe la dirección IP. Consulte su
+          <a class="underline" href="https://policies.google.com/privacy?hl=es">política de privacidad</a>.
+        </li>}
+      </ul>
+      <p class="mt-4 text-gray-700">
+        Estos servicios pueden tratar datos en Estados Unidos. Sus políticas de privacidad explican las garantías que
+        aplican a esas transferencias. El uso de cookies se detalla en la
+        <a class="underline" href="/cookies">política de cookies</a>.
       </p>
 
-      <h2 class="mt-8 text-2xl font-semibold text-gray-900">2. Tratamiento de sus datos personales</h2>
+      <h2 class="mt-8 text-2xl font-semibold text-gray-900">4. Cuánto tiempo los conservamos</h2>
       <p class="mt-4 text-gray-700">
-        Al objeto de procesar su pedido, requerimos nos faciliten ciertos datos personales como la razón social, C.I.F.,
-        nombre y apellidos, dirección, teléfono y e-mail los cuales son tratados de forma informatizada. Vd. autoriza
-        expresamente que dichos datos sean archivados en nuestra base de datos de clientes para su uso interno.
-      </p>
-      <p class="mt-4 text-gray-700">
-        De conformidad con lo establecido en la Ley Orgánica 15/99, de 13 de Diciembre de Protección de Datos de
-        Carácter Personal y en la normativa de desarrollo, usted puede, en cualquier momento, acceder, modificar o
-        solicitar que cancelemos su información personal de nuestra base de datos enviando un e-mail o bien
-        telefónicamente al <ObfuscatedContact value={import.meta.env.PHONE_NUMBER} type="phone" />.
-      </p>
-      <p class="mt-4 text-gray-700">
-        El tratamiento y gestión de los mismos cumple lo estipulado en el Real Decreto 994/1999, de 11 de junio, por el
-        que se aprueba el reglamento de medidas de seguridad de los ficheros automatizados que contengan datos de
-        carácter personal.
-      </p>
-      <p class="mt-4 text-gray-700">
-        INODE64 SISTEMAS, como propietario de {SITE}, bajo ningún concepto, vende información sobre sus clientes a
-        terceros ni cederá información alguna de sus datos.
+        Conservamos los datos de su consulta durante el tiempo necesario para atenderla. Si es cliente, los conservamos
+        mientras dure la relación comercial y, después, durante los plazos que exige la legislación.
       </p>
 
-      <h2 class="mt-8 text-2xl font-semibold text-gray-900">3. Datos de tarjeta de crédito</h2>
+      <h2 class="mt-8 text-2xl font-semibold text-gray-900">5. Sus derechos</h2>
+      <p class="mt-4 text-gray-700">
+        Puede solicitar el acceso a sus datos, su rectificación o supresión, la limitación de su tratamiento y su
+        portabilidad, así como oponerse a su tratamiento o retirar su consentimiento. Para ello, escríbanos a la
+        dirección o al correo electrónico del apartado 1.
+      </p>
+      <p class="mt-4 text-gray-700">
+        Si considera que no hemos atendido correctamente su solicitud, puede presentar una reclamación ante la
+        <a class="underline" href="https://www.aepd.es/">Agencia Española de Protección de Datos</a>.
+      </p>
+
+      <h2 class="mt-8 text-2xl font-semibold text-gray-900">6. Datos de tarjeta de crédito</h2>
       <p class="mt-4 text-gray-700">
         INODE64 SISTEMAS, como propietario de {SITE}, nunca recibe los datos de su tarjeta de crédito, éstos son
         enviados directamente al soporte de pago Website Payments Standard Integration de PayPal o a los bancos quienes
         procesan el pago y nos notifican la realización de la operación.
       </p>
 
-      <h2 class="mt-8 text-2xl font-semibold text-gray-900">4. Seguridad</h2>
+      <h2 class="mt-8 text-2xl font-semibold text-gray-900">7. Seguridad</h2>
       <p class="mt-4 text-gray-700">
         INODE64 SISTEMAS, como propietario de {SITE}, toma todas las medidas necesarias para proteger la
         confidencialidad de su información personal.
@@ -75,7 +114,7 @@ const SITE = import.meta.env.SITE;
         los servidores que hospedan nuestro servicio.
       </p>
 
-      <h2 class="mt-8 text-2xl font-semibold text-gray-900">5. Modificaciones</h2>
+      <h2 class="mt-8 text-2xl font-semibold text-gray-900">8. Modificaciones</h2>
       <p class="mt-4 text-gray-700">
         INODE64 SISTEMAS, como propietario de {SITE}, se reserva el derecho de modificar su política de confidencialidad
         a causa de un cambio legislativo, jurisprudencial o de acuerdo con su criterio o práctica empresarial.
@@ -86,6 +125,7 @@ const SITE = import.meta.env.SITE;
       </p>
 
       <p class="mt-8 text-gray-700">Alojamiento de la página Web: OVH, 140, quai Sartel, 59 000 ROUBAIX, Francia.</p>
+      <p class="mt-4 text-gray-700">Última actualización: 28 de diciembre de 2026.</p>
     </div>
   </div>
 </Layout>
