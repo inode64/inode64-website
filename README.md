@@ -22,9 +22,7 @@ Esta web representa la presencia digital de INODE64, ofreciendo información sob
 
 ### 1.3. Estado del despliegue
 
-La web de producción está disponible en [https://inode64.com](https://inode64.com).
-
-INODE64 tiene previsto realizar el despliegue final en sus propios servidores.
+La web de producción está disponible en [https://inode64.com](https://inode64.com), en los servidores de INODE64.
 
 ---
 
@@ -32,21 +30,34 @@ INODE64 tiene previsto realizar el despliegue final en sus propios servidores.
 
 ### 2.1. Software necesario
 
-- Node.js v22.23.4 o superior
+- Node.js v22.23.4 o superior; `.nvmrc` indica la versión recomendada
 - npm v9.6.5 o superior
+- PHP 8.4.1 o posterior y Composer, solo para el backend del formulario y sus pruebas (apartado 5.3)
 
-Instalación de dependencias:
+Instalación de las versiones fijadas en `package-lock.json`:
 
 ```bash
-npm install
+npm ci
 ```
+
+Para mostrar los datos de contacto, copiar `.env.template` a `.env` y rellenar las variables de Astro. Sin `.env`, la web
+también compila, pero esos datos quedan vacíos:
+
+| Variable                               | Uso                                                                                |
+| -------------------------------------- | ---------------------------------------------------------------------------------- |
+| `SENDER_CONTACT_EMAIL`, `PHONE_NUMBER` | Correo y teléfono del pie, los textos legales y la página de contacto              |
+| `PUBLIC_ADDRESS`                       | Dirección postal del pie y los textos legales                                      |
+| `WHATSAPP_NUMBER`                      | Número del enlace `https://wa.me/`, con prefijo internacional, sin `+` ni espacios |
+| `GTAG_NUMBER`                          | Contenedor de Google Tag Manager (`GTM-…`). Vacío o con otro formato, no se carga  |
+| `PUBLIC_HCAPTCHA_SITEKEY`              | Clave pública de hCaptcha (apartado 5.3)                                           |
+| `PUBLIC_CONTACT_ENDPOINT`              | Destino del formulario; por defecto, `/contact/send.php`                           |
+| `WEBSITE_URL`                          | Dirección del canal RSS; por defecto, `site` de `astro.config.mjs`                 |
 
 ### 2.2. Extensiones útiles para VS Code
 
 - Tailwind CSS IntelliSense
 - Astro
 - Prettier
-- ESLint
 
 ### 2.3. Como levantar el proyecto localmente
 
@@ -68,14 +79,19 @@ Esto iniciará el servidor de desarrollo en `http://localhost:4321`
 ```text
 ├── public/                   # Recursos estáticos (favicon, logos, etc.)
 ├── src/                      # Código fuente principal
+│   ├── assets/               # Imágenes e iconos que Astro optimiza
 │   ├── components/           # Componentes Astro reutilizables
-│   ├── content/              # Entradas del blog (MDX)
+│   ├── config/               # Datos del sitio y metadatos SEO
+│   ├── content/              # Entradas del blog (Markdown)
 │   ├── data/                 # Archivos JSON con contenido estructurado
 │   ├── layouts/              # Layouts base para secciones
 │   ├── pages/                # Páginas del sitio (rutas)
-│   └── styles/               # Archivos CSS personalizados
+│   ├── styles/               # Estilos base y configuración de Tailwind CSS
+│   └── utils/                # Funciones compartidas
+├── scripts/                  # Optimización de imágenes y comprobación del blog
+├── tests/                    # Pruebas
 ├── astro.config.mjs          # Configuración de Astro
-├── tailwind.config.cjs       # Configuración de Tailwind CSS
+├── composer.json             # Dependencias PHP del formulario
 ├── tsconfig.json             # Configuración de TypeScript
 └── package.json              # Dependencias y scripts
 ```
@@ -83,13 +99,16 @@ Esto iniciará el servidor de desarrollo en `http://localhost:4321`
 ### 2.6. Comprobaciones
 
 ```bash
-npm test              # Pruebas
+npm test              # Imágenes del blog y pruebas
 npm run format:check  # Comprueba el formato con Prettier
 npm run format        # Corrige el formato
 ```
 
 Las pruebas del formulario necesitan PHP 8.4.1 o posterior y las dependencias de Composer (apartado 5.3). Si el PHP
 predeterminado es anterior, indicar otro con `PHP_BINARY=/usr/bin/php8.4 npm test`.
+
+En `.prettierrc`, `astroCompressHTML` debe corresponder a `compressHTML` de `astro.config.mjs` (`"html"` equivale a
+`true`). Si no coinciden, dar formato a un archivo puede añadir o quitar espacios en el texto de la web.
 
 ---
 
@@ -99,13 +118,23 @@ predeterminado es anterior, indicar otro con `PHP_BINARY=/usr/bin/php8.4 npm tes
 
 Contienen información de servicios, proyectos, preguntas frecuentes, recursos, etc. Son editables y permiten actualizar el contenido fácilmente sin tocar los componentes.
 
+Los campos `image`, `imageName`, `logo` y `screenshot` contienen el nombre, sin extensión, de una imagen de `src/assets/images/`: `partners/`, `services/`, `clients/` y `porfolio/`, respectivamente.
+
 ### 3.2. Entradas del blog (/src/content/blog/)
 
-Cada entrada es un archivo `.md`. Se puede añadir una nueva entrada creando un nuevo archivo con los metadatos en el frontmatter (`title`, `description`, `author`, `tags`, `date`, etc.).
+Cada entrada es un archivo `.md` cuyo nombre forma la dirección: `por-que-gentoo.md` se publica en `/blog/por-que-gentoo/`. Para añadir una:
+
+1. Copiar `aa-plantilla.md` con el nombre definitivo.
+2. Guardar la portada en `src/assets/images/blog/post/`.
+3. Rellenar los metadatos. Son obligatorios `title`, `date` (`AAAA-MM-DD`), `description`, `author`, `image` (nombre de la portada, sin extensión), `category` y `tags`.
+4. Quitar `isDraft: true` para publicarla. Los borradores no aparecen en la web.
+5. Ejecutar `npm test`, que avisa si falta la portada.
 
 ### 3.3. Configuración del sitio y SEO
 
 Existe un archivo de configuración `seo-config.ts` donde se centralizan los metadatos por sección. Esto permite una gestión global del SEO y compartir estructura entre páginas.
+
+Una página con `noindex` en `robots` debe figurar también en `noindexPages`, en `astro.config.mjs`, para que el sitemap no la incluya.
 
 ---
 
@@ -119,7 +148,7 @@ Los `layouts` definen la estructura base de las páginas. Los componentes (`/com
 
 Se emplea Tailwind CSS como sistema principal de estilos. Todas las páginas usan clases utilitarias para definir colores, márgenes, tipografía, espaciado y breakpoints. Gracias a su integración con Astro, los estilos son extremadamente rápidos y personalizables.
 
-Se ha aplicado `@layer` en algunos CSS para definir estilos base y personalizados (botones, formularios, tipografías).
+`src/styles/global.css` define en `@layer base` los estilos de encabezados, párrafos y tablas.
 
 ### 4.3. Principios de diseño responsive
 
@@ -139,7 +168,7 @@ El servidor valida campos, longitudes, aceptación de privacidad, honeypot, orig
 
 ### 5.3. Configuración y comprobaciones
 
-Copiar `.env.template` a `.env` y configurar `PUBLIC_HCAPTCHA_SITEKEY` antes de compilar. Registrar en hCaptcha los dominios que muestran el formulario. Sin sitekey, la interfaz muestra los medios alternativos de contacto y desactiva el envío.
+Configurar `PUBLIC_HCAPTCHA_SITEKEY` en `.env` antes de compilar. Registrar en hCaptcha los dominios que muestran el formulario. Sin sitekey, la interfaz muestra los medios alternativos de contacto y desactiva el envío.
 
 Las variables de ejecución deben llegar al proceso PHP-FPM; PHP no carga `.env` automáticamente:
 
