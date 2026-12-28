@@ -8,6 +8,7 @@ import { createServer as createTcpServer } from "node:net";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import test from "node:test";
+import { setTimeout } from "node:timers/promises";
 
 const php = process.env.PHP_BINARY || "php";
 const runner = `
@@ -155,10 +156,24 @@ function decodeQuotedPrintable(text) {
 }
 
 test("GET is rejected as JSON", async (t) => {
-  const request = await fixture(t);
-  const response = await request({ server: { REQUEST_METHOD: "GET" } });
+  // The fixture cannot see the headers, and the page needs this Content-Type to read the answer.
+  // PHP can leave session files in the folder where its server starts.
+  const directory = await mkdtemp(join(tmpdir(), "contact-test-server-"));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  const server = spawn(php, ["-S", "127.0.0.1:0", resolve("public/contact/send.php")], {
+    cwd: directory,
+    stdio: ["ignore", "ignore", "pipe"],
+  });
+  t.after(() => server.kill());
+  let log = "";
+  for await (const data of server.stderr.iterator({ destroyOnReturn: false })) {
+    log += data;
+    if (log.includes("started")) break;
+  }
+  const response = await fetch(log.match(/http:\/\/[\d.:]+/)[0], { headers: { Accept: "application/json" } });
   assert.equal(response.status, 405);
-  assert.equal(response.body.success, false);
+  assert.match(response.headers.get("content-type"), /^application\/json/);
+  assert.equal((await response.json()).success, false);
 });
 
 test("origins are exact, with a parsed Referer fallback", async (t) => {
@@ -176,14 +191,16 @@ test("origins are exact, with a parsed Referer fallback", async (t) => {
     assert.equal((await request({ server: { HTTP_ORIGIN: origin } })).status, 422);
   }
   assert.equal(
+    (await request({ server: { HTTP_ORIGIN: "" }, env: { CONTACT_ALLOWED_ORIGINS: "https://example.test," } })).status,
+    403,
+  );
+  assert.equal(
     (await request({ server: { HTTP_ORIGIN: "", HTTP_REFERER: "https://www.example.test/contact/" } })).status,
     422,
   );
-  assert.equal(
-    (await request({ server: { HTTP_ORIGIN: "", HTTP_REFERER: "https://www.example.test.attacker.test/contact/" } }))
-      .status,
-    403,
-  );
+  for (const referer of ["https://www.example.test.attacker.test/contact/", "https://www.example.test:8443/contact/"]) {
+    assert.equal((await request({ server: { HTTP_ORIGIN: "", HTTP_REFERER: referer } })).status, 403);
+  }
 });
 
 test("missing origin configuration fails closed", async (t) => {
@@ -219,15 +236,10 @@ test("unconfigured captcha fails closed without exposing configuration details",
 
 test("missing captcha token is rejected before any external request", async (t) => {
   const request = await fixture(t);
-  assert.equal(
-    (
-      await request({
-        fields: validFields,
-        env: { CONTACT_HCAPTCHA_SECRET: "fixture", CONTACT_HCAPTCHA_SITEKEY: "fixture" },
-      })
-    ).status,
-    422,
-  );
+  const captcha = await fakeCaptcha(t, 200, { success: true });
+  const response = await request({ fields: validFields, ini: captcha.ini, env: captcha.env });
+  assert.equal(response.status, 422);
+  assert.deepEqual(captcha.requests, []);
 });
 
 test("parallel requests share the five-attempt limit", async (t) => {
@@ -235,6 +247,31 @@ test("parallel requests share the five-attempt limit", async (t) => {
   const responses = await Promise.all(Array.from({ length: 12 }, () => request()));
   assert.equal(responses.filter((response) => response.status === 422).length, 5);
   assert.equal(responses.filter((response) => response.status === 429).length, 7);
+});
+
+test("a request waits for the attempts that another one is recording", async (t) => {
+  const storage = await mkdtemp(join(tmpdir(), "contact-test-lock-"));
+  t.after(() => rm(storage, { recursive: true, force: true }));
+  const request = await fixture(t);
+  // Holds the lock as a request in progress does, and records five attempts when its input closes.
+  const holder = spawn(
+    php,
+    [
+      "-r",
+      `$handle = fopen($argv[1] . '/inode64-contact-' . hash('sha256', '192.0.2.1'), 'c+');
+      flock($handle, LOCK_EX);
+      echo 'locked';
+      stream_get_contents(STDIN);
+      fwrite($handle, json_encode(array_fill(0, 5, time())));`,
+      storage,
+    ],
+    { stdio: ["pipe", "pipe", "inherit"] },
+  );
+  await once(holder.stdout, "data");
+  const response = request({ storage });
+  await Promise.race([response, setTimeout(1000)]);
+  holder.stdin.end();
+  assert.equal((await response).status, 429);
 });
 
 test("unavailable rate limit storage fails closed", async (t) => {
@@ -283,6 +320,7 @@ test("a single-line field cannot add lines to the message", async (t) => {
     fields: {
       ...validFields,
       nombre: "Prueba\nEmail: otro@example.test",
+      apellidos: "Local\nTeléfono: 999",
       phone: "000\r\nIP: 203.0.113.9",
       "h-captcha-response": "token",
     },
@@ -293,7 +331,7 @@ test("a single-line field cannot add lines to the message", async (t) => {
   const message = decodeQuotedPrintable(mail.messages[0]);
   assert.match(
     message,
-    /^Nombre: Prueba Email: otro@example\.test Local\nEmail: test@example\.invalid\nTeléfono: 000 IP: /m,
+    /^Nombre: Prueba Email: otro@example\.test Local Teléfono: 999\nEmail: test@example\.invalid\nTeléfono: 000 IP: /m,
   );
 });
 

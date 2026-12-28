@@ -10,11 +10,13 @@ import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import GoogleTagManager from "@/components/GoogleTagManager.astro";
 
+type SocialImage = { src: string; width?: number; height?: number };
+
 interface Props {
   lang?: "es" | "en";
   alternates?: { es: string; en: string };
   title?: string;
-  image?: string | ImageMetadata;
+  image?: string | SocialImage;
   description?: string;
   robots?: string;
   ogType?: string;
@@ -39,7 +41,7 @@ const {
 } = Astro.props;
 
 const canonicalHref = Astro.url.href;
-const ogImage: Pick<ImageMetadata, "src"> & Partial<ImageMetadata> = typeof image === "string" ? { src: image } : image;
+const ogImage: SocialImage = typeof image === "string" ? { src: image } : image;
 const ogImageUrl = absoluteUrl(ogImage.src);
 
 const organizationSchema = {
@@ -129,7 +131,7 @@ const structuredDataJson = JSON.stringify({
       </>
     )}
 
-    <GoogleTagManager id={import.meta.env.GTAG_NUMBER} />
+    <GoogleTagManager />
 
     <script type="application/ld+json" set:html={structuredDataJson} />
     <title>{title}</title>
@@ -138,7 +140,7 @@ const structuredDataJson = JSON.stringify({
   <body>
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-red-600 text-white px-4 py-2 rounded z-50"
+      class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-red-600 text-white px-4 py-2 rounded z-60"
       >{lang === "en" ? "Skip to content" : "Saltar al contenido principal"}</a
     >
     <Header />
@@ -181,16 +183,13 @@ const structuredDataJson = JSON.stringify({
         const acceptBtn = document.getElementById("accept-cookies");
         if (!banner || !acceptBtn || localStorage.getItem("cookies-accepted")) return;
 
-        const lastFocused = document.activeElement;
         banner.hidden = false;
-        acceptBtn.focus();
+        // Someone who is already typing must not press the button with the next space.
+        if (document.activeElement === document.body) acceptBtn.focus();
 
         acceptBtn.addEventListener("click", () => {
           localStorage.setItem("cookies-accepted", "true");
           banner.hidden = true;
-          if (lastFocused instanceof HTMLElement) {
-            lastFocused.focus();
-          }
         });
       });
     </script>

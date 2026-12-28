@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import { getImage, Image } from "astro:assets";
 import { render } from "astro:content";
 import type { GetStaticPaths } from "astro";
 import Layout from "@/layouts/Layout.astro";
@@ -23,6 +23,13 @@ const { post } = Astro.props;
 const frontmatter = post.data;
 const { Content } = await render(post);
 const cover = postImages[frontmatter.image];
+// Social networks reject SVG and files of several megabytes.
+const socialImage = await getImage({
+  src: cover,
+  width: Math.min(cover.width, 1200),
+  format: "jpeg",
+  background: "white",
+});
 const publishedTime = frontmatter.date.toISOString();
 const pageUrl = Astro.url.href;
 const breadcrumbSchema = {
@@ -53,7 +60,7 @@ const articleSchema = {
   "@id": `${pageUrl}#article`,
   headline: frontmatter.title,
   description: frontmatter.description,
-  image: [absoluteUrl(cover.src)],
+  image: [absoluteUrl(socialImage.src)],
   author:
     frontmatter.author === siteConfig.title
       ? { "@id": organizationId }
@@ -68,7 +75,7 @@ const articleSchema = {
 <Layout
   title={`${frontmatter.title} | Blog ${siteConfig.title}`}
   description={frontmatter.description}
-  image={cover}
+  image={{ src: socialImage.src, width: socialImage.attributes.width, height: socialImage.attributes.height }}
   ogType="article"
   author={frontmatter.author}
   publishedTime={publishedTime}
@@ -83,7 +90,9 @@ const articleSchema = {
         <Image src={cover} class="w-full max-w-xl" loading="lazy" alt={frontmatter.title} transition:name={post.id} />
       </div>
 
-      <Content />
+      <div class="running-text">
+        <Content />
+      </div>
 
       <div class="mt-8">
         <div class="flex flex-wrap gap-2">

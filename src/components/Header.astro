@@ -15,7 +15,7 @@ const links = [
 ---
 
 <header lang="es" class="fixed top-0 left-0 right-0 z-50 bg-white shadow print:hidden">
-  <nav class="mx-auto flex max-w-7xl items-center justify-between p-3 lg:px-8 lg:p-0" aria-label="Global">
+  <nav class="mx-auto flex max-w-7xl items-center justify-between p-3 lg:px-8 lg:p-0" aria-label="Principal">
     <div class="flex lg:flex-1">
       <a href="/">
         <Image src={logo} format="webp" class="w-40 h-auto md:w-34 lg:w-40 p-2" loading="eager" alt="INODE64" />
@@ -26,6 +26,8 @@ const links = [
         id="menu-toggle"
         type="button"
         aria-haspopup="dialog"
+        command="show-modal"
+        commandfor="mobile-menu"
         class="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-gray-700"
       >
         <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
@@ -54,7 +56,13 @@ const links = [
       <a href="/">
         <Image src={logo} format="webp" class="w-40 h-auto md:w-34 lg:w-40 p-2" loading="lazy" alt="INODE64" />
       </a>
-      <button id="menu-close" type="button" class="-m-2.5 rounded-md p-2.5 text-gray-700">
+      <button
+        id="menu-close"
+        type="button"
+        command="close"
+        commandfor="mobile-menu"
+        class="-m-2.5 rounded-md p-2.5 text-gray-700"
+      >
         <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"></path>
         </svg>
@@ -72,6 +80,7 @@ const links = [
   </dialog>
 
   <script>
+    // For browsers without the command attribute; where it exists, the second call has no effect.
     document.addEventListener("astro:page-load", () => {
       const menu = document.querySelector<HTMLDialogElement>("#mobile-menu");
 

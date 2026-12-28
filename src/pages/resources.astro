@@ -21,7 +21,7 @@ import PageHeader from "@/components/ui/PageHeader.astro";
       >
         <h2 class="mt-0 text-lg font-semibold text-gray-900">{app.name}</h2>
         <p class="mt-2 text-sm text-gray-600 text-center sm:text-left py-2 mb-4">{app.description}</p>
-        <Button text="Descargar" href={app.url} />
+        <Button text="Descargar" srText={app.name} href={app.url} />
       </div>)}
     </div>
   </PageContainer>

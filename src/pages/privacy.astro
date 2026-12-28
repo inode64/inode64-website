@@ -1,4 +1,5 @@
 ---
+import { tagManagerId } from "@/config/site-config";
 import Layout from "@/layouts/Layout.astro";
 import { seoConfig } from "@/config/seo-config";
 import ObfuscatedContact from "@/components/ObfuscatedContact.astro";
@@ -18,7 +19,7 @@ const SITE = import.meta.env.SITE;
         El responsable de los datos personales que se recogen en {SITE} es Fco. Javier Félix Belmonte (INODE64
         SISTEMAS):
       </p>
-      <ul class="mt-4 list-disc space-y-2 pl-6 text-gray-700">
+      <ul class="mt-4 space-y-2 text-gray-700">
         <li>Dirección: {import.meta.env.PUBLIC_ADDRESS}</li>
         <li>Correo electrónico: <ObfuscatedContact value={import.meta.env.SENDER_CONTACT_EMAIL} type="email" /></li>
         <li>Teléfono: <ObfuscatedContact value={import.meta.env.PHONE_NUMBER} type="phone" /></li>
@@ -29,7 +30,7 @@ const SITE = import.meta.env.SITE;
       </p>
 
       <h2 class="mt-8 text-2xl font-semibold text-gray-900">2. Qué datos tratamos y para qué</h2>
-      <ul class="mt-4 list-disc space-y-2 pl-6 text-gray-700">
+      <ul class="mt-4 space-y-2 text-gray-700">
         <li>
           <strong>Formulario de contacto:</strong> nombre, apellidos, correo electrónico, teléfono y mensaje, para
           responder a su consulta. La base legal es su consentimiento, que puede retirar en cualquier momento, y la
@@ -57,24 +58,22 @@ const SITE = import.meta.env.SITE;
         INODE64 SISTEMAS no vende sus datos ni los cede a terceros, salvo obligación legal. La web utiliza estos
         proveedores:
       </p>
-      <ul class="mt-4 list-disc space-y-2 pl-6 text-gray-700">
+      <ul class="mt-4 space-y-2 text-gray-700">
         <li><strong>OVH:</strong> aloja la página web.</li>
         <li>
           <strong>hCaptcha</strong> (Intuition Machines, Inc., Estados Unidos): comprueba que el formulario de contacto
           lo envía una persona. Recibe la dirección IP, datos del navegador y datos de interacción, como los movimientos
-          del ratón. Consulte su <a class="underline" href="https://www.hcaptcha.com/privacy">política de privacidad</a>
-          (en inglés).
+          del ratón. Consulte su <a href="https://www.hcaptcha.com/privacy">política de privacidad</a> (en inglés).
         </li>
-        {import.meta.env.GTAG_NUMBER && <li>
+        {tagManagerId && <li>
           <strong>Google Tag Manager</strong> (Google): se carga en todas las páginas, sin etiquetas de análisis ni de
           publicidad. Google recibe la dirección IP. Consulte su
-          <a class="underline" href="https://policies.google.com/privacy?hl=es">política de privacidad</a>.
+          <a href="https://policies.google.com/privacy?hl=es">política de privacidad</a>.
         </li>}
       </ul>
       <p class="mt-4 text-gray-700">
         Estos servicios pueden tratar datos en Estados Unidos. Sus políticas de privacidad explican las garantías que
-        aplican a esas transferencias. El uso de cookies se detalla en la
-        <a class="underline" href="/cookies/">política de cookies</a>.
+        aplican a esas transferencias. El uso de cookies se detalla en la <a href="/cookies/">política de cookies</a>.
       </p>
 
       <h2 class="mt-8 text-2xl font-semibold text-gray-900">4. Cuánto tiempo los conservamos</h2>
@@ -91,7 +90,7 @@ const SITE = import.meta.env.SITE;
       </p>
       <p class="mt-4 text-gray-700">
         Si considera que no hemos atendido correctamente su solicitud, puede presentar una reclamación ante la
-        <a class="underline" href="https://www.aepd.es/">Agencia Española de Protección de Datos</a>.
+        <a href="https://www.aepd.es/">Agencia Española de Protección de Datos</a>.
       </p>
 
       <h2 class="mt-8 text-2xl font-semibold text-gray-900">6. Datos de tarjeta de crédito</h2>

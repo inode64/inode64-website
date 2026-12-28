@@ -9,6 +9,7 @@ import PageContainer from "@/components/ui/PageContainer.astro";
 const contactEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT || "/contact/send.php";
 const hCaptchaSiteKey = import.meta.env.PUBLIC_HCAPTCHA_SITEKEY || "";
 const contactEmail = import.meta.env.SENDER_CONTACT_EMAIL || "";
+const noticeClass = "text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded-md px-4 py-3";
 ---
 
 <Layout {...seoConfig.contact}>
@@ -20,6 +21,9 @@ const contactEmail = import.meta.env.SENDER_CONTACT_EMAIL || "";
         no dude en contactar a nuestro equipo de ventas. Estaremos encantados de ayudarle.
       </p>
     </div>
+    <noscript>
+      <p class={`mt-10 max-w-2xl mx-auto ${noticeClass}`}>Active JavaScript para enviar el formulario.</p>
+    </noscript>
     <form method="POST" action={contactEndpoint} id="form" class="mt-10 max-w-2xl mx-auto grid gap-6" novalidate>
       <input type="hidden" name="botcheck" value="" />
 
@@ -30,6 +34,7 @@ const contactEmail = import.meta.env.SENDER_CONTACT_EMAIL || "";
           label="Nombre"
           maxlength={100}
           placeholder="Nombre"
+          autocomplete="given-name"
           emptyError="Por favor, indique su nombre."
           class="w-full md:w-1/2"
         />
@@ -39,6 +44,7 @@ const contactEmail = import.meta.env.SENDER_CONTACT_EMAIL || "";
           label="Apellidos"
           maxlength={150}
           placeholder="Apellidos"
+          autocomplete="family-name"
           emptyError="Por favor, indique sus apellidos."
           class="w-full md:w-1/2"
         />
@@ -52,6 +58,7 @@ const contactEmail = import.meta.env.SENDER_CONTACT_EMAIL || "";
           type="email"
           maxlength={254}
           placeholder="tu@empresa.com"
+          autocomplete="email"
           emptyError="Por favor, indique su correo electrónico."
           invalidError="Por favor, indique un correo electrónico válido."
           class="w-full md:w-1/2"
@@ -60,8 +67,10 @@ const contactEmail = import.meta.env.SENDER_CONTACT_EMAIL || "";
           id="phone"
           name="phone"
           label="Teléfono"
+          type="tel"
           maxlength={50}
           placeholder="123 456 789"
+          autocomplete="tel"
           emptyError="Por favor, indique su número de teléfono."
           class="w-full md:w-1/2"
         />
@@ -90,7 +99,7 @@ const contactEmail = import.meta.env.SENDER_CONTACT_EMAIL || "";
                 required
               />
               <span
-                class="absolute left-0 top-0 h-6 w-10 rounded-full bg-gray-200 outline-offset-2 outline-red-800 transition-colors duration-200 peer-checked:bg-red-800 peer-focus-visible:outline-2"
+                class="absolute left-0 top-0 h-6 w-10 rounded-full bg-gray-500 outline-offset-2 outline-red-800 transition-colors duration-200 peer-checked:bg-red-800 peer-focus-visible:outline-2"
               ></span>
               <span
                 class="absolute left-0 top-0 h-6 w-6 rounded-full bg-white ring-1 shadow-xs ring-gray-900/5 transform transition-transform duration-200 translate-x-0 peer-checked:translate-x-4"
@@ -103,19 +112,20 @@ const contactEmail = import.meta.env.SENDER_CONTACT_EMAIL || "";
           </p>
         </div>
         <div id="privacy-error" class="text-red-700 text-sm mt-1" role="alert">
-          Debe aceptar la política de privacidad
+          <p>Debe aceptar la política de privacidad</p>
         </div>
       </div>
       {hCaptchaSiteKey ? (
         <div class="h-captcha" data-sitekey={hCaptchaSiteKey}></div>
       ) : (
-        <p class="text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded-md px-4 py-3">
+        <p class={noticeClass}>
           El formulario no está disponible temporalmente. Puede contactar con nosotros por teléfono.
           {contactEmail && <> También puede escribir a <ObfuscatedContact value={contactEmail} type="email" />. </>}
         </p>
       )}
       <div class="mb-6">
-        <Button type="submit" text="Enviar consulta" withFull disabled={!hCaptchaSiteKey} />
+        {/* The script enables it: sent any other way, the message would be lost without notice. */}
+        <Button type="submit" text="Enviar consulta" withFull disabled />
       </div>
       <p id="result" class="mt-4 min-h-6 text-center text-base text-red-700" role="status"></p>
     </form>
@@ -123,11 +133,11 @@ const contactEmail = import.meta.env.SENDER_CONTACT_EMAIL || "";
 </Layout>
 
 <style>
-  #privacy-error {
+  #privacy-error p {
     display: none;
   }
 
-  .was-validated:has(#privacy-policy-checkbox:invalid) #privacy-error {
+  .was-validated:has(#privacy-policy-checkbox:invalid) #privacy-error p {
     display: block;
   }
 </style>
@@ -145,8 +155,9 @@ const contactEmail = import.meta.env.SENDER_CONTACT_EMAIL || "";
   let captchaLoading: Promise<void> | undefined;
 
   function loadCaptcha(): Promise<void> {
-    if (captchaWindow.hcaptcha) return Promise.resolve();
+    // The SDK defines window.hcaptcha before it can render, so a load in progress comes first.
     if (captchaLoading) return captchaLoading;
+    if (captchaWindow.hcaptcha) return Promise.resolve();
 
     captchaLoading = new Promise<void>((resolve, reject) => {
       const script = document.createElement("script");
@@ -175,7 +186,10 @@ const contactEmail = import.meta.env.SENDER_CONTACT_EMAIL || "";
     const result = document.getElementById("result");
     const captchaContainer = form?.querySelector<HTMLElement>(".h-captcha");
     const submitButton = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
-    if (!form || !result || !submitButton) return;
+    // Astro fires this event twice for a page opened before the previous one finished loading.
+    if (!form || !result || !submitButton || form.dataset.ready) return;
+    form.dataset.ready = "true";
+    submitButton.disabled = !captchaContainer;
     let submitting = false;
     let widgetId: string | undefined;
 
@@ -215,6 +229,10 @@ const contactEmail = import.meta.env.SENDER_CONTACT_EMAIL || "";
 
       if (submitting || !captchaContainer) return;
       showResult("");
+      // The browser accepts a value made only of spaces, but the server rejects it.
+      for (const field of form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("input, textarea")) {
+        field.value = field.value.trim();
+      }
       form.classList.add("was-validated");
 
       if (!form.checkValidity()) {
@@ -223,7 +241,11 @@ const contactEmail = import.meta.env.SENDER_CONTACT_EMAIL || "";
       }
 
       const captchaResponse = form.querySelector<HTMLTextAreaElement>('textarea[name="h-captcha-response"]');
-      if (!captchaResponse?.value) {
+      if (!captchaResponse) {
+        showCaptchaFailure();
+        return;
+      }
+      if (!captchaResponse.value) {
         showResult("Por favor, complete la verificación captcha.");
         return;
       }
@@ -232,6 +254,7 @@ const contactEmail = import.meta.env.SENDER_CONTACT_EMAIL || "";
       submitting = true;
       submitButton.disabled = true;
       let succeeded = false;
+      let message = "No se pudo enviar el mensaje. Compruebe su conexión e inténtelo de nuevo.";
       showResult("Enviando...", false);
 
       try {
@@ -246,20 +269,26 @@ const contactEmail = import.meta.env.SENDER_CONTACT_EMAIL || "";
         const isJson = response.headers.get("content-type")?.includes("application/json");
         const data = isJson ? await response.json() : { success: false, message: "Respuesta inesperada del servidor." };
         succeeded = response.ok && data.success;
-        showResult(data.message, !succeeded);
-
-        if (succeeded) {
-          form.reset();
-          form.classList.remove("was-validated");
-          window.location.href = "/contact/success/";
-        }
+        message = data.message;
       } catch {
-        showResult("No se pudo enviar el mensaje. Compruebe su conexión e inténtelo de nuevo.");
-      } finally {
-        submitting = false;
-        submitButton.disabled = false;
-        // Verification tokens are single-use, including requests that later fail to send email.
-        if (!succeeded && widgetId !== undefined && form.isConnected) captchaWindow.hcaptcha?.reset(widgetId);
+        // The message already describes a failed connection.
+      }
+
+      submitting = false;
+      submitButton.disabled = false;
+      if (!form.isConnected) {
+        // The visitor moved to another page, where nothing else would tell that the message is lost.
+        if (!succeeded) alert(`Formulario de contacto: ${message}`);
+        return;
+      }
+
+      showResult(message, !succeeded);
+      // Verification tokens are single-use, including requests that later fail to send email.
+      if (widgetId !== undefined) captchaWindow.hcaptcha?.reset(widgetId);
+      if (succeeded) {
+        form.reset();
+        form.classList.remove("was-validated");
+        window.location.href = "/contact/success/";
       }
     });
 
@@ -269,6 +298,7 @@ const contactEmail = import.meta.env.SENDER_CONTACT_EMAIL || "";
         if (!form.isConnected) return;
         widgetId = captchaWindow.hcaptcha!.render(captchaContainer, {
           sitekey: captchaContainer.dataset.sitekey,
+          callback: () => showResult(""),
           "error-callback": showCaptchaFailure,
           "expired-callback": () => showResult("La verificación ha caducado. Complete el captcha de nuevo."),
         });

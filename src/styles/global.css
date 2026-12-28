@@ -1,6 +1,11 @@
 @import "tailwindcss";
 
 @layer base {
+  /* Keeps the focused element and the target of a link below the fixed header. */
+  html {
+    scroll-padding-top: 5.5rem;
+  }
+
   /* Long URLs and identifiers would otherwise widen the page on small screens. */
   body {
     overflow-wrap: break-word;
@@ -54,6 +59,28 @@
   }
 }
 
+@layer components {
+  /* Tailwind's reset removes the marks that tell links and lists apart in articles and legal texts. */
+  .running-text {
+    a {
+      text-decoration-line: underline;
+    }
+
+    ol {
+      list-style-type: decimal;
+    }
+
+    ul {
+      list-style-type: disc;
+    }
+
+    ol,
+    ul {
+      padding-left: 1.5rem;
+    }
+  }
+}
+
 :focus-visible {
   outline: 2px solid #991b1b;
   outline-offset: 2px;
@@ -81,5 +108,16 @@
 
   a[href^="http"]::after {
     content: " (" attr(href) ")";
+  }
+
+  /* Paper cannot scroll or unfold: wrap the code and show every answer. */
+  pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  details::details-content {
+    block-size: auto;
+    content-visibility: visible;
   }
 }

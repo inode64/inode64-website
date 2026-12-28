@@ -37,10 +37,10 @@ const title = currentPage === 1 ? seoConfig.blog.title : `Blog, página ${curren
       </div>
     </section>
 
-    <section aria-label="Controles" class="flex justify-center gap-8 mt-10">
+    <nav aria-label="Paginación" class="flex justify-center gap-8 mt-10">
       <Button href={page.url.prev} text="Anterior" disabled={!page.url.prev} />
       <span class="flex items-center">Página {currentPage}</span>
       <Button href={page.url.next} text="Siguiente" disabled={!page.url.next} />
-    </section>
+    </nav>
   </PageContainer>
 </Layout>

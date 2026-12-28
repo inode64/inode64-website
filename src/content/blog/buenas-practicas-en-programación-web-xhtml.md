@@ -62,7 +62,7 @@ una aplicación del más estricto [XML](https://es.wikipedia.org/wiki/XML):
   - Correcto: `<textarea readonly="readonly">Solo-lectura</textarea>`
   - Aquí hay una lista de los elementos que podían usarse minimizados, tal como deben incluirse en xhtml:
 
-```xhtml
+```html
 compact="compact" checked="checked" declare="declare" readonly="readonly" disabled="disabled" selected="selected"
 defer="defer" ismap="ismap" nohref="nohref" noshade="noshade" nowrap="nowrap" multiple="multiple" noresize="noresize"
 ```
@@ -123,4 +123,4 @@ defer="defer" ismap="ismap" nohref="nohref" noshade="noshade" nowrap="nowrap" mu
 ## Fuentes
 
 1. [https://es.wikipedia.org/wiki/XHTML](https://es.wikipedia.org/wiki/XHTML)
-2. [https://www.ignside.net/man/html/a_xhtml.php](https://www.ignside.net/man/html/a_xhtml.php)
+2. [Diferencias entre HTML y XHTML](https://web.archive.org/web/20100610082130/http://www.ignside.net/man/html/a_xhtml.php) (copia archivada)

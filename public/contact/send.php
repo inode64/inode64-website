@@ -180,7 +180,8 @@ if ($origin === '' && isset($_SERVER['HTTP_REFERER'])) {
         }
     }
 }
-if (!in_array($origin, array_map('trim', explode(',', $allowedOrigins)), true)) {
+// A stray comma in the list adds an empty entry, which would match a request without origin.
+if ($origin === '' || !in_array($origin, array_map('trim', explode(',', $allowedOrigins)), true)) {
     respond(403, 'Origen de envío no permitido.');
 }
 

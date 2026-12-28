@@ -11,6 +11,8 @@ export default defineConfig({
   // Apache redirects a page requested without the slash, so links that lack it cost an extra request.
   trailingSlash: "always",
   compressHTML: true,
+  // The SVG covers belong to this repository; social networks need them as JPEG.
+  image: { dangerouslyProcessSVG: true },
   markdown: {
     // The default theme, github-dark, shows comments with a contrast of 3:1; WCAG AA requires 4.5:1.
     shikiConfig: { theme: "github-dark-dimmed" },

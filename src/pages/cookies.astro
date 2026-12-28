@@ -1,4 +1,5 @@
 ---
+import { tagManagerId } from "@/config/site-config";
 import Layout from "@/layouts/Layout.astro";
 import { seoConfig } from "@/config/seo-config";
 import ObfuscatedContact from "@/components/ObfuscatedContact.astro";
@@ -20,8 +21,8 @@ const contactUrl = absoluteUrl("/contact/");
         automáticos.
       </p>
       <p>
-        Estas cookies solo se instalan en la página de <a class="underline" href="/contact/">contacto</a>: una al
-        abrirla y las demás al usar el captcha.
+        Estas cookies solo se instalan en la página de <a href="/contact/">contacto</a>: una al abrirla y las demás al
+        usar el captcha.
       </p>
 
       <h2>¿Qué son las cookies?</h2>
@@ -63,8 +64,7 @@ const contactUrl = absoluteUrl("/contact/");
       </table>
       <p>
         hCaptcha describe su uso en su
-        <a class="underline" href="https://www.hcaptcha.com/privacy" hreflang="en">política de privacidad</a> (en
-        inglés).
+        <a href="https://www.hcaptcha.com/privacy" hreflang="en">política de privacidad</a> (en inglés).
       </p>
 
       <h2>Otros datos guardados en tu navegador</h2>
@@ -79,7 +79,7 @@ const contactUrl = absoluteUrl("/contact/");
         </li>
       </ul>
 
-      {import.meta.env.GTAG_NUMBER && (
+      {tagManagerId && (
         <>
           <h2>Google Tag Manager</h2>
           <p>
