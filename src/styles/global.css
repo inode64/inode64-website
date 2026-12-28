@@ -1,6 +1,11 @@
 @import "tailwindcss";
 
 @layer base {
+  /* Long URLs and identifiers would otherwise widen the page on small screens. */
+  body {
+    overflow-wrap: break-word;
+  }
+
   h1,
   h2,
   h3,
