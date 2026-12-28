@@ -162,7 +162,9 @@ Para compilar la web:
 npm run build
 ```
 
-Esto genera la carpeta `/dist` con los archivos estáticos. Puedes hacer una vista previa de producción con:
+Esto genera la carpeta `/dist` con los archivos estáticos. Al terminar, el build comprime los PNG de `public/` y escribe el resultado solo en la carpeta generada, con las mismas rutas: los originales de `public/` no se modifican y `npm run dev` los muestra sin comprimir. Lo hace la integración `scripts/optimize-images.js`.
+
+Puedes hacer una vista previa de producción con:
 
 ```bash
 npm run preview

@@ -21,8 +21,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro",
-    "optimize-images": "node scripts/optimize-images.js"
+    "astro": "astro"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",
@@ -30,11 +29,7 @@
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.3",
     "astro-robots-txt": "^1.0.0",
-    "glob": "15.0.17",
-    "imagemin": "^9.0.1",
-    "imagemin-pngquant": "^10.0.0",
-    "imagemin-svgo": "^12.0.0",
-    "imagemin-webp": "^8.0.0",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {

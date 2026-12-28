@@ -1,70 +1,38 @@
-import imagemin from "imagemin";
-import png from "imagemin-pngquant";
-import svg from "imagemin-svgo";
-import webp from "imagemin-webp";
-import fs from "fs";
-import path from "path";
-import { glob } from "glob";
+import { glob, stat, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import sharp from "sharp";
 
-const inputDir = "public";
-const outputDir = "src/asset";
-const quality = 85;
+// Compression is lossy: always read the original from public/ and write only to the build output,
+// so the originals are kept and repeated builds do not degrade the images.
+export default function optimizeImages() {
+  let publicDir;
 
-fs.rmSync(outputDir, { recursive: true, force: true });
+  return {
+    name: "optimize-images",
+    hooks: {
+      "astro:config:done": ({ config }) => {
+        publicDir = fileURLToPath(config.publicDir);
+      },
+      "astro:build:done": async ({ dir, logger }) => {
+        const outDir = fileURLToPath(dir);
+        let count = 0;
+        let originalBytes = 0;
+        let publishedBytes = 0;
 
-(async () => {
-  if (!fs.existsSync(outputDir)) {
-    fs.mkdirSync(outputDir, { recursive: true });
-  }
+        for await (const file of glob("**/*.png", { cwd: publicDir })) {
+          const source = join(publicDir, file);
+          const { size } = await stat(source);
+          const optimized = await sharp(source).png({ quality: 85, effort: 10, compressionLevel: 9 }).toBuffer();
 
-  const files = await glob(`${inputDir}/**/*.{png,svg,webp}`);
-  const results = [];
+          if (optimized.length < size) await writeFile(join(outDir, file), optimized);
+          count += 1;
+          originalBytes += size;
+          publishedBytes += Math.min(size, optimized.length);
+        }
 
-  for (const filePath of files) {
-    const relativePath = path.relative(inputDir, filePath);
-    const outputPath = path.join(outputDir, relativePath);
-    const outputDirPath = path.dirname(outputPath);
-
-    if (!fs.existsSync(outputDirPath)) {
-      fs.mkdirSync(outputDirPath, { recursive: true });
-    }
-
-    const originalSize = fs.statSync(filePath).size;
-
-    const optimized = await imagemin([filePath], {
-      destination: outputDirPath,
-      plugins: [png({ quality: [quality / 100, quality / 100], strip: true }), webp({ quality }), svg()],
-    });
-
-    if (optimized.length > 0) {
-      const optimizedPath = optimized[0].destinationPath;
-      const optimizedSize = fs.statSync(optimizedPath).size;
-      const reduction = (((originalSize - optimizedSize) / originalSize) * 100).toFixed(2);
-
-      if (optimizedSize < originalSize) {
-        results.push({
-          file: relativePath,
-          originalSize,
-          optimizedSize,
-          reduction: `${reduction}%`,
-          status: "✅ Optimized",
-        });
-      } else {
-        // Borrar versión optimizada y usar original
-        fs.unlinkSync(optimizedPath);
-        fs.copyFileSync(filePath, outputPath);
-
-        results.push({
-          file: relativePath,
-          originalSize,
-          optimizedSize,
-          reduction: `${reduction}%`,
-          status: "⚠️ No mejora (original copiada)",
-        });
-      }
-    }
-  }
-
-  console.table(results);
-  console.log(`🔍 Completado: ${results.length} imágenes procesadas con calidad ${quality}%`);
-})();
+        logger.info(`${count} PNG: ${Math.round(originalBytes / 1024)} kB -> ${Math.round(publishedBytes / 1024)} kB`);
+      },
+    },
+  };
+}
