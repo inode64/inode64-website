@@ -21,7 +21,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "node --test tests/*.mjs",
+    "test": "bash scripts/check_blog.sh && node --test tests/*.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "astro": "astro"

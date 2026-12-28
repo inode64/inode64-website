@@ -3,9 +3,16 @@ import tailwindcss from "@tailwindcss/vite";
 import sitemap from "@astrojs/sitemap";
 import optimizeImages from "./scripts/optimize-images.js";
 
+// These pages ask search engines not to index them, so the sitemap must not list them.
+const noindexPages = ["/accessibility/", "/blog/", "/contact/success/", "/cookies/", "/privacy/", "/terms/"];
+
 export default defineConfig({
   site: "https://inode64.com",
   compressHTML: true,
+  markdown: {
+    // The default theme, github-dark, shows comments with a contrast of 3:1; WCAG AA requires 4.5:1.
+    shikiConfig: { theme: "github-dark-dimmed" },
+  },
   vite: {
     plugins: [tailwindcss()],
     build: {
@@ -17,7 +24,7 @@ export default defineConfig({
   integrations: [
     optimizeImages(),
     sitemap({
-      filter: (page) => !page.endsWith("/blog/") && !page.endsWith("/contact/success/"),
+      filter: (page) => !noindexPages.includes(new URL(page).pathname),
     }),
   ],
 });

@@ -7,9 +7,9 @@ import ObfuscatedContact from "../../components/ObfuscatedContact.astro";
 const contactEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT || "/contact/send.php";
 const hCaptchaSiteKey = import.meta.env.PUBLIC_HCAPTCHA_SITEKEY || "";
 const contactEmail = import.meta.env.SENDER_CONTACT_EMAIL || "";
-const labelClass = "block mb-2 text-sm text-gray-600 dark:text-gray-400";
+const labelClass = "block mb-2 text-sm text-gray-600";
 const inputClass =
-  "w-full px-3 py-2 placeholder-gray-300 border-2 border-gray-200 rounded-md focus:outline-none focus:ring focus:ring-indigo-100 focus:border-indigo-300 bg-white dark:bg-gray-800 transition-colors duration-200";
+  "w-full px-3 py-2 placeholder-gray-300 border-2 border-gray-200 rounded-md focus:outline-none focus:ring focus:ring-indigo-100 focus:border-indigo-300 bg-white transition-colors duration-200";
 ---
 
 <Layout
@@ -100,8 +100,7 @@ const inputClass =
           placeholder="Escriba su mensaje"
           class={inputClass}
           required
-        >
-        </textarea>
+        ></textarea>
         <div class="empty-feedback invalid-feedback text-red-400 text-sm mt-1">Por favor, escriba su mensaje.</div>
         <div class="mt-2 flex gap-x-4 sm:col-span-2">
           <div class="flex h-6 items-center">
@@ -126,8 +125,7 @@ const inputClass =
           </div>
           <p class="text-sm/6 text-gray-600" id="privacy-description">
             Al seleccionar esto, acepta nuestra
-            <a href="/privacy" class="font-semibold text-red-800"> política&nbsp;de&nbsp;privacidad </a>
-            .
+            <a href="/privacy" class="font-semibold text-red-800">política&nbsp;de&nbsp;privacidad</a>.
           </p>
         </div>
         <div id="privacy-error" class="text-red-400 text-sm mt-1 hidden" role="alert">
@@ -138,14 +136,8 @@ const inputClass =
         <div class="h-captcha" data-sitekey={hCaptchaSiteKey}></div>
       ) : (
         <p class="text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded-md px-4 py-3">
-          El formulario no está disponible temporalmente. Puede contactar con nosotros por teléfono
-          {contactEmail && (
-            <>
-              {" "}
-              o escribir a <ObfuscatedContact value={contactEmail} type="email" />
-            </>
-          )}
-          .
+          El formulario no está disponible temporalmente. Puede contactar con nosotros por teléfono.
+          {contactEmail && <> También puede escribir a <ObfuscatedContact value={contactEmail} type="email" />. </>}
         </p>
       )}
       <div class="mb-6">
