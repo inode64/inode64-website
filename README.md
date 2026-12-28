@@ -232,7 +232,7 @@ En producción:
 5. Copiar los archivos de la versión anterior que falten en la nueva: `cp -r --update=none dist/_astro <carpeta>/`. Las páginas abiertas o guardadas en caché pueden seguir solicitándolos durante al menos 24 horas.
 6. Sustituir `dist/`. Con coreutils 9.5 o posterior, `mv --exchange -T <carpeta> dist` intercambia las dos carpetas sin interrumpir el servicio y conserva la anterior para volver atrás.
 
-`public/.htaccess` se publica con la web. Contiene las redirecciones y la revalidación del HTML (`Cache-Control: no-cache`); los archivos con hash conservan su caché independiente. Necesita los módulos `alias`, `headers` y `expires` de Apache y `AllowOverride FileInfo Indexes`: con el valor predeterminado, `None`, Apache ignora el archivo.
+`public/.htaccess` se publica con la web. Contiene las redirecciones, también la de `www.inode64.com` a `inode64.com`, y la revalidación del HTML (`Cache-Control: no-cache`); los archivos con hash conservan su caché independiente. Necesita los módulos `alias`, `rewrite`, `headers` y `expires` de Apache y `AllowOverride FileInfo Indexes`: con el valor predeterminado, `None`, Apache ignora el archivo.
 
 ### 6.2. Recomendaciones para hosting propio
 

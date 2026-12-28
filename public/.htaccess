@@ -1,5 +1,11 @@
 ErrorDocument 404 /404.html
 
+# The certificate and the virtual host also serve www: keep a single address for visitors and search engines.
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\.inode64\.com(?::\d+)?$ [NC]
+RewriteCond %{REQUEST_URI} !^/\.well-known/acme-challenge/
+RewriteRule ^ https://inode64.com%{REQUEST_URI} [R=301,L]
+
 # Revalidate HTML after deployments so cached pages do not reference removed assets.
 <FilesMatch "\.html?$">
     Header set Cache-Control "no-cache"
