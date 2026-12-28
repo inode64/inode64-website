@@ -2,6 +2,7 @@
 import Layout from "@/layouts/Layout.astro";
 import { seoConfig } from "@/config/seo-config";
 import ObfuscatedContact from "@/components/ObfuscatedContact.astro";
+import PageHeader from "@/components/ui/PageHeader.astro";
 ---
 
 <Layout
@@ -11,9 +12,7 @@ import ObfuscatedContact from "@/components/ObfuscatedContact.astro";
   robots={seoConfig.cookies.robots}
 >
   <div class="lg:pt-24 sm:pt-24 pt-24 px-6 py-10 sm:py-12 lg:px-8">
-    <div class="mx-auto max-w-250 text-center">
-      <h1 class="text-4xl font-semibold tracking-tight text-balance text-gray-900 sm:text-5xl">Política de Cookies</h1>
-    </div>
+    <PageHeader title="Política de Cookies" />
     <div class="mx-auto mt-10 max-w-2xl border-t border-gray-200 pt-10 sm:mt-16 sm:pt-16 lg:mx-auto lg:max-w-5xl">
       <p>
         La página web de INODE64 <strong>no utiliza cookies</strong> propias ni de terceros. No realizamos ningún tipo

@@ -7,7 +7,7 @@ export async function GET() {
   return rss({
     title: "Inode64's Blog",
     description: "Últimos artículos y noticias",
-    site: import.meta.env.WEBSITE_URL || "https://inode64.com",
+    site: import.meta.env.WEBSITE_URL || import.meta.env.SITE,
     items: visiblePosts.map((post) => ({
       title: post.data.title,
       pubDate: post.data.date,

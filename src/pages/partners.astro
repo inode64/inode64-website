@@ -4,6 +4,7 @@ import Layout from "@/layouts/Layout.astro";
 import { seoConfig } from "@/config/seo-config";
 import { partnerImages } from "@/assets/images/partners";
 import partners from "../data/partners.json";
+import PageHeader from "@/components/ui/PageHeader.astro";
 ---
 
 <Layout
@@ -13,13 +14,10 @@ import partners from "../data/partners.json";
   robots={seoConfig.partners.robots}
 >
   <div class="lg:pt-24 sm:pt-24 pt-24 px-6 py-10 sm:py-12 lg:px-8">
-    <div class="mx-auto max-w-250 text-center">
-      <h1 class="text-4xl font-semibold tracking-tight text-balance text-gray-900 sm:text-5xl">Partners</h1>
-      <p class="mt-5 text-lg/8 text-gray-600">
-        Descubre las empresas que colaboran con INODE64, formando alianzas estratégicas para impulsar la innovación y el
-        desarrollo de soluciones tecnológicas avanzadas. Juntos, creamos un impacto positivo en la industria.
-      </p>
-    </div>
+    <PageHeader title="Partners">
+      Descubre las empresas que colaboran con INODE64, formando alianzas estratégicas para impulsar la innovación y el
+      desarrollo de soluciones tecnológicas avanzadas. Juntos, creamos un impacto positivo en la industria.
+    </PageHeader>
     <div class="mx-auto mt-5 grid max-w-2xl grid-cols-1 gap-x-25 gap-y-16 pt-3 lg:mx-auto lg:max-w-4xl">
       <ul role="list" class="divide-y divide-gray-100">
         {partners.map((partner) => (

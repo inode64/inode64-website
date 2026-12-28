@@ -7,6 +7,9 @@ import ObfuscatedContact from "../../components/ObfuscatedContact.astro";
 const contactEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT || "/contact/send.php";
 const hCaptchaSiteKey = import.meta.env.PUBLIC_HCAPTCHA_SITEKEY || "";
 const contactEmail = import.meta.env.SENDER_CONTACT_EMAIL || "";
+const labelClass = "block mb-2 text-sm text-gray-600 dark:text-gray-400";
+const inputClass =
+  "w-full px-3 py-2 placeholder-gray-300 border-2 border-gray-200 rounded-md focus:outline-none focus:ring focus:ring-indigo-100 focus:border-indigo-300 bg-white dark:bg-gray-800 transition-colors duration-200";
 ---
 
 <Layout
@@ -34,7 +37,7 @@ const contactEmail = import.meta.env.SENDER_CONTACT_EMAIL || "";
 
       <div class="flex flex-col md:flex-row md:space-x-4 mb-2 space-y-4 md:space-y-0">
         <div class="w-full md:w-1/2">
-          <label for="first_name" class="block mb-2 text-sm text-gray-600 dark:text-gray-400">
+          <label for="first_name" class={labelClass}>
             Nombre
           </label>
           <input
@@ -44,12 +47,12 @@ const contactEmail = import.meta.env.SENDER_CONTACT_EMAIL || "";
             maxlength="100"
             placeholder="Nombre"
             required
-            class="w-full px-3 py-2 placeholder-gray-300 border-2 border-gray-200 rounded-md focus:outline-none focus:ring focus:ring-indigo-100 focus:border-indigo-300 bg-white dark:bg-gray-800 transition-colors duration-200"
+            class={inputClass}
           />
           <div class="empty-feedback invalid-feedback text-red-400 text-sm mt-1">Por favor, indique su nombre.</div>
         </div>
         <div class="w-full md:w-1/2">
-          <label for="surname" class="block mb-2 text-sm text-gray-600 dark:text-gray-400">
+          <label for="surname" class={labelClass}>
             Apellidos
           </label>
           <input
@@ -59,7 +62,7 @@ const contactEmail = import.meta.env.SENDER_CONTACT_EMAIL || "";
             maxlength="150"
             placeholder="Apellidos"
             required
-            class="w-full px-3 py-2 placeholder-gray-300 border-2 border-gray-200 rounded-md focus:outline-none focus:ring focus:ring-indigo-100 focus:border-indigo-300 bg-white dark:bg-gray-800 transition-colors duration-200"
+            class={inputClass}
           />
           <div class="empty-feedback invalid-feedback text-red-400 text-sm mt-1">Por favor, indique sus apellidos.</div>
         </div>
@@ -67,7 +70,7 @@ const contactEmail = import.meta.env.SENDER_CONTACT_EMAIL || "";
 
       <div class="flex flex-col md:flex-row md:space-x-4 mb-6 space-y-4 md:space-y-0">
         <div class="w-full md:w-1/2">
-          <label for="email" class="block mb-2 text-sm text-gray-600 dark:text-gray-400">
+          <label for="email" class={labelClass}>
             Correo electrónico
           </label>
           <input
@@ -77,14 +80,14 @@ const contactEmail = import.meta.env.SENDER_CONTACT_EMAIL || "";
             maxlength="254"
             placeholder="tu@empresa.com"
             required
-            class="w-full px-3 py-2 placeholder-gray-300 border-2 border-gray-200 rounded-md focus:outline-none focus:ring focus:ring-indigo-100 focus:border-indigo-300 bg-white dark:bg-gray-800 transition-colors duration-200"
+            class={inputClass}
           />
           <div class="empty-feedback text-red-400 text-sm mt-1">Por favor, indique su correo electrónico.</div>
           <div class="invalid-feedback text-red-400 text-sm mt-1">Por favor, indique un correo electrónico válido.</div>
         </div>
 
         <div class="w-full md:w-1/2">
-          <label for="phone" class="block text-sm mb-2 text-gray-600 dark:text-gray-400">
+          <label for="phone" class={labelClass}>
             Teléfono
           </label>
           <input
@@ -94,7 +97,7 @@ const contactEmail = import.meta.env.SENDER_CONTACT_EMAIL || "";
             maxlength="50"
             placeholder="123 456 789"
             required
-            class="w-full px-3 py-2 placeholder-gray-300 border-2 border-gray-200 rounded-md focus:outline-none focus:ring focus:ring-indigo-100 focus:border-indigo-300 bg-white dark:bg-gray-800 transition-colors duration-200"
+            class={inputClass}
           />
           <div class="empty-feedback invalid-feedback text-red-400 text-sm mt-1">
             Por favor, indique su número de teléfono.
@@ -102,7 +105,7 @@ const contactEmail = import.meta.env.SENDER_CONTACT_EMAIL || "";
         </div>
       </div>
       <div class="mb-6">
-        <label for="message" class="block mb-2 text-sm text-gray-600 dark:text-gray-400">
+        <label for="message" class={labelClass}>
           Mensaje
         </label>
         <textarea
@@ -111,7 +114,7 @@ const contactEmail = import.meta.env.SENDER_CONTACT_EMAIL || "";
           id="message"
           maxlength="5000"
           placeholder="Escriba su mensaje"
-          class="w-full px-3 py-2 placeholder-gray-300 border-2 border-gray-200 rounded-md focus:outline-none focus:ring focus:ring-indigo-100 focus:border-indigo-300 bg-white dark:bg-gray-800 transition-colors duration-200"
+          class={inputClass}
           required
         >
         </textarea>

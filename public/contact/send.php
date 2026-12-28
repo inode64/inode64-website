@@ -1,7 +1,6 @@
 <?php
 declare(strict_types=1);
 
-use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 use Symfony\Component\Mailer\Mailer;
 use Symfony\Component\Mailer\Transport;
 use Symfony\Component\Mime\Address;
@@ -52,6 +51,12 @@ function respond(int $status, string $message, bool $success = false): never
 
     header('Location: /contact', true, 303);
     exit;
+}
+
+function unavailable(string $reason): never
+{
+    error_log('inode64 contact form: ' . $reason);
+    respond(503, 'El formulario no está disponible temporalmente.');
 }
 
 function normalize_line(string $value): string
@@ -172,16 +177,14 @@ if ((int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 65536) {
 
 $autoloadPath = dirname(__DIR__, 2) . '/vendor/autoload.php';
 if (!is_file($autoloadPath)) {
-    error_log('inode64 contact form: Composer autoload is missing.');
-    respond(503, 'El formulario no está disponible temporalmente.');
+    unavailable('Composer autoload is missing.');
 }
 
 require_once $autoloadPath;
 
 $allowedOrigins = env_value('CONTACT_ALLOWED_ORIGINS', env_value('CONTACT_ALLOWED_ORIGIN'));
 if ($allowedOrigins === null) {
-    error_log('inode64 contact form: Allowed origins are not configured.');
-    respond(503, 'El formulario no está disponible temporalmente.');
+    unavailable('Allowed origins are not configured.');
 }
 
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
@@ -204,8 +207,7 @@ try {
         respond(429, 'Demasiados intentos. Espere unos minutos antes de reenviar el formulario.');
     }
 } catch (RuntimeException $exception) {
-    error_log('inode64 contact form: ' . $exception->getMessage());
-    respond(503, 'El formulario no está disponible temporalmente.');
+    unavailable($exception->getMessage());
 }
 
 $fieldLimits = [
@@ -253,8 +255,7 @@ if (!$privacyAccepted) {
 $captchaSecret = env_value('CONTACT_HCAPTCHA_SECRET');
 $captchaSitekey = env_value('CONTACT_HCAPTCHA_SITEKEY');
 if ($captchaSecret === null || $captchaSitekey === null) {
-    error_log('inode64 contact form: hCaptcha is not configured.');
-    respond(503, 'El formulario no está disponible temporalmente.');
+    unavailable('hCaptcha is not configured.');
 }
 
 if ($captchaResponse === '' || !verify_hcaptcha($captchaSecret, $captchaSitekey, $captchaResponse, $remoteIp)) {
@@ -267,18 +268,15 @@ $fromName = env_value('CONTACT_FORM_FROM_NAME', 'INODE64');
 $mailerDsn = env_value('MAILER_DSN', env_value('CONTACT_MAILER_DSN'));
 
 if ($recipient === null || !filter_var($recipient, FILTER_VALIDATE_EMAIL)) {
-    error_log('inode64 contact form: Recipient is not configured.');
-    respond(503, 'El formulario no está disponible temporalmente.');
+    unavailable('Recipient is not configured.');
 }
 
 if ($fromEmail === null || !filter_var($fromEmail, FILTER_VALIDATE_EMAIL)) {
-    error_log('inode64 contact form: Sender is not configured.');
-    respond(503, 'El formulario no está disponible temporalmente.');
+    unavailable('Sender is not configured.');
 }
 
 if ($mailerDsn === null) {
-    error_log('inode64 contact form: Mailer transport is not configured.');
-    respond(503, 'El formulario no está disponible temporalmente.');
+    unavailable('Mailer transport is not configured.');
 }
 
 $fullName = trim($nombre . ' ' . $apellidos);
@@ -310,7 +308,7 @@ try {
         ->text($body);
 
     $mailer->send($message);
-} catch (TransportExceptionInterface | Throwable $exception) {
+} catch (Throwable $exception) {
     error_log('inode64 contact form: ' . $exception->getMessage());
     respond(500, 'No se pudo enviar el mensaje. Inténtalo de nuevo más tarde.');
 }

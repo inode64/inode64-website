@@ -4,6 +4,7 @@ import Layout from "@/layouts/Layout.astro";
 import { seoConfig } from "@/config/seo-config";
 import { porfolioImages } from "@/assets/images/porfolio";
 import projects from "../data/projects.json";
+import PageHeader from "@/components/ui/PageHeader.astro";
 ---
 
 <Layout
@@ -13,13 +14,10 @@ import projects from "../data/projects.json";
   robots={seoConfig.projects.robots}
 >
   <div class="lg:pt-24 sm:pt-24 pt-24 px-6 py-10 sm:py-12 lg:px-8">
-    <div class="mx-auto max-w-250 text-center">
-      <h1 class="text-4xl font-semibold tracking-tight text-balance text-gray-900 sm:text-5xl">Proyectos web</h1>
-      <p class="mt-5 text-lg/8 text-gray-600">
-        Descubre una selección de proyectos que destacan por su originalidad, impacto y dedicación a la calidad. Cada
-        proyecto es un testimonio de nuestro esfuerzo por ofrecer soluciones excepcionales y resultados sobresalientes.
-      </p>
-    </div>
+    <PageHeader title="Proyectos web">
+      Descubre una selección de proyectos que destacan por su originalidad, impacto y dedicación a la calidad. Cada
+      proyecto es un testimonio de nuestro esfuerzo por ofrecer soluciones excepcionales y resultados sobresalientes.
+    </PageHeader>
     <div class="mx-auto mt-5 grid max-w-2xl grid-cols-1 gap-x-25 gap-y-16 pt-6 sm:pt-10 lg:mx-auto lg:max-w-5xl lg:grid-cols-2">
       {projects.map((project) => (
         <article class="group">

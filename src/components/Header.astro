@@ -1,6 +1,17 @@
 ---
 import { Image } from "astro:assets";
 import logo from "../assets/images/brand/logo.webp";
+
+const links = [
+  { href: "/about", text: "Nosotros" },
+  { href: "/services", text: "Servicios" },
+  { href: "/projects", text: "Proyectos" },
+  { href: "/open-source/", text: "Open Source" },
+  { href: "/blog/1", text: "Blog" },
+  { href: "/partners", text: "Partners" },
+  { href: "/resources", text: "Recursos" },
+  { href: "/contact", text: "Contacto" },
+];
 ---
 
 <header lang="es" class="fixed top-0 left-0 right-0 z-50 bg-white shadow no-print">
@@ -25,45 +36,11 @@ import logo from "../assets/images/brand/logo.webp";
       </button>
     </div>
     <div class="hidden lg:flex lg:gap-x-5 xl:gap-x-8">
-      <a href="/about" class="text-base font-semibold text-gray-800 hover:text-red-700 transition-colors duration-300">
-        Nosotros
-      </a>
-      <a
-        href="/services"
-        class="text-base font-semibold text-gray-800 hover:text-red-700 transition-colors duration-300"
-      >
-        Servicios
-      </a>
-      <a
-        href="/projects"
-        class="text-base font-semibold text-gray-800 hover:text-red-700 transition-colors duration-300"
-      >
-        Proyectos
-      </a>
-      <a href="/open-source/" class="text-base font-semibold text-gray-800 hover:text-red-700">
-        Open Source
-      </a>
-      <a href="/blog/1" class="text-base font-semibold text-gray-800 hover:text-red-700 transition-colors duration-300">
-        Blog
-      </a>
-      <a
-        href="/partners"
-        class="text-base font-semibold text-gray-800 hover:text-red-700 transition-colors duration-300"
-      >
-        Partners
-      </a>
-      <a
-        href="/resources"
-        class="text-base font-semibold text-gray-800 hover:text-red-700 transition-colors duration-300"
-      >
-        Recursos
-      </a>
-      <a
-        href="/contact"
-        class="text-base font-semibold text-gray-800 hover:text-red-700 transition-colors duration-300"
-      >
-        Contacto
-      </a>
+      {links.map(({ href, text }) => (
+        <a {href} class="text-base font-semibold text-gray-800 hover:text-red-700 transition-colors duration-300">
+          {text}
+        </a>
+      ))}
     </div>
   </nav>
 
@@ -85,30 +62,11 @@ import logo from "../assets/images/brand/logo.webp";
       </button>
     </div>
     <div class="mt-6">
-      <a href="/about" class="block px-3 py-2 text-2xl font-semibold text-gray-800 hover:text-red-700">
-        Nosotros
-      </a>
-      <a href="/services" class="block px-3 py-2 text-2xl font-semibold text-gray-800 hover:text-red-700">
-        Servicios
-      </a>
-      <a href="/projects" class="block px-3 py-2 text-2xl font-semibold text-gray-800 hover:text-red-700">
-        Proyectos
-      </a>
-      <a href="/open-source/" class="block px-3 py-2 text-2xl font-semibold text-gray-800 hover:text-red-700">
-        Open Source
-      </a>
-      <a href="/blog/1" class="block px-3 py-2 text-2xl font-semibold text-gray-800 hover:text-red-700">
-        Blog
-      </a>
-      <a href="/partners" class="block px-3 py-2 text-2xl font-semibold text-gray-800 hover:text-red-700">
-        Partners
-      </a>
-      <a href="/resources" class="block px-3 py-2 text-2xl font-semibold text-gray-800 hover:text-red-700">
-        Recursos
-      </a>
-      <a href="/contact" class="block px-3 py-2 text-2xl font-semibold text-gray-800 hover:text-red-700">
-        Contacto
-      </a>
+      {links.map(({ href, text }) => (
+        <a {href} class="block px-3 py-2 text-2xl font-semibold text-gray-800 hover:text-red-700">
+          {text}
+        </a>
+      ))}
     </div>
   </nav>
 

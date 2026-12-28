@@ -1,11 +1,9 @@
 ---
-import { getCollection } from "astro:content";
+import { getPublishedPosts } from "@/utils/blog";
 import TypedBlogPost from "../blog/TypedBlogPost.astro";
 import Button from "../ui/Button.astro";
 
-const blogPosts = (await getCollection("blog", (post) => post.data.isDraft === false))
-  .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime())
-  .slice(0, 3);
+const blogPosts = (await getPublishedPosts()).slice(0, 3);
 ---
 
 <section

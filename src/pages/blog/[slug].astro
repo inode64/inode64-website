@@ -6,6 +6,7 @@ import Layout from "@/layouts/Layout.astro";
 import { Formatter } from "@/utils/formatter";
 import { siteConfig } from "@/config/site-config";
 import { getPublishedPosts, postSlug } from "@/utils/blog";
+import { absoluteUrl, organizationId } from "@/utils/url";
 
 import { postImages } from "@/assets/images/blog/post";
 import felixAvatar from "../../assets/images/team/felix.webp";
@@ -23,11 +24,8 @@ const { post } = Astro.props;
 const frontmatter = post.data;
 const { Content } = await render(post);
 const ogImage = postImages[frontmatter.image];
-const publishedTime = new Date(frontmatter.date).toISOString();
-const pageUrl = Astro.url?.href ?? "";
-const siteUrl = Astro.site?.href?.replace(/\/$/, "") ?? "";
-const ogImageSrc = ogImage.src;
-const absoluteOgImage = ogImageSrc && siteUrl ? new URL(ogImageSrc, siteUrl).href : ogImageSrc;
+const publishedTime = frontmatter.date.toISOString();
+const pageUrl = Astro.url.href;
 const breadcrumbSchema = {
   "@type": "BreadcrumbList",
   itemListElement: [
@@ -35,13 +33,13 @@ const breadcrumbSchema = {
       "@type": "ListItem",
       position: 1,
       name: "Inicio",
-      item: siteUrl,
+      item: import.meta.env.SITE,
     },
     {
       "@type": "ListItem",
       position: 2,
       name: "Blog",
-      item: `${siteUrl}/blog/1`,
+      item: absoluteUrl("/blog/1"),
     },
     {
       "@type": "ListItem",
@@ -53,17 +51,17 @@ const breadcrumbSchema = {
 };
 const articleSchema = {
   "@type": "BlogPosting",
-  "@id": pageUrl ? `${pageUrl}#article` : undefined,
+  "@id": `${pageUrl}#article`,
   headline: frontmatter.title,
   description: frontmatter.description,
-  image: absoluteOgImage ? [absoluteOgImage] : undefined,
+  image: [absoluteUrl(ogImage.src)],
   author: {
     "@type": "Person",
     name: frontmatter.author,
   },
-  publisher: siteUrl ? { "@id": `${siteUrl}#organization` } : undefined,
+  publisher: { "@id": organizationId },
   datePublished: publishedTime,
-  mainEntityOfPage: pageUrl ? { "@type": "WebPage", "@id": pageUrl } : undefined,
+  mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl },
   inLanguage: siteConfig.locale,
 };
 ---

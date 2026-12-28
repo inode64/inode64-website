@@ -3,19 +3,13 @@ import { ClientRouter } from "astro:transitions";
 import "../styles/global.css";
 import { seoConfig, logoInode } from "@/config/seo-config";
 import { siteConfig } from "@/config/site-config";
+import { absoluteUrl, organizationId, websiteId } from "@/utils/url";
 import favicon from "../assets/favicon.png";
 import headerLogo from "../assets/images/brand/logo.webp";
 
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import GoogleTagManager from "@/components/GoogleTagManager.astro";
-
-interface ImageMetadata {
-  src: string;
-  width: number;
-  height: number;
-  format: string;
-}
 
 interface Props {
   lang?: "es" | "en";
@@ -47,61 +41,36 @@ const {
   structuredData,
 } = Astro.props;
 
-const ogImage = typeof image === "string" ? image : image.src;
-const normalizedArticleTags = Array.isArray(articleTags) ? articleTags : [];
-const siteUrl = Astro.site?.href?.replace(/\/$/, "") ?? "";
-const canonicalHref = canonicalUrl ?? (Astro.url ? Astro.url.href : siteUrl);
-
-const toAbsoluteUrl = (url: string) => {
-  if (!url) {
-    return "";
-  }
-
-  if (url.startsWith("http://") || url.startsWith("https://")) {
-    return url;
-  }
-
-  if (!siteUrl) {
-    return url;
-  }
-
-  return new URL(url, siteUrl).href;
-};
-
-const ogImageUrl = toAbsoluteUrl(ogImage);
+const canonicalHref = canonicalUrl ?? Astro.url.href;
+const ogImageUrl = absoluteUrl(typeof image === "string" ? image : image.src);
 const ogImageWidth = typeof image === "string" ? undefined : image.width;
 const ogImageHeight = typeof image === "string" ? undefined : image.height;
-const logoUrl = toAbsoluteUrl(logoInode);
-const headerLogoUrl = toAbsoluteUrl(headerLogo.src);
-const twitterCard = ogImageUrl ? "summary_large_image" : "summary";
-const organizationId = siteUrl ? `${siteUrl}#organization` : undefined;
-const websiteId = siteUrl ? `${siteUrl}#website` : undefined;
 
 const organizationSchema = {
   "@type": "Organization",
   "@id": organizationId,
-  name: siteConfig.legalName ?? siteConfig.title,
-  url: siteUrl || undefined,
-  logo: logoUrl || undefined,
+  name: siteConfig.legalName,
+  url: import.meta.env.SITE,
+  logo: absoluteUrl(logoInode),
 };
 
 const websiteSchema = {
   "@type": "WebSite",
   "@id": websiteId,
-  url: siteUrl || undefined,
+  url: import.meta.env.SITE,
   name: siteConfig.title,
   description: siteConfig.description,
-  publisher: organizationId ? { "@id": organizationId } : undefined,
+  publisher: { "@id": organizationId },
   inLanguage: siteConfig.locale,
 };
 
 const webPageSchema = {
   "@type": "WebPage",
-  "@id": canonicalHref ? `${canonicalHref}#webpage` : undefined,
-  url: canonicalHref || undefined,
+  "@id": `${canonicalHref}#webpage`,
+  url: canonicalHref,
   name: title,
   description,
-  isPartOf: websiteId ? { "@id": websiteId } : undefined,
+  isPartOf: { "@id": websiteId },
   inLanguage: lang,
 };
 
@@ -142,24 +111,24 @@ const structuredDataJson = JSON.stringify({
 
     <meta name="robots" content={robots} />
 
-    {canonicalHref && <link rel="canonical" href={canonicalHref} />}
-    {canonicalHref && <link rel="alternate" hreflang="es" href={alternates?.es ?? canonicalHref} />}
+    <link rel="canonical" href={canonicalHref} />
+    <link rel="alternate" hreflang="es" href={alternates?.es ?? canonicalHref} />
     {alternates && <link rel="alternate" hreflang="en" href={alternates.en} />}
 
     <link rel="alternate" type="application/rss+xml" title="INODE64's Blog" href={new URL("rss.xml", Astro.site)} />
 
-    <meta name="twitter:card" content={twitterCard} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    {siteConfig.twitterHandle && <meta name="twitter:site" content={siteConfig.twitterHandle} />}
-    {siteConfig.twitterHandle && <meta name="twitter:creator" content={siteConfig.twitterHandle} />}
-    {ogImageUrl && <meta name="twitter:image" content={ogImageUrl} />}
+    <meta name="twitter:site" content={siteConfig.twitterHandle} />
+    <meta name="twitter:creator" content={siteConfig.twitterHandle} />
+    <meta name="twitter:image" content={ogImageUrl} />
 
     {ogType === "article" && publishedTime && <meta property="article:published_time" content={publishedTime} />}
     {ogType === "article" && author && <meta property="article:author" content={author} />}
-    {ogType === "article" && normalizedArticleTags.map((tag) => <meta property="article:tag" content={tag} />)}
+    {ogType === "article" && articleTags.map((tag) => <meta property="article:tag" content={tag} />)}
 
-    <link rel="preload" href={headerLogoUrl} as="image" type="image/webp" />
+    <link rel="preload" href={absoluteUrl(headerLogo.src)} as="image" type="image/webp" />
 
     <GoogleTagManager id={import.meta.env.GTAG_NUMBER} />
 
