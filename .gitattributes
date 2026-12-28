@@ -1,0 +1,2 @@
+# The patches mix line endings on purpose: converting them would make "patch --binary" fail.
+public/downloads/** -text

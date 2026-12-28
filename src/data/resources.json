@@ -12,7 +12,7 @@
   {
     "name": "Firefox",
     "description": "Navegador de páginas web de código abierto conocido por su velocidad, seguridad y flexibilidad.",
-    "url": "https://www.mozilla.org/firefox/"
+    "url": "https://www.firefox.com/es-ES/"
   },
   {
     "name": "GIMP",
@@ -72,7 +72,7 @@
   {
     "name": "QuickTime Plug-in",
     "description": "Complemento multimedia de Apple para reproducir contenido QuickTime en navegadores.",
-    "url": "https://support.apple.com/kb/DL837"
+    "url": "https://support.apple.com/es-es/106375"
   },
   {
     "name": "SpyBot",
@@ -82,7 +82,7 @@
   {
     "name": "Thunderbird",
     "description": "Cliente de correo electrónico gratuito, rápido y de código abierto con múltiples funciones.",
-    "url": "https://www.mozilla.org/thunderbird/"
+    "url": "https://www.thunderbird.net/es-ES/"
   },
   {
     "name": "TightVNC",
@@ -97,7 +97,7 @@
   {
     "name": "UltraVNC",
     "description": "Software de control remoto que permite visualizar y controlar otro ordenador a distancia.",
-    "url": "https://www.uvnc.com/"
+    "url": "https://uvnc.com/"
   },
   {
     "name": "Wireshark",
@@ -107,7 +107,7 @@
   {
     "name": "WinRAR",
     "description": "Herramienta de compresión y descompresión de archivos compatible con múltiples formatos.",
-    "url": "https://www.winrar.es/"
+    "url": "https://winrar.es/"
   },
   {
     "name": "WinSCP",

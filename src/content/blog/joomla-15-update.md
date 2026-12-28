@@ -44,24 +44,26 @@ do
 done
 ```
 
-📄 [Descargar update_joomla15.sh (379 Bytes)](https://inode64.com)
+📄 <a href="/downloads/update_joomla15.sh" download>Descargar update_joomla15.sh (411 bytes)</a>
 
 ---
 
 ## Actualizaciones Joomla 1.5
 
-- 📦 [joomla-10_11.diff (299.14 kB)](https://inode64.com)
-- 📦 [joomla-11_12.diff (3.85 MB)](https://inode64.com)
-- 📦 [joomla-13_14.diff (5.99 kB)](https://inode64.com)
-- 📦 [joomla-14_15.diff (1.1 MB)](https://inode64.com)
-- 📦 [joomla-16_17.diff (150.15 kB)](https://inode64.com)
-- 📦 [joomla-17_18.diff (69.98 kB)](https://inode64.com)
-- 📦 [joomla-18_20.diff (478.53 kB)](https://inode64.com)
-- 📦 [joomla-20_21.diff (4.07 kB)](https://inode64.com)
-- 📦 [joomla-21_22.diff (126 kB)](https://inode64.com)
-- 📦 [joomla-22_23.diff (704.42 kB)](https://inode64.com)
-- 📦 [joomla-23_24.diff (11.27 kB)](https://inode64.com)
-- 📦 [joomla-24_25.diff (3.6 kB)](https://inode64.com)
+- 📦 <a href="/downloads/joomla-10_11.diff" download>joomla-10_11.diff (299.14 kB)</a>
+- 📦 <a href="/downloads/joomla-11_12.diff" download>joomla-11_12.diff (3.85 MB)</a>
+- 📦 <a href="/downloads/joomla-12_13.diff" download>joomla-12_13.diff (248.27 kB)</a>
+- 📦 <a href="/downloads/joomla-13_14.diff" download>joomla-13_14.diff (5.99 kB)</a>
+- 📦 <a href="/downloads/joomla-14_15.diff" download>joomla-14_15.diff (1.10 MB)</a>
+- 📦 <a href="/downloads/joomla-15_16.diff" download>joomla-15_16.diff (923.49 kB)</a>
+- 📦 <a href="/downloads/joomla-16_17.diff" download>joomla-16_17.diff (150.15 kB)</a>
+- 📦 <a href="/downloads/joomla-17_18.diff" download>joomla-17_18.diff (69.98 kB)</a>
+- 📦 <a href="/downloads/joomla-18_20.diff" download>joomla-18_20.diff (478.53 kB)</a>
+- 📦 <a href="/downloads/joomla-20_21.diff" download>joomla-20_21.diff (4.07 kB)</a>
+- 📦 <a href="/downloads/joomla-21_22.diff" download>joomla-21_22.diff (126.00 kB)</a>
+- 📦 <a href="/downloads/joomla-22_23.diff" download>joomla-22_23.diff (704.42 kB)</a>
+- 📦 <a href="/downloads/joomla-23_24.diff" download>joomla-23_24.diff (11.27 kB)</a>
+- 📦 <a href="/downloads/joomla-24_25.diff" download>joomla-24_25.diff (3.60 kB)</a>
 
 ---
 

@@ -17,10 +17,6 @@ realizado modificaciones en los parámetros enviados y la forma de generar la cl
 
 Dentro del **Administrator** vamos a **Virtuemart > Formas de pago** y añadimos una nueva con tipo "**HTML-Form based (
 e.g. PayPal)**" y con **Nombre para clase de pago** a `ps_payment`. Luego, en la pestaña de **Configuración**, pegamos
-el nuevo código.
+el código de este archivo:
 
-```php
-// Código PHP adaptado para Ruralvía
-```
-
-[Descargar ruralvía.php (1.99 kB)](https://inode64.com)
+📄 <a href="/downloads/ruralvia.txt" download>Descargar el código PHP para Ruralvía (1.99 kB)</a>

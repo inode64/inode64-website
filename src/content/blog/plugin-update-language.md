@@ -20,4 +20,4 @@ simplemente cambiando de idioma con JoomFish.
 
 - Versión inicial
 
-📦 [Descargar Plugin Update Language v0.1 (1.41 kB)](https://inode64.com)
+📦 <a href="/downloads/plg_updatelanguage_v0.1.zip" download>Descargar Plugin Update Language v0.1 (1.41 kB)</a>

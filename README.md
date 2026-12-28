@@ -81,7 +81,7 @@ Esto iniciará el servidor de desarrollo en `http://localhost:4321`
 ### 2.5. Estructura del proyecto
 
 ```text
-├── public/                   # Se copia a la web: favicon, .htaccess, formulario PHP e imágenes con dirección fija
+├── public/                   # Se copia a la web: favicon, .htaccess, formulario PHP, descargas del blog e imágenes con dirección fija
 ├── src/                      # Código fuente principal
 │   ├── assets/               # Imágenes e iconos que Astro optimiza
 │   ├── components/           # Componentes Astro reutilizables
@@ -133,8 +133,9 @@ Cada entrada es un archivo `.md` cuyo nombre forma la dirección: `por-que-gento
 2. Guardar la portada en `src/assets/images/blog/post/`. Al compilar se crea una copia en JPEG para las redes sociales. Si es un SVG con texto, esa copia usa las fuentes del equipo que compila.
 3. Rellenar los metadatos. Son obligatorios `title`, `date` (`AAAA-MM-DD`), `description`, `author`, `image` (nombre de la portada, sin extensión), `category` y `tags`.
 4. Escribir los apartados desde el segundo nivel (`##`): el título ya es el encabezado principal de la página.
-5. Quitar `isDraft: true` para publicarla. Los borradores no aparecen en la web.
-6. Ejecutar `npm test`, que avisa si falta la portada.
+5. Guardar en `public/downloads/` los archivos que se puedan descargar y enlazarlos con `<a href="/downloads/archivo.zip" download>`. Los `.php` se guardan como `.txt`: el servidor no los sirve.
+6. Quitar `isDraft: true` para publicarla. Los borradores no aparecen en la web.
+7. Ejecutar `npm test`, que avisa si falta la portada.
 
 ### 3.3. Configuración del sitio y SEO
 

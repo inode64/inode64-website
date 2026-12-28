@@ -1,0 +1,265 @@
+diff -aruN --binary joomla.1.5.23//administrator/includes/framework.php joomla.1.5.24//administrator/includes/framework.php
+--- joomla.1.5.23//administrator/includes/framework.php	2011-04-05 00:01:17.000000000 +0200
++++ joomla.1.5.24//administrator/includes/framework.php	2011-10-16 17:50:00.000000000 +0200
+@@ -1,6 +1,6 @@
+ <?php
+ /**
+-* @version		$Id: framework.php 21080 2011-04-04 22:01:17Z dextercowley $
++* @version		$Id: framework.php 22244 2011-10-16 15:50:00Z dextercowley $
+ * @package		Joomla
+ * @copyright	Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
+ * @license		GNU/GPL, see LICENSE.php
+diff -aruN --binary joomla.1.5.23//CHANGELOG.php joomla.1.5.24//CHANGELOG.php
+--- joomla.1.5.23//CHANGELOG.php	2011-04-05 00:01:17.000000000 +0200
++++ joomla.1.5.24//CHANGELOG.php	2011-10-16 17:53:33.000000000 +0200
+@@ -1,6 +1,6 @@
+ <?php
+ /**
+-* @version		$Id: CHANGELOG.php 21080 2011-04-04 22:01:17Z dextercowley $
++* @version		$Id: CHANGELOG.php 22246 2011-10-16 15:53:33Z dextercowley $
+ * @package		Joomla
+ * @copyright	Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
+ * @license		GNU/GPL, see LICENSE.php
+@@ -36,6 +36,14 @@
+ - -> Removed
+ ! -> Note
+ 
++-------------------- 1.5.24 Stable Release [17-October-2011] ------------------
++
++30-Sept-2011 Jean-Marie Simonet
++ +$ Adding ka-GE installation language
++ 
++19-Apri-2011 Andrew Eddie
++ # Fixed [#21622] 303 redirections cause page subresources to be reloaded on WebKit browsers (Nicholas Dionysopoulos).
++
+ -------------------- 1.5.23 Stable Release [04-March-2011] ------------------
+ 
+ 04-Apr-2011 Mark Dexter
+@@ -48,7 +56,7 @@
+  # [#23746] Add a system plugin event called onBeforeCompileHead
+  # [#25090] Improve .htaccess rewrite efficency
+  # [#21676] Article Manager - Select Author
+- # [#20423] Warning: realpath() [function.realpath]: Unable to access .../path.php 
++ # [#20423] Warning: realpath() [function.realpath]: Unable to access .../path.php
+  # [#16605] PHP notice when selecting a menu type
+  # [#20536] Category Blog Layout - View Article - Editing Article - Click Images - 500 Layout "blog" not found
+ 
+@@ -70,7 +78,7 @@
+ 02-Nov-2010 Jean-Marie Simonet
+  ^ [#22961] Installation language modifications: aa-AA et-EE
+  ^ [#23098] Credits.php update
+- 
++
+ 20-Oct-2010 Ian MacLennan
+  # [#21489] CHANGELOG.php - segment twice exists
+  # [#21769] toolbar.content.html.php allow direct access
+@@ -92,7 +100,7 @@
+ 
+ 14-July-2010 Ian MacLennan
+  + [#21404] New installation language bs-BA
+- + [#20984] New installation language ta-IN 
++ + [#20984] New installation language ta-IN
+ 
+ 14-July-2010 Louis Landry
+  + [#21416] Mootools 1.2.4 Upgrade Plugin
+diff -aruN --binary joomla.1.5.23//CREDITS.php joomla.1.5.24//CREDITS.php
+--- joomla.1.5.23//CREDITS.php	2011-01-25 18:42:22.000000000 +0100
++++ joomla.1.5.24//CREDITS.php	2011-09-30 07:59:51.000000000 +0200
+@@ -1,6 +1,6 @@
+ <?php
+ /**
+- * @version		$Id: CREDITS.php 20439 2011-01-25 17:42:22Z infograf768 $
++ * @version		$Id: CREDITS.php 22182 2011-09-30 05:59:51Z infograf768 $
+  * @package		Joomla
+  * @copyright	Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
+  * @license		GNU/GPL, see LICENSE.php
+@@ -86,6 +86,7 @@
+ Estonian (et-EE) - Estonian Translation Team - Rivo Zängov
+ Finnish (fi-FI) - Finnish Translation Team - Markku Suominen
+ French (fr-FR) - French Translation Team - Nicolas Ogier
++Georgian (ka-GE) - Jaba Chutlashvili
+ German (de-DE)/(de-CH)/(de-AT) - J!German - Jan Erik Zassenhaus, Karin Nikolaj, David Jakob, Antonio Cambule\
+ Greek (el-GR) - Greek Joomla Community - Aris Ntatsis
+ Gujarati (gu-IN) - Gujarati Translation Team
+diff -aruN --binary joomla.1.5.23//includes/framework.php joomla.1.5.24//includes/framework.php
+--- joomla.1.5.23//includes/framework.php	2011-04-05 00:01:17.000000000 +0200
++++ joomla.1.5.24//includes/framework.php	2011-10-16 17:50:00.000000000 +0200
+@@ -1,6 +1,6 @@
+ <?php
+ /**
+-* @version		$Id: framework.php 21080 2011-04-04 22:01:17Z dextercowley $
++* @version		$Id: framework.php 22244 2011-10-16 15:50:00Z dextercowley $
+ * @package		Joomla
+ * @copyright	Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
+ * @license		GNU/GPL, see LICENSE.php
+diff -aruN --binary joomla.1.5.23//libraries/joomla/application/application.php joomla.1.5.24//libraries/joomla/application/application.php
+--- joomla.1.5.23//libraries/joomla/application/application.php	2011-04-04 18:51:40.000000000 +0200
++++ joomla.1.5.24//libraries/joomla/application/application.php	2011-10-16 17:50:00.000000000 +0200
+@@ -1,6 +1,6 @@
+ <?php
+ /**
+-* @version		$Id: application.php 21074 2011-04-04 16:51:40Z dextercowley $
++* @version		$Id: application.php 22244 2011-10-16 15:50:00Z dextercowley $
+ * @package		Joomla.Framework
+ * @subpackage	Application
+ * @copyright	Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
+@@ -285,13 +285,15 @@
+ 		// If we don't start with a http we need to fix this before we proceed
+ 		// We could validly start with something else (e.g. ftp), though this would
+ 		// be unlikely and isn't supported by this API
+-		if(!preg_match( '#^http#i', $url )) {
++		if (!preg_match( '#^http#i', $url )) {
+ 			$uri =& JURI::getInstance();
+ 			$prefix = $uri->toString(Array('scheme', 'user', 'pass', 'host', 'port'));
+-			if($url[0] == '/') {
++
++			if ($url[0] == '/') {
+ 				// we just need the prefix since we have a path relative to the root
+ 				$url = $prefix . $url;
+-			} else {
++			}
++			else {
+ 				// its relative to where we are now, so lets add that
+ 				$parts = explode('/', $uri->toString(Array('path')));
+ 				array_pop($parts);
+@@ -307,8 +309,7 @@
+ 		}
+ 
+ 		// Persist messages if they exist
+-		if (count($this->_messageQueue))
+-		{
++		if (count($this->_messageQueue)) {
+ 			$session =& JFactory::getSession();
+ 			$session->set('application.queue', $this->_messageQueue);
+ 		}
+@@ -317,10 +318,19 @@
+ 		// so we will output a javascript redirect statement.
+ 		if (headers_sent()) {
+ 			echo "<script>document.location.href='$url';</script>\n";
+-		} else {
+-			header($moved ? 'HTTP/1.1 301 Moved Permanently' : 'HTTP/1.1 303 See other');
+-			header('Location: '.$url);
+ 		}
++		else {
++			if (!$moved && strstr(strtolower($_SERVER['HTTP_USER_AGENT']), 'webkit') !== false) {
++				// WebKit browser - Do not use 303, as it causes subresources reload (https://bugs.webkit.org/show_bug.cgi?id=38690)
++				echo '<html><head><meta http-equiv="refresh" content="0;'. $url .'" /></head><body></body></html>';
++			}
++			else {
++				// All other browsers, use the more efficient HTTP header method
++				header($moved ? 'HTTP/1.1 301 Moved Permanently' : 'HTTP/1.1 303 See other');
++				header('Location: '.$url);
++			}
++		}
++
+ 		$this->close();
+ 	}
+ 
+@@ -534,7 +544,7 @@
+ 			// we fork the session to prevent session fixation issues
+ 			$session->fork();
+ 			$this->_createSession($session->getId());
+-			
++
+ 			// Import the user plugin group
+ 			JPluginHelper::importPlugin('user');
+ 
+@@ -557,13 +567,16 @@
+ 					jimport('joomla.utilities.simplecrypt');
+ 					jimport('joomla.utilities.utility');
+ 
+-					//Create the encryption key, apply extra hardening using the user agent string
+-					$key = JUtility::getHash(@$_SERVER['HTTP_USER_AGENT']);
+-
+-					$crypt = new JSimpleCrypt($key);
+-					$rcookie = $crypt->encrypt(serialize($credentials));
+-					$lifetime = time() + 365*24*60*60;
+-					setcookie( JUtility::getHash('JLOGIN_REMEMBER'), $rcookie, $lifetime, '/' );
++					// Create the encryption key, apply extra hardening using the user agent string
++                    $agent = @$_SERVER['HTTP_USER_AGENT'];
++                    // Ignore empty and crackish user agents
++                    if ($agent != '' && $agent != 'JLOGIN_REMEMBER') {
++                        $key = JUtility::getHash($agent);
++                        $crypt = new JSimpleCrypt($key);
++                        $rcookie = $crypt->encrypt(serialize($credentials));
++                        $lifetime = time() + 365*24*60*60;
++                        setcookie(JUtility::getHash('JLOGIN_REMEMBER'), $rcookie, $lifetime, '/');
++                    }
+ 				}
+ 				return true;
+ 			}
+diff -aruN --binary joomla.1.5.23//libraries/joomla/version.php joomla.1.5.24//libraries/joomla/version.php
+--- joomla.1.5.23//libraries/joomla/version.php	2011-04-05 00:01:17.000000000 +0200
++++ joomla.1.5.24//libraries/joomla/version.php	2011-10-16 17:50:00.000000000 +0200
+@@ -1,6 +1,6 @@
+ <?php
+ /**
+- * @version		$Id: version.php 21080 2011-04-04 22:01:17Z dextercowley $
++ * @version		$Id: version.php 22244 2011-10-16 15:50:00Z dextercowley $
+  * @package	Joomla.Framework
+  * @copyright	Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
+  * @license		GNU/GPL, see LICENSE.php
+@@ -26,13 +26,13 @@
+ 	/** @var string Development Status */
+ 	var $DEV_STATUS = 'Stable';
+ 	/** @var int Sub Release Level */
+-	var $DEV_LEVEL 	= '23';
++	var $DEV_LEVEL 	= '24';
+ 	/** @var int build Number */
+ 	var $BUILD	= '';
+ 	/** @var string Codename */
+-	var $CODENAME 	= 'senu takaa ama baji';
++	var $CODENAME 	= 'senu takaa ama naiki';
+ 	/** @var string Date */
+-	var $RELDATE 	= '04-March-2011';
++	var $RELDATE 	= '17-October-2011';
+ 	/** @var string Time */
+ 	var $RELTIME 	= '18:00';
+ 	/** @var string Timezone */
+diff -aruN --binary joomla.1.5.23//plugins/system/remember.php joomla.1.5.24//plugins/system/remember.php
+--- joomla.1.5.23//plugins/system/remember.php	2010-01-26 15:10:00.000000000 +0100
++++ joomla.1.5.24//plugins/system/remember.php	2011-10-16 17:50:00.000000000 +0200
+@@ -1,6 +1,6 @@
+ <?php
+ /**
+-* @version		$Id: remember.php 14401 2010-01-26 14:10:00Z louis $
++* @version		$Id: remember.php 22244 2011-10-16 15:50:00Z dextercowley $
+ * @package		Joomla
+ * @copyright	Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
+ * @license		GNU/GPL, see LICENSE.php
+@@ -59,15 +59,29 @@
+ 			{
+ 				jimport('joomla.utilities.simplecrypt');
+ 
+-				//Create the encryption key, apply extra hardening using the user agent string
++				// Create the encryption key, apply extra hardening using the user agent string
++                // Since we're decoding, no UA validity check is required.
+ 				$key = JUtility::getHash(@$_SERVER['HTTP_USER_AGENT']);
+ 
+-				$crypt	= new JSimpleCrypt($key);
+-				$str	= $crypt->decrypt($str);
++				$crypt = new JSimpleCrypt($key);
++				$str = $crypt->decrypt($str);
++                $cookieData = @unserialize($str);
++                // Deserialized cookie could be any object structure, so make sure the 
++                // credentials are well structured and only have user and password.
++                $credentials = array();
++                if (!is_array($credentials)) {
++                    return;
++                }
++                if (!isset($cookieData['username']) || !is_string($cookieData['username'])) {
++                    return;
++                }
++                $credentials['username'] = JFilterInput::clean($cookieData['username'], 'username');
++                if (!isset($cookieData['password']) || !is_string($cookieData['password'])) {
++                    return;
++                }
++                $credentials['password'] = JFilterInput::clean($cookieData['password'], 'string');
+ 
+-				$options = array();
+-				$options['silent'] = true;
+-				if (!$mainframe->login(@unserialize($str), $options)) {
++				if (!$mainframe->login($credentials, array('silent' => true))) {
+ 					// Clear the remember me cookie
+ 					setcookie( JUtility::getHash('JLOGIN_REMEMBER'), false, time() - 86400, '/' );
+ 				}

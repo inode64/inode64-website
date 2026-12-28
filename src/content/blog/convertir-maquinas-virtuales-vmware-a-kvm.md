@@ -39,6 +39,6 @@ O bien usar la utilidad [MergeIDE](https://www.virtualbox.org/wiki/Migrate_Windo
 
 5. Ejecutar la máquina en **KVM** e instalar los drivers **VirtIO** desde:
 
-   👉 [https://alt.fedoraproject.org/pub/alt/virtio-win/latest/images/bin/](https://alt.fedoraproject.org/pub/alt/virtio-win/latest/images/bin/)
+   👉 [https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/stable-virtio/](https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/stable-virtio/)
 
    Esto mejorará el rendimiento del sistema virtualizado.

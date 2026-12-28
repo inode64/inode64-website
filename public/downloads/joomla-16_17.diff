@@ -1,0 +1,2464 @@
+diff -aruN --binary 16/administrator/help/helpsites-15.xml 17/administrator/help/helpsites-15.xml
+--- 16/administrator/help/helpsites-15.xml	2010-04-23 13:40:12.000000000 +0200
++++ 17/administrator/help/helpsites-15.xml	2010-04-27 03:31:16.000000000 +0200
+@@ -11,5 +11,6 @@
+ 	<site tag="fr-FR" url="http://help.joomla.fr"> French - Joomla.fr</site>
+ 	<site tag="fa-IR" url="http://joomfa.org"> Farsi - Joomfa.org</site>
+ 	<site tag="nb-NO" url="http://help15.joomlainorge.no/"> Norwegian - joomlainorge.no</site>
++	<site tag="uk-UA" url="http://www.joomla-ua.org/help/"> Ukrainian - joomla-ua.org</site>
+ </sites>
+ </joshelp>
+diff -aruN --binary 16/administrator/includes/framework.php 17/administrator/includes/framework.php
+--- 16/administrator/includes/framework.php	2010-04-23 13:40:12.000000000 +0200
++++ 17/administrator/includes/framework.php	2010-04-27 03:31:16.000000000 +0200
+@@ -1,6 +1,6 @@
+ <?php
+ /**
+-* @version		$Id: framework.php 16385 2010-04-23 10:44:15Z ian $
++* @version		$Id: framework.php 16504 2010-04-26 17:32:35Z dextercowley $
+ * @package		Joomla
+ * @copyright	Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
+ * @license		GNU/GPL, see LICENSE.php
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.com_admin.ini 17/administrator/language/ca-ES/ca-ES.com_admin.ini
+--- 16/administrator/language/ca-ES/ca-ES.com_admin.ini	2009-03-13 23:39:58.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.com_admin.ini	2010-04-25 00:13:12.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.com_admin.ini 11613 2009-03-13 22:35:01Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2009 Open Source Matters. All rights reserved.
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
+ # Copyright (C) Translation 2008 - 2009 Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.com_banners.ini 17/administrator/language/ca-ES/ca-ES.com_banners.ini
+--- 16/administrator/language/ca-ES/ca-ES.com_banners.ini	2008-12-31 19:07:04.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.com_banners.ini	2010-04-25 00:14:06.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.com_banners.ini 10554 2008-07-28 06:29:09Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.com_banners.menu.ini 17/administrator/language/ca-ES/ca-ES.com_banners.menu.ini
+--- 16/administrator/language/ca-ES/ca-ES.com_banners.menu.ini	2008-12-31 19:08:00.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.com_banners.menu.ini	2010-04-25 00:15:54.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.com_banners.menu.ini 10388 2008-07-28 06:30:00Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.com_cache.ini 17/administrator/language/ca-ES/ca-ES.com_cache.ini
+--- 16/administrator/language/ca-ES/ca-ES.com_cache.ini	2009-01-10 17:54:48.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.com_cache.ini	2010-04-25 00:16:18.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.com_cache.ini 11403 2009-01-10 17:54:22Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2009 Open Source Matters. All rights reserved.
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
+ # Copyright (C) Translation 2008 - 2009 Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.com_categories.ini 17/administrator/language/ca-ES/ca-ES.com_categories.ini
+--- 16/administrator/language/ca-ES/ca-ES.com_categories.ini	2009-03-13 23:40:22.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.com_categories.ini	2010-04-25 00:16:38.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.com_categories.ini 11622 2009-03-13 22:36:11Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2009 Open Source Matters. All rights reserved.
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
+ # Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.com_checkin.ini 17/administrator/language/ca-ES/ca-ES.com_checkin.ini
+--- 16/administrator/language/ca-ES/ca-ES.com_checkin.ini	2008-12-31 19:10:04.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.com_checkin.ini	2010-04-25 00:17:00.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.com_checkin.ini 10388 2008-07-28 06:43:31Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.com_config.ini 17/administrator/language/ca-ES/ca-ES.com_config.ini
+--- 16/administrator/language/ca-ES/ca-ES.com_config.ini	2009-06-28 22:26:28.000000000 +0200
++++ 17/administrator/language/ca-ES/ca-ES.com_config.ini	2010-04-25 00:17:20.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.com_config.ini 12308 2009-06-28 22:15:30Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2009 Open Source Matters. All rights reserved.
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
+ # Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.com_contact.ini 17/administrator/language/ca-ES/ca-ES.com_contact.ini
+--- 16/administrator/language/ca-ES/ca-ES.com_contact.ini	2009-03-13 23:40:40.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.com_contact.ini	2010-04-25 00:17:40.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.com_contact.ini 11624 2009-03-13 22:38:44Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2009 Open Source Matters. All rights reserved.
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
+ # Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.com_contact.menu.ini 17/administrator/language/ca-ES/ca-ES.com_contact.menu.ini
+--- 16/administrator/language/ca-ES/ca-ES.com_contact.menu.ini	2008-12-31 19:11:42.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.com_contact.menu.ini	2010-04-25 00:18:02.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.com_contact.menu.ini 10388 2008-07-28 17:40:19Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.com_content.ini 17/administrator/language/ca-ES/ca-ES.com_content.ini
+--- 16/administrator/language/ca-ES/ca-ES.com_content.ini	2009-06-30 21:05:36.000000000 +0200
++++ 17/administrator/language/ca-ES/ca-ES.com_content.ini	2010-04-25 00:18:20.000000000 +0200
+@@ -1,7 +1,8 @@
+-# $Id: ca-ES.com_content.ini 12386 2009-06-30 21:04:06Z dverger $
++# $Id: ca-ES.com_content.ini 12768 2009-09-17 21:04:06Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2009 Open Source Matters. All rights reserved.
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
+ # Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+@@ -188,4 +189,3 @@
+ YOU CANNOT EDIT AN ARCHIVED ITEM=No podeu editar un article arxivat.
+ YOU MUST SELECT A CATEGORY=Heu de seleccionar una categoria.
+ YOU MUST SELECT A SECTION=Heu de seleccionar una secció.
+-TOGGLE EDITOR=Canvia d'editor
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.com_cpanel.ini 17/administrator/language/ca-ES/ca-ES.com_cpanel.ini
+--- 16/administrator/language/ca-ES/ca-ES.com_cpanel.ini	2008-12-31 19:12:58.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.com_cpanel.ini	2010-04-25 00:18:44.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.com_cpanel.ini 10388 2008-07-28 19:01:05Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.com_frontpage.ini 17/administrator/language/ca-ES/ca-ES.com_frontpage.ini
+--- 16/administrator/language/ca-ES/ca-ES.com_frontpage.ini	2008-12-31 19:13:40.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.com_frontpage.ini	2010-04-25 00:19:06.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.com_frontpage.ini 10496 2008-07-28 19:08:46Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.com_installer.ini 17/administrator/language/ca-ES/ca-ES.com_installer.ini
+--- 16/administrator/language/ca-ES/ca-ES.com_installer.ini	2009-05-16 03:18:36.000000000 +0200
++++ 17/administrator/language/ca-ES/ca-ES.com_installer.ini	2010-04-25 00:19:30.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.com_installer.ini 11788 2009-05-16 03:15:36Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2009 Open Source Matters. All rights reserved.
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
+ # Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+@@ -161,4 +162,4 @@
+ THERE ARE NO CUSTOM MODULES INSTALLED=No hi ha mòduls propis instal·lats.
+ THERE ARE NO CUSTOM PLUGINS INSTALLED=No hi ha connectors propis instal·lats.
+ INVALIDINSTALLFILE=El fitxer %s detectat és incorrecte, per a més informació vegeu <a href="http://docs.joomla.org/Incorrect_Install_File">fitxer d'instal·lació incorrecte</a> al wiki de documentació.
+-BLANKSCRIPTELEMENT=El valor de l'script %s estava en blanc! Poseu-hi un valor o elimineu la marca.
+\ No hay ningún carácter de nueva línea al final del fichero
++BLANKSCRIPTELEMENT=El valor de l'script %s estava en blanc! Poseu-hi un valor o elimineu la marca.
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.com_languages.ini 17/administrator/language/ca-ES/ca-ES.com_languages.ini
+--- 16/administrator/language/ca-ES/ca-ES.com_languages.ini	2008-12-31 19:14:32.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.com_languages.ini	2010-04-25 00:19:50.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.com_languages.ini 10496 2008-07-28 19:31:42Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.com_login.ini 17/administrator/language/ca-ES/ca-ES.com_login.ini
+--- 16/administrator/language/ca-ES/ca-ES.com_login.ini	2008-12-31 19:15:02.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.com_login.ini	2010-04-25 00:20:14.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.com_login.ini 10388 2008-07-28 19:32:27Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.com_massmail.ini 17/administrator/language/ca-ES/ca-ES.com_massmail.ini
+--- 16/administrator/language/ca-ES/ca-ES.com_massmail.ini	2008-12-31 19:15:38.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.com_massmail.ini	2010-04-25 00:20:38.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.com_massmail.ini 10496 2008-07-28 19:35:06Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.com_media.ini 17/administrator/language/ca-ES/ca-ES.com_media.ini
+--- 16/administrator/language/ca-ES/ca-ES.com_media.ini	2009-07-23 10:51:38.000000000 +0200
++++ 17/administrator/language/ca-ES/ca-ES.com_media.ini	2010-04-25 00:21:02.000000000 +0200
+@@ -1,7 +1,8 @@
+-# $Id: ca-ES.com_media.ini 12540 2009-07-23 11:00:40Z dverger $
++# $Id: ca-ES.com_media.ini 13311 2009-10-24 04:13:49Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+@@ -32,6 +33,7 @@
+ DIRECTORY=Directori
+ DIRECTORY UP=Directori pare
+ DOES NOT EXIST.=no existeix!
++ERROR. FILE ALREADY EXISTS=Error. El fitxer ja existeix
+ ERROR. UNABLE TO UPLOAD FILE=Error. No es pot carregar el fitxer.
+ FILESIZE=Mida del fitxer
+ FILES/FOLDERS IN=fitxers/carpetes a
+@@ -72,6 +74,7 @@
+ NUMFILES=Fitxers:
+ NUMFOLDERS=Carpetes:
+ PLEASE DELETE ALL FILES/FOLDER IN=Si us plau, elimineu tots els fitxers/carpetes a
++PLEASE INPUT A FILE FOR UPLOAD=Introduïu un fitxer a carregar
+ PX=px
+ REMOVE FROM QUEUE=Elimina de la cua
+ SELECT FILE=Fitxer seleccionat
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.com_menus.ini 17/administrator/language/ca-ES/ca-ES.com_menus.ini
+--- 16/administrator/language/ca-ES/ca-ES.com_menus.ini	2009-03-13 23:41:48.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.com_menus.ini	2010-04-25 00:21:30.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.com_menus.ini 11625 2009-03-13 22:59:40Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2009 Open Source Matters. All rights reserved.
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
+ # Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.com_menus.menu.ini 17/administrator/language/ca-ES/ca-ES.com_menus.menu.ini
+--- 16/administrator/language/ca-ES/ca-ES.com_menus.menu.ini	2008-12-31 19:17:08.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.com_menus.menu.ini	2010-04-25 00:21:52.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.com_menus.menu.ini 10388 2008-07-29 11:26:33Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.com_messages.ini 17/administrator/language/ca-ES/ca-ES.com_messages.ini
+--- 16/administrator/language/ca-ES/ca-ES.com_messages.ini	2008-12-31 19:17:34.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.com_messages.ini	2010-04-25 00:22:14.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.com_messages.ini 10496 2008-07-29 11:50:11Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.com_modules.ini 17/administrator/language/ca-ES/ca-ES.com_modules.ini
+--- 16/administrator/language/ca-ES/ca-ES.com_modules.ini	2008-12-31 19:18:04.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.com_modules.ini	2010-04-25 00:22:36.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.com_modules.ini 10496 2008-07-29 13:31:18Z dverger  ~0 $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.com_newsfeeds.ini 17/administrator/language/ca-ES/ca-ES.com_newsfeeds.ini
+--- 16/administrator/language/ca-ES/ca-ES.com_newsfeeds.ini	2009-01-10 18:52:38.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.com_newsfeeds.ini	2010-04-25 00:22:56.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.com_newsfeeds.ini 11371 2009-01-10 18:44:15Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2009 Open Source Matters. All rights reserved.
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
+ # Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.com_newsfeeds.menu.ini 17/administrator/language/ca-ES/ca-ES.com_newsfeeds.menu.ini
+--- 16/administrator/language/ca-ES/ca-ES.com_newsfeeds.menu.ini	2008-12-31 19:19:02.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.com_newsfeeds.menu.ini	2010-04-25 00:23:20.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.com_newsfeeds.menu.ini 10388 2008-07-29 13:45:39Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.com_plugins.ini 17/administrator/language/ca-ES/ca-ES.com_plugins.ini
+--- 16/administrator/language/ca-ES/ca-ES.com_plugins.ini	2008-12-31 19:19:42.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.com_plugins.ini	2010-04-25 00:23:42.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.com_plugins.ini 10388 2008-07-29 13:47:23Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.com_poll.ini 17/administrator/language/ca-ES/ca-ES.com_poll.ini
+--- 16/administrator/language/ca-ES/ca-ES.com_poll.ini	2008-12-31 19:20:12.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.com_poll.ini	2010-04-25 00:24:04.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.com_poll.ini 10496 2008-07-29 13:52:17Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.com_poll.menu.ini 17/administrator/language/ca-ES/ca-ES.com_poll.menu.ini
+--- 16/administrator/language/ca-ES/ca-ES.com_poll.menu.ini	2008-12-31 19:21:12.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.com_poll.menu.ini	2010-04-25 00:24:26.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.com_poll.menu.ini 10388 2008-07-29 13:53:38Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.com_search.ini 17/administrator/language/ca-ES/ca-ES.com_search.ini
+--- 16/administrator/language/ca-ES/ca-ES.com_search.ini	2008-12-31 19:21:44.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.com_search.ini	2010-04-25 00:24:50.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.com_search.ini 10388 2008-07-29 14:51:06Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.com_search.menu.ini 17/administrator/language/ca-ES/ca-ES.com_search.menu.ini
+--- 16/administrator/language/ca-ES/ca-ES.com_search.menu.ini	2008-12-31 19:22:14.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.com_search.menu.ini	2010-04-25 00:25:10.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.com_search.menu.ini 10388 2008-07-29 14:52:03Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.com_sections.ini 17/administrator/language/ca-ES/ca-ES.com_sections.ini
+--- 16/administrator/language/ca-ES/ca-ES.com_sections.ini	2008-12-31 19:22:44.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.com_sections.ini	2010-04-25 00:25:34.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.com_sections.ini 10388 2008-07-29 14:55:33Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.com_templates.ini 17/administrator/language/ca-ES/ca-ES.com_templates.ini
+--- 16/administrator/language/ca-ES/ca-ES.com_templates.ini	2008-12-31 19:23:38.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.com_templates.ini	2010-04-25 00:25:58.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.com_templates.ini 10496 2008-07-29 15:08:25Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.com_trash.ini 17/administrator/language/ca-ES/ca-ES.com_trash.ini
+--- 16/administrator/language/ca-ES/ca-ES.com_trash.ini	2008-12-31 19:24:20.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.com_trash.ini	2010-04-25 00:26:22.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.com_trash.ini 10496 2008-07-29 15:12:31Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.com_user.ini 17/administrator/language/ca-ES/ca-ES.com_user.ini
+--- 16/administrator/language/ca-ES/ca-ES.com_user.ini	2009-03-13 23:12:24.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.com_user.ini	2010-04-25 00:26:42.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.com_user.ini 11623 2009-03-13 23:09:48Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2009 Open Source Matters. All rights reserved.
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
+ # Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.com_users.ini 17/administrator/language/ca-ES/ca-ES.com_users.ini
+--- 16/administrator/language/ca-ES/ca-ES.com_users.ini	2008-12-31 19:25:10.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.com_users.ini	2010-04-25 00:27:02.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.com_users.ini 10496 2008-07-29 16:02:12Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.com_weblinks.ini 17/administrator/language/ca-ES/ca-ES.com_weblinks.ini
+--- 16/administrator/language/ca-ES/ca-ES.com_weblinks.ini	2008-12-31 19:25:40.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.com_weblinks.ini	2010-04-25 00:27:24.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.com_weblinks.ini 10496 2008-07-29 16:11:32Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.com_weblinks.menu.ini 17/administrator/language/ca-ES/ca-ES.com_weblinks.menu.ini
+--- 16/administrator/language/ca-ES/ca-ES.com_weblinks.menu.ini	2008-12-31 19:26:06.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.com_weblinks.menu.ini	2010-04-25 00:27:46.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.com_weblinks.menu.ini 10388 2008-07-29 16:12:42Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.com_wrapper.ini 17/administrator/language/ca-ES/ca-ES.com_wrapper.ini
+--- 16/administrator/language/ca-ES/ca-ES.com_wrapper.ini	2008-12-31 19:27:02.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.com_wrapper.ini	2010-04-25 00:28:06.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.com_wrapper.ini 10496 2008-07-29 16:15:29Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.date.php 17/administrator/language/ca-ES/ca-ES.date.php
+--- 16/administrator/language/ca-ES/ca-ES.date.php	2009-04-13 00:59:26.000000000 +0200
++++ 17/administrator/language/ca-ES/ca-ES.date.php	2010-04-25 00:30:50.000000000 +0200
+@@ -2,8 +2,7 @@
+ /**
+ * @version	$Id: ca-ES.date.php 2008-11-11 dverger $
+ * @package	Catalan Language Pack
+-* @copyright	Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-* @copyright	Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++* @copyright	Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
+ * @license	http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ */
+ 
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.ini 17/administrator/language/ca-ES/ca-ES.ini
+--- 16/administrator/language/ca-ES/ca-ES.ini	2009-07-05 22:41:12.000000000 +0200
++++ 17/administrator/language/ca-ES/ca-ES.ini	2010-04-25 02:50:38.000000000 +0200
+@@ -1,7 +1,8 @@
+-# $Id: ca-ES.ini 12308 2009-06-28 22:30:01Z dverger $
++# $Id: ca-ES.ini 13243 2009-10-20 04:01:04Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2009 Open Source Matters. All rights reserved.
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
+ # Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+@@ -96,7 +97,7 @@
+ (UTC -03:00) BRAZIL, BUENOS AIRES, GEORGETOWN=(UTC -03:00) Brasil, Buenos Aires, Georgetown
+ (UTC -02:00) MID-ATLANTIC=(UTC -02:00) Atlàntic Mitjà
+ (UTC -01:00) AZORES, CAPE VERDE ISLANDS=(UTC -01:00) Açores, Illes Cap Verd
+-(UTC 00:00) WESTERN EUROPE TIME, LONDON, LISBON, CASABLANCA=(UTC 00:00) Hora d'Europa occidental, Londres, Lisboa, Casablanca
++(UTC 00:00) WESTERN EUROPE TIME, LONDON, LISBON, CASABLANCA=(UTC 00:00) Hora d'Europa occidental, Londres, Lisboa, Casablanca, Reykjavík
+ (UTC +01:00) AMSTERDAM, BERLIN, BRUSSELS, COPENHAGEN, MADRID, PARIS=(UTC +01:00) Amsterdam, Barcelona, Berlín, Brussel·les, Copenhaguen, Madrid, París
+ (UTC +02:00) ISTANBUL, JERUSALEM, KALININGRAD, SOUTH AFRICA=(UTC +02:00) Istanbul, Jerusalem, Kaliningrad, Sud-àfrica
+ (UTC +03:00) BAGHDAD, RIYADH, MOSCOW, ST. PETERSBURG=(UTC +03:00) Bagdad, Al-Riyad, Moscou, Sant Petersburg
+@@ -108,9 +109,9 @@
+ (UTC +05:45) KATHMANDU=(UTC +05:45) Kàtmandu
+ (UTC +06:00) ALMATY, DHAKA=(UTC +06:00) Almati, Dhaka
+ (UTC +06:30) YAGOON=(UTC +06:30) Yangon
+-(UTC +07:00) BANGKOK, HANOI, JAKARTA=(UTC +07:00) Bangkok, Hanoi, Jakarta
++(UTC +07:00) BANGKOK, HANOI, JAKARTA=(UTC +07:00) Bangkok, Hanoi, Jakarta, Phnom Penh
+ (UTC +08:00) BEIJING, PERTH, SINGAPORE, HONG KONG=(UTC +08:00) Pequín, Perth, Singapur, Hong Kong
+-(UTC +08:00) WESTERN AUSTRALIA=(UTC +08:00) Australia Occidental
++(UTC +08:00) ULAANBAATAR, WESTERN AUSTRALIA=(UTC +08:00) Ulaanbaatar, Austràlia occidental
+ (UTC +09:00) TOKYO, SEOUL, OSAKA, SAPPORO, YAKUTSK=(UTC +09:00) Tòquio, Seül, Osaka, Sapporo, Iakutsk
+ (UTC +09:30) ADELAIDE, DARWIN, YAKUTSK=(UTC +09:30) Adelaida, Darwin, Iakutsk
+ (UTC +10:00) EASTERN AUSTRALIA, GUAM, VLADIVOSTOK=(UTC +10:00) Austràlia oriental, Guam, Vladivostok
+@@ -315,6 +316,7 @@
+ JOOMLA! ADMINISTRATION LOGIN=Entrada a l'administració del Joomla!
+ JOOMLA! LOGO=Logotip del Joomla!
+ JOOMLA WARNING=Avís del Joomla!
++JPAGE_CURRENT_OF_TOTAL=Pàgina %s de %s
+ LANGUAGE=Nom de l'idioma
+ LAST=Darrer
+ LAST MODIFIED=Darrera modificació
+@@ -520,7 +522,7 @@
+ SOURCE=Codi font
+ SPECIAL=Especial
+ SQL ERROR=S'ha produït un error d'SQL.
+-START=Inicia
++START=Inici
+ START PUBLISHING=Inicia la publicació
+ START: ALWAYS=Inicia: Sempre
+ STATE=Estat
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.mod_components.ini 17/administrator/language/ca-ES/ca-ES.mod_components.ini
+--- 16/administrator/language/ca-ES/ca-ES.mod_components.ini	2008-12-31 19:30:18.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.mod_components.ini	2010-04-25 00:32:04.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.mod_components.ini 10388 2008-07-29 16:24:13Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.mod_custom.ini 17/administrator/language/ca-ES/ca-ES.mod_custom.ini
+--- 16/administrator/language/ca-ES/ca-ES.mod_custom.ini	2008-12-31 19:30:48.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.mod_custom.ini	2010-04-25 00:32:24.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.mod_custom.ini 10388 2008-07-29 16:26:04Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.mod_feed.ini 17/administrator/language/ca-ES/ca-ES.mod_feed.ini
+--- 16/administrator/language/ca-ES/ca-ES.mod_feed.ini	2009-01-10 19:06:40.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.mod_feed.ini	2010-04-25 00:32:48.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.mod_feed.ini 11299 2009-01-10 19:01:49Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2009 Open Source Matters. All rights reserved.
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
+ # Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.mod_footer.ini 17/administrator/language/ca-ES/ca-ES.mod_footer.ini
+--- 16/administrator/language/ca-ES/ca-ES.mod_footer.ini	2008-12-31 19:32:06.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.mod_footer.ini	2010-04-25 00:33:10.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.mod_footer.ini 10496 2008-07-29 23:04:12Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.mod_latest.ini 17/administrator/language/ca-ES/ca-ES.mod_latest.ini
+--- 16/administrator/language/ca-ES/ca-ES.mod_latest.ini	2008-12-31 19:36:26.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.mod_latest.ini	2010-04-25 00:33:36.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.mod_latest.ini 10388 2008-07-29 23:05:41Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.mod_logged.ini 17/administrator/language/ca-ES/ca-ES.mod_logged.ini
+--- 16/administrator/language/ca-ES/ca-ES.mod_logged.ini	2008-12-31 19:37:18.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.mod_logged.ini	2010-04-25 00:34:00.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.mod_logged.ini 10388 2008-07-29 23:06:41Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.mod_login.ini 17/administrator/language/ca-ES/ca-ES.mod_login.ini
+--- 16/administrator/language/ca-ES/ca-ES.mod_login.ini	2008-12-31 19:38:32.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.mod_login.ini	2010-04-25 00:34:28.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.mod_login.ini 10388 2008-07-29 23:07:45Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.mod_menu.ini 17/administrator/language/ca-ES/ca-ES.mod_menu.ini
+--- 16/administrator/language/ca-ES/ca-ES.mod_menu.ini	2009-01-10 19:11:18.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.mod_menu.ini	2010-04-25 00:34:50.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.mod_menu.ini 11393 2009-01-10 19:08:52Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2009 Open Source Matters. All rights reserved.
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
+ # Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.mod_online.ini 17/administrator/language/ca-ES/ca-ES.mod_online.ini
+--- 16/administrator/language/ca-ES/ca-ES.mod_online.ini	2008-12-31 19:39:58.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.mod_online.ini	2010-04-25 00:35:16.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.mod_online.ini 10388 2008-07-29 23:19:12Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.mod_popular.ini 17/administrator/language/ca-ES/ca-ES.mod_popular.ini
+--- 16/administrator/language/ca-ES/ca-ES.mod_popular.ini	2008-12-31 19:40:54.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.mod_popular.ini	2010-04-25 00:35:36.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.mod_popular.ini 10388 2008-07-29 23:22:00Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.mod_quickicon.ini 17/administrator/language/ca-ES/ca-ES.mod_quickicon.ini
+--- 16/administrator/language/ca-ES/ca-ES.mod_quickicon.ini	2008-12-31 19:41:32.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.mod_quickicon.ini	2010-04-25 00:36:02.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.mod_quickicon.ini 10388 2008-07-29 23:23:12Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.mod_stats.ini 17/administrator/language/ca-ES/ca-ES.mod_stats.ini
+--- 16/administrator/language/ca-ES/ca-ES.mod_stats.ini	2008-12-31 19:42:32.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.mod_stats.ini	2010-04-25 00:36:28.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.mod_stats.ini 10388 2008-07-29 23:24:10Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.mod_status.ini 17/administrator/language/ca-ES/ca-ES.mod_status.ini
+--- 16/administrator/language/ca-ES/ca-ES.mod_status.ini	2008-12-31 19:42:58.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.mod_status.ini	2010-04-25 00:36:56.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.mod_status.ini 10388 2008-07-29 23:24:59Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.mod_submenu.ini 17/administrator/language/ca-ES/ca-ES.mod_submenu.ini
+--- 16/administrator/language/ca-ES/ca-ES.mod_submenu.ini	2008-12-31 19:43:28.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.mod_submenu.ini	2010-04-25 00:37:20.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.mod_submenu.ini 10388 2008-07-29 23:26:01Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.mod_title.ini 17/administrator/language/ca-ES/ca-ES.mod_title.ini
+--- 16/administrator/language/ca-ES/ca-ES.mod_title.ini	2008-12-31 19:43:52.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.mod_title.ini	2010-04-25 00:37:40.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.mod_title.ini 10388 2008-07-29 23:26:53Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.mod_toolbar.ini 17/administrator/language/ca-ES/ca-ES.mod_toolbar.ini
+--- 16/administrator/language/ca-ES/ca-ES.mod_toolbar.ini	2008-12-31 19:44:22.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.mod_toolbar.ini	2010-04-25 00:38:00.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.mod_toolbar.ini 10496 2008-07-29 23:28:19Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.mod_unread.ini 17/administrator/language/ca-ES/ca-ES.mod_unread.ini
+--- 16/administrator/language/ca-ES/ca-ES.mod_unread.ini	2008-12-31 19:44:56.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.mod_unread.ini	2010-04-25 00:38:22.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.mod_unread.ini 10388 2008-07-29 23:29:04Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.plg_authentication_example.ini 17/administrator/language/ca-ES/ca-ES.plg_authentication_example.ini
+--- 16/administrator/language/ca-ES/ca-ES.plg_authentication_example.ini	2008-12-31 19:45:28.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.plg_authentication_example.ini	2010-04-25 00:38:46.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.plg_authentication_example.ini 10496 2008-07-29 23:30:24Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.plg_authentication_gmail.ini 17/administrator/language/ca-ES/ca-ES.plg_authentication_gmail.ini
+--- 16/administrator/language/ca-ES/ca-ES.plg_authentication_gmail.ini	2008-12-31 19:45:58.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.plg_authentication_gmail.ini	2010-04-25 00:39:12.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.plg_authentication_gmail.ini 10388 2008-07-29 23:32:03Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.plg_authentication_joomla.ini 17/administrator/language/ca-ES/ca-ES.plg_authentication_joomla.ini
+--- 16/administrator/language/ca-ES/ca-ES.plg_authentication_joomla.ini	2008-12-31 19:46:32.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.plg_authentication_joomla.ini	2010-04-25 00:39:32.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.plg_authentication_joomla.ini 10496 2008-07-29 23:34:32Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.plg_authentication_ldap.ini 17/administrator/language/ca-ES/ca-ES.plg_authentication_ldap.ini
+--- 16/administrator/language/ca-ES/ca-ES.plg_authentication_ldap.ini	2008-12-31 19:47:02.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.plg_authentication_ldap.ini	2010-04-25 00:39:52.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.plg_authentication_ldap.ini 10496 2008-07-29 23:55:21Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.plg_authentication_openid.ini 17/administrator/language/ca-ES/ca-ES.plg_authentication_openid.ini
+--- 16/administrator/language/ca-ES/ca-ES.plg_authentication_openid.ini	2009-01-10 19:24:30.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.plg_authentication_openid.ini	2010-04-25 00:40:22.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.plg_authentication_openid.ini 11403 2009-01-10 19:14:46Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2009 Open Source Matters. All rights reserved.
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
+ # Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.plg_content_code.ini 17/administrator/language/ca-ES/ca-ES.plg_content_code.ini
+--- 16/administrator/language/ca-ES/ca-ES.plg_content_code.ini	2008-12-31 19:48:14.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.plg_content_code.ini	2010-04-25 00:40:46.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.plg_content_code.ini 10388 2008-07-29 23:51:49Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.plg_content_emailcloak.ini 17/administrator/language/ca-ES/ca-ES.plg_content_emailcloak.ini
+--- 16/administrator/language/ca-ES/ca-ES.plg_content_emailcloak.ini	2008-12-31 19:48:40.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.plg_content_emailcloak.ini	2010-04-25 00:41:08.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.plg_content_emailcloak.ini 10496 2008-07-29 23:54:48Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.plg_content_geshi.ini 17/administrator/language/ca-ES/ca-ES.plg_content_geshi.ini
+--- 16/administrator/language/ca-ES/ca-ES.plg_content_geshi.ini	2008-12-31 19:49:06.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.plg_content_geshi.ini	2010-04-25 00:41:46.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.plg_content_geshi.ini 10388 2008-07-29 23:56:09Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.plg_content_image.ini 17/administrator/language/ca-ES/ca-ES.plg_content_image.ini
+--- 16/administrator/language/ca-ES/ca-ES.plg_content_image.ini	2008-12-31 19:49:34.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.plg_content_image.ini	2010-04-25 00:42:18.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.plg_content_image.ini 10496 2008-07-30 00:01:17Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.plg_content_loadmodule.ini 17/administrator/language/ca-ES/ca-ES.plg_content_loadmodule.ini
+--- 16/administrator/language/ca-ES/ca-ES.plg_content_loadmodule.ini	2008-12-31 19:50:06.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.plg_content_loadmodule.ini	2010-04-25 00:42:52.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.plg_content_loadmodule.ini 10496 2008-07-30 00:04:53Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.plg_content_pagebreak.ini 17/administrator/language/ca-ES/ca-ES.plg_content_pagebreak.ini
+--- 16/administrator/language/ca-ES/ca-ES.plg_content_pagebreak.ini	2008-12-31 19:50:30.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.plg_content_pagebreak.ini	2010-04-25 00:43:16.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.plg_content_pagebreak.ini 10496 2008-07-30 00:10:02Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.plg_content_pagenavigation.ini 17/administrator/language/ca-ES/ca-ES.plg_content_pagenavigation.ini
+--- 16/administrator/language/ca-ES/ca-ES.plg_content_pagenavigation.ini	2008-12-31 19:50:54.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.plg_content_pagenavigation.ini	2010-04-25 00:43:38.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.plg_content_pagenavigation.ini 10388 2008-07-30 00:11:17Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.plg_content_vote.ini 17/administrator/language/ca-ES/ca-ES.plg_content_vote.ini
+--- 16/administrator/language/ca-ES/ca-ES.plg_content_vote.ini	2008-12-31 19:51:22.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.plg_content_vote.ini	2010-04-25 00:44:00.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.plg_content_vote.ini 10388 2008-07-30 00:11:56Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.plg_editors_none.ini 17/administrator/language/ca-ES/ca-ES.plg_editors_none.ini
+--- 16/administrator/language/ca-ES/ca-ES.plg_editors_none.ini	2008-12-31 19:51:54.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.plg_editors_none.ini	2010-04-25 00:44:26.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.plg_editors_none.ini 10496 2008-07-30 00:19:59Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.plg_editors_tinymce.ini 17/administrator/language/ca-ES/ca-ES.plg_editors_tinymce.ini
+--- 16/administrator/language/ca-ES/ca-ES.plg_editors_tinymce.ini	2009-07-06 14:24:56.000000000 +0200
++++ 17/administrator/language/ca-ES/ca-ES.plg_editors_tinymce.ini	2010-04-25 00:44:46.000000000 +0200
+@@ -1,7 +1,8 @@
+-# $Id: ca-ES.plg_editors_tinymce.ini 12386 2009-06-30 20:48:54Z dverger $
++# $Id: ca-ES.plg_editors_tinymce.ini 13247 2009-10-20 04:27:52Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2009 Open Source Matters. All rights reserved.
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
+ # Copyright (C) Translation 2008 - 2009 Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+@@ -16,9 +17,9 @@
+ CODE CLEANUP=Neteja de codi
+ CODE CLEANUP ON SAVE=Neteja de codi en desar
+ CODE CLEANUP ON STARTUP=Neteja de codi a l'engegada
+-CODE CLEANUP UPON SAVING ARTICLE=Neteja de codi en desar l'article
+ COMPRESSED VERSION=Versió comprimida
+ CUSTOM CSS CLASSES=Classes CSS personalitzades
++CUSTOMCSSFILENOTPRESENT=Heu introduït el nom de fitxer %s al camp de CSS personalitzat per al TinyMCE. No s'ha pogut trobar aquest fitxer a la carpeta de plantilles per defecte. No hi ha estils disponibles.
+ DATE FORMAT=Format de la data
+ DESCLANGCODE=Idioma de la interfície d'usuari de l'editor. Un valor aquí és obligatori si es tria la selecció manual d'idioma.
+ DESCLANGMODE=Si trieu 'Sí', l'idioma de l'editor es seleccionarà automàticament amb l'idioma de la interfície d'usuari. No ho activeu si no hi ha instal·lats els idiomes de l'editor necessaris.
+@@ -31,7 +32,7 @@
+ FLASH=Flash
+ FORMAT OF INSERTED DATE. ONLY WORKS IN ADVANCED MODE=Format de la data inserida. Només s'aplica en mode ampliat.
+ FORMAT OF INSERTED TIME. ONLY WORKS IN ADVANCED MODE=Format de l'hora inserida. Només s'aplica en mode ampliat.
+-FRONT ONLY=Només al front.
++FRONT ONLY=Només al front
+ FULLSCREEN=Pantalla completa
+ FUNCTIONALITY=Funcionalitat
+ HORIZONTAL RULE=Regle horitzontal
+@@ -47,9 +48,11 @@
+ NEWLINES=Noves línies
+ NEWLINES WILL BE MADE INTO THE SELECTED OPTION=Les noves línies es crearan utilitzant l'opció seleccionada.
+ P ELEMENTS=Elements P
++PARAMBLOCKQUOTE=Insereix etiquetes blockquote al voltant del text realçat.
+ PARAMCODECLEANUP=Per defecte el TinyMCE netejarà el vostre codi de certs elements HTML com etiquetes center i script i farà comprovacions de seguretat i de compliment XHTML. Recomanem que no ho desactiveu
++PARAMCODECLEANUPONSAVE=La configuració recomanada és 'Sempre'. Mai = No netegis el codi en desar. Només al front = Neteja el codi en desar únicament quan s'editi des del front. Sempre = Neteja en desar quan s'editi tant des del front com des de l'administració.
+ PARAMCOMPRESSEDVERSION=El Tiny es pot executar en mode comprimit donant uns temps de càrrega més ràpids. Tot i així, aquest mode no sempre funciona (especialment a l'Internet Explorer) així que per defecte està desactivat. Aneu amb compte en activar-ho per a assegurar que funciona al vostre sistema.
+-PARAMCUSTOMCSS=Podeu indicar la càrrega d'un fitxer CSS personalitzat. Només cal que introduïu l'URL complet al fitxer CSS que voleu carregar. Si introduïu un valor en aquest camp, tindrà preferència sobre el paràmetre de classes CSS de la plantilla.
++PARAMCUSTOMCSS=Fitxer CSS opcional que sobreescriurà el fitxer editor.css estàndard. Introduïu un nom que apunti a un fitxer de la carpeta CSS de la plantilla per defecte (per exemple templates/rhuk_milkyway/css/). O bé introduïu el camí URL complet al fitxer CSS personalitzat. Si introduïu un valor en aquest camp, s'utilitzarà aquest fitxer en comptes del fitxer editor.css.
+ PARAMDIRECTIONALITY=Tria si es mostra el botó RTL. Només funciona en mode avançat
+ PARAMELEMENTPATH=Si trieu 'Activa', mostra el conjunt de classes per al text marcat.
+ PARAMENTITIECLEANUP=Si trieu 'No', les entitats s'eliminen del codi.
+@@ -88,8 +91,10 @@
+ STYLE=Estil
+ TABLE=Taula
+ TEMPLATE CSS CLASSES=Classes CSS de plantilla
++TEMPLATECSSFILENOTPRESENT=No s'ha pogut trobar el fitxer 'editor.css' a la plantilla o a la carpeta templates/system. No hi ha estils disponibles.
+ TEXT DIRECTION=Direcció del text
+ TIME FORMAT=Format de l'hora
++TOGGLE EDITOR=Canvia d'editor
+ TOOLBAR=Barra d'eines
+ URL BEHAVIOUR=Comportament URL
+ URLS=URL
+@@ -105,9 +110,9 @@
+ ADVANCED LINK=Enllaç avançat
+ ALIGNMENT OF THE TOOLBAR=Alineació de la barra d'eines
+ ALL DIALOGS TO OPEN AS FLOATING DIV LAYERS INSTEAD OF POPUP WINDOWS. THIS OPTION CAN BE VERY USEFUL IN ORDER TO GET AROUND POPUP BLOCKERS.=Fes que tots els diàlegs s'obrin com a capes DIV flotants en lloc de com a finestres emergents. Aquesta opció pot ser molt útil per tal d'evitar els bloquejadors de finestres emergents.
++BLOCKQUOTE=Blockquote
+ COLORS=Colors
+ CONTEXT MENU=Menú contextual
+-CONTROLS HOW ENTITIES GET PROCESSED BY EDITOR=Controla de quina forma l'editor processa les entitats
+ CUSTOM BUTTON=Botó personalitzat
+ CUSTOM PLUGIN=Connector personalitzat
+ ENTITY ENCODING=Codificació d'entitat
+@@ -122,6 +127,7 @@
+ OFFICE2007 BLUE=Office2007 Blau
+ OFFICE2007 SILVER=Office2007 Plata
+ PARAMCOLORS=Mostra/Amaga els botons de control de colors. Només s'aplica en mode ampliat.
++PARAMENTITYENCODING=Controla de quina manera les entitats HTML són codificades. La configuració recomanada és 'cru'. 'anomenat' = utilitza la codificació d'entitat anomenada (per exemple, '&lt;'). 'numèric' = utilitza la codificació HTML numèrica (per exemple, '%03c'). cru = No codifiquis les entitats HTML. Observeu que la cerca de contingut pot no funcionar bé si la configuració no és 'cru'.
+ PARAMS EXTENDED MODE=<strong>Opcions de mode ampliat</strong><br />Aquestes opcions només s'apliquen en mode ampliat.
+ PARAMFONTS=Mostra/Amaga els selectors de fonts. Només s'aplica en mode ampliat
+ PARAMMEDIA=Mostra/Amaga el botó d'imatge. Només s'aplica en mode ampliat
+@@ -140,4 +146,3 @@
+ TURN ON/OFF SAFARI COMPATIBILITY PLUGIN=Activa/desactiva el connector de compatibilitat amb el Safari
+ TURN ON/OFF TINYBROWSER FOR IMAGES/LINKS=Activa/desactiva el Tinybrowser per a imatges/enllaços
+ VISUALCHARS=Caràcters visuals
+-
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.plg_editors_xstandard.ini 17/administrator/language/ca-ES/ca-ES.plg_editors_xstandard.ini
+--- 16/administrator/language/ca-ES/ca-ES.plg_editors_xstandard.ini	2008-12-31 19:52:50.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.plg_editors_xstandard.ini	2010-04-25 00:45:14.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.plg_editors_xstandard.ini 10496 2008-07-30 00:51:45Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.plg_editors-xtd_image.ini 17/administrator/language/ca-ES/ca-ES.plg_editors-xtd_image.ini
+--- 16/administrator/language/ca-ES/ca-ES.plg_editors-xtd_image.ini	2008-12-31 19:53:16.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.plg_editors-xtd_image.ini	2010-04-25 00:45:34.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.plg_editors-xtd_image.ini 10496 2008-07-30 00:14:52Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.plg_editors-xtd_pagebreak.ini 17/administrator/language/ca-ES/ca-ES.plg_editors-xtd_pagebreak.ini
+--- 16/administrator/language/ca-ES/ca-ES.plg_editors-xtd_pagebreak.ini	2008-12-31 19:53:38.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.plg_editors-xtd_pagebreak.ini	2010-04-25 00:45:56.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.plg_editors-xtd_pagebreak.ini 10388 2008-07-30 00:15:35Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.plg_editors-xtd_readmore.ini 17/administrator/language/ca-ES/ca-ES.plg_editors-xtd_readmore.ini
+--- 16/administrator/language/ca-ES/ca-ES.plg_editors-xtd_readmore.ini	2008-12-31 19:54:04.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.plg_editors-xtd_readmore.ini	2010-04-25 00:46:18.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.plg_editors-xtd_readmore.ini 10496 2008-07-30 00:18:18Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.plg_search_categories.ini 17/administrator/language/ca-ES/ca-ES.plg_search_categories.ini
+--- 16/administrator/language/ca-ES/ca-ES.plg_search_categories.ini	2008-12-31 19:54:32.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.plg_search_categories.ini	2010-04-25 00:46:38.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.plg_search_categories.ini 10388 2008-07-30 00:52:23Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.plg_search_contacts.ini 17/administrator/language/ca-ES/ca-ES.plg_search_contacts.ini
+--- 16/administrator/language/ca-ES/ca-ES.plg_search_contacts.ini	2008-12-31 19:55:20.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.plg_search_contacts.ini	2010-04-25 00:47:02.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.plg_search_contacts.ini 10496 2008-07-30 00:54:15Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.plg_search_content.ini 17/administrator/language/ca-ES/ca-ES.plg_search_content.ini
+--- 16/administrator/language/ca-ES/ca-ES.plg_search_content.ini	2008-12-31 19:55:44.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.plg_search_content.ini	2010-04-25 00:47:24.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.plg_search_content.ini 10388 2008-07-30 00:55:21Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.plg_search_newsfeeds.ini 17/administrator/language/ca-ES/ca-ES.plg_search_newsfeeds.ini
+--- 16/administrator/language/ca-ES/ca-ES.plg_search_newsfeeds.ini	2008-12-31 19:56:20.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.plg_search_newsfeeds.ini	2010-04-25 00:47:44.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.plg_search_newsfeeds.ini 10388 2008-07-30 00:56:02Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.plg_search_sections.ini 17/administrator/language/ca-ES/ca-ES.plg_search_sections.ini
+--- 16/administrator/language/ca-ES/ca-ES.plg_search_sections.ini	2008-12-31 19:56:48.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.plg_search_sections.ini	2010-04-25 00:48:04.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.plg_search_sections.ini 10388 2008-07-30 00:56:44Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.plg_search_weblinks.ini 17/administrator/language/ca-ES/ca-ES.plg_search_weblinks.ini
+--- 16/administrator/language/ca-ES/ca-ES.plg_search_weblinks.ini	2008-12-31 19:57:16.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.plg_search_weblinks.ini	2010-04-25 00:48:24.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.plg_search_weblinks.ini 10388 2008-07-30 00:57:21Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.plg_system_backlink.ini 17/administrator/language/ca-ES/ca-ES.plg_system_backlink.ini
+--- 16/administrator/language/ca-ES/ca-ES.plg_system_backlink.ini	2008-12-31 19:57:42.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.plg_system_backlink.ini	2010-04-25 00:48:44.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.plg_system_backlink.ini 10496 2008-07-30 01:00:42Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.plg_system_cache.ini 17/administrator/language/ca-ES/ca-ES.plg_system_cache.ini
+--- 16/administrator/language/ca-ES/ca-ES.plg_system_cache.ini	2008-12-31 19:58:12.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.plg_system_cache.ini	2010-04-25 00:49:14.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.plg_system_cache.ini 10388 2008-07-30 01:01:16Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.plg_system_debug.ini 17/administrator/language/ca-ES/ca-ES.plg_system_debug.ini
+--- 16/administrator/language/ca-ES/ca-ES.plg_system_debug.ini	2008-12-31 19:58:46.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.plg_system_debug.ini	2010-04-25 00:49:32.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.plg_system_debug.ini 10496 2008-07-30 01:11:22Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.plg_system_legacy.ini 17/administrator/language/ca-ES/ca-ES.plg_system_legacy.ini
+--- 16/administrator/language/ca-ES/ca-ES.plg_system_legacy.ini	2008-12-31 19:59:08.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.plg_system_legacy.ini	2010-04-25 00:49:52.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.plg_system_legacy.ini 10388 2008-07-30 01:11:59Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.plg_system_sef.ini 17/administrator/language/ca-ES/ca-ES.plg_system_sef.ini
+--- 16/administrator/language/ca-ES/ca-ES.plg_system_sef.ini	2008-12-31 19:59:44.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.plg_system_sef.ini	2010-04-25 00:50:10.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.plg_system_sef.ini 10388 2008-07-30 01:12:47Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.plg_user_joomla.ini 17/administrator/language/ca-ES/ca-ES.plg_user_joomla.ini
+--- 16/administrator/language/ca-ES/ca-ES.plg_user_joomla.ini	2008-12-31 20:00:22.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.plg_user_joomla.ini	2010-04-25 00:50:32.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.plg_user_joomla.ini 10388 2008-07-30 01:13:33Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.plg_xmlrpc_blogger.ini 17/administrator/language/ca-ES/ca-ES.plg_xmlrpc_blogger.ini
+--- 16/administrator/language/ca-ES/ca-ES.plg_xmlrpc_blogger.ini	2008-12-31 20:00:44.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.plg_xmlrpc_blogger.ini	2010-04-25 00:51:00.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.plg_xmlrpc_blogger.ini 10496 2008-07-30 01:16:41Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.plg_xmlrpc_joomla.ini 17/administrator/language/ca-ES/ca-ES.plg_xmlrpc_joomla.ini
+--- 16/administrator/language/ca-ES/ca-ES.plg_xmlrpc_joomla.ini	2008-12-31 20:01:20.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.plg_xmlrpc_joomla.ini	2010-04-25 00:51:22.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.plg_xmlrpc_joomla.ini 10388 2008-07-30 01:17:23Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.tpl_beez.ini 17/administrator/language/ca-ES/ca-ES.tpl_beez.ini
+--- 16/administrator/language/ca-ES/ca-ES.tpl_beez.ini	2008-12-31 20:01:46.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.tpl_beez.ini	2010-04-25 00:51:46.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.tpl_beez.ini 10388 2008-07-30 01:18:26Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.tpl_ja_purity.ini 17/administrator/language/ca-ES/ca-ES.tpl_ja_purity.ini
+--- 16/administrator/language/ca-ES/ca-ES.tpl_ja_purity.ini	2009-01-10 19:34:32.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.tpl_ja_purity.ini	2010-04-25 00:52:04.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.tpl_ja_purity.ini 11403 2009-01-10 14:22:55Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2009 Open Source Matters. All rights reserved.
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
+ # Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.tpl_khepri.ini 17/administrator/language/ca-ES/ca-ES.tpl_khepri.ini
+--- 16/administrator/language/ca-ES/ca-ES.tpl_khepri.ini	2008-12-31 20:02:42.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.tpl_khepri.ini	2010-04-25 00:52:26.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.tpl_khepri.ini 10388 2008-07-30 01:23:40Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.tpl_rhuk_milkyway.ini 17/administrator/language/ca-ES/ca-ES.tpl_rhuk_milkyway.ini
+--- 16/administrator/language/ca-ES/ca-ES.tpl_rhuk_milkyway.ini	2009-01-10 19:36:48.000000000 +0100
++++ 17/administrator/language/ca-ES/ca-ES.tpl_rhuk_milkyway.ini	2010-04-25 00:52:46.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.tpl_rhuk_milkyway.ini 11394 2009-01-10 19:36:17Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2009 Open Source Matters. All rights reserved.
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
+ # Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/administrator/language/ca-ES/ca-ES.xml 17/administrator/language/ca-ES/ca-ES.xml
+--- 16/administrator/language/ca-ES/ca-ES.xml	2009-06-30 21:21:28.000000000 +0200
++++ 17/administrator/language/ca-ES/ca-ES.xml	2010-04-27 18:52:18.000000000 +0200
+@@ -3,13 +3,14 @@
+ 	<tag>ca-ES</tag>
+ 	<name>Catalan</name>
+ 	<description>Catalan language administrator pack for Joomla</description>
+-	<version>1.5.12</version>
+-	<creationDate>2009-06-30</creationDate>
++	<version>1.5.17</version>
++	<creationDate>2010-04-27</creationDate>
+ 	<author>Catalan Joomla Translation Team</author>
+ 	<authorUrl>www.joomla.cat</authorUrl>
+ 	<authorEmail>dverger@joomla.cat</authorEmail>
+-	<copyright>Copyright (C) 2005 - 2009 Open Source Matters.  All rights reserved.</copyright>
++	<copyright>Copyright (C) 2005 - 2010 Open Source Matters.  All rights reserved.</copyright>
+ 	<copyright>Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat</copyright>
++	<copyright>Copyright (C) Translation 2010  Softcatalà</copyright>
+ 	<license>http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL</license>
+ 	<metadata>
+ 		<name>Catalan</name>
+diff -aruN --binary 16/administrator/language/es-ES/es-ES.xml 17/administrator/language/es-ES/es-ES.xml
+--- 16/administrator/language/es-ES/es-ES.xml	2010-04-24 22:11:10.000000000 +0200
++++ 17/administrator/language/es-ES/es-ES.xml	2010-04-28 00:23:44.000000000 +0200
+@@ -3,8 +3,8 @@
+ 	<tag>es-ES</tag>
+ 	<name>Español (spanish formal Internacional)</name>
+ 	<description>Idioma para usar en la parte administrativa de Joomla! 1.5. Creado por Joomla! Spanish - Traductor oficial asociado</description>
+-	<version>1.5.16</version>
+-	<creationDate>2010-04-24</creationDate>
++	<version>1.5.17</version>
++	<creationDate>2010-04-27</creationDate>
+ 	<author>Joomla! Spanish</author>
+ 	<authorUrl>www.joomlaspanish.org</authorUrl>
+ 	<authorEmail>extensiones@joomlaspanish.org</authorEmail>
+diff -aruN --binary 16/CHANGELOG.php 17/CHANGELOG.php
+--- 16/CHANGELOG.php	2010-04-23 13:40:10.000000000 +0200
++++ 17/CHANGELOG.php	2010-04-27 03:31:16.000000000 +0200
+@@ -1,6 +1,6 @@
+ <?php
+ /**
+-* @version		$Id: CHANGELOG.php 16385 2010-04-23 10:44:15Z ian $
++* @version		$Id: CHANGELOG.php 16504 2010-04-26 17:32:35Z dextercowley $
+ * @package		Joomla
+ * @copyright	Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
+ * @license		GNU/GPL, see LICENSE.php
+@@ -19,7 +19,6 @@
+ This application is opensource software released under the GPL.  Please
+ see source code and the LICENSE file.
+ 
+-
+ 2. Changelog
+ ------------
+ This is a non-exhaustive (but still near complete) changelog for
+@@ -37,6 +36,22 @@
+ - -> Removed
+ ! -> Note
+ 
++-------------------- 1.5.17 Stable Release [27-April-2010] ------------------
++
++26-Apr-2010 Mark Dexter
++ # [#20219] Upgrade to 1.5.16 breaks PHP 4 compatibility
++ # [#20239] Update ru-RU installation language
++ # [#20238] Updating help sites list
++ # [#20220] en-AU installation ini folder
++ + [#20241] Fixed up system tests
++ # [#20242] Language fix for 20219 PHP 4 issue
++
++25-Apr-2010 Ian MacLennan
++ # [#20221] Can't Login When Session Handler is None
++
++24-Apr-2010 Mark Dexter
++ # Reverted [#16506] JFolder::makeSafe removes dot
++
+ -------------------- 1.5.16 Stable Release [23-April-2010] ------------------
+ 
+ 23-Apr-2010 Ian MacLennan
+diff -aruN --binary 16/includes/framework.php 17/includes/framework.php
+--- 16/includes/framework.php	2010-04-23 13:40:14.000000000 +0200
++++ 17/includes/framework.php	2010-04-27 03:31:16.000000000 +0200
+@@ -1,6 +1,6 @@
+ <?php
+ /**
+-* @version		$Id: framework.php 16385 2010-04-23 10:44:15Z ian $
++* @version		$Id: framework.php 16504 2010-04-26 17:32:35Z dextercowley $
+ * @package		Joomla
+ * @copyright	Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
+ * @license		GNU/GPL, see LICENSE.php
+diff -aruN --binary 16/language/ca-ES/ca-ES.com_banners.ini 17/language/ca-ES/ca-ES.com_banners.ini
+--- 16/language/ca-ES/ca-ES.com_banners.ini	2008-12-31 20:24:38.000000000 +0100
++++ 17/language/ca-ES/ca-ES.com_banners.ini	2010-04-24 14:05:20.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.com_banners.ini 10388 2008-07-21 04:01:50Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/language/ca-ES/ca-ES.com_contact.ini 17/language/ca-ES/ca-ES.com_contact.ini
+--- 16/language/ca-ES/ca-ES.com_contact.ini	2009-03-13 23:24:52.000000000 +0100
++++ 17/language/ca-ES/ca-ES.com_contact.ini	2010-04-24 14:05:54.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.com_contact.ini 11624 2009-03-13 23:25:04Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2009 Open Source Matters. All rights reserved.
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
+ # Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/language/ca-ES/ca-ES.com_content.ini 17/language/ca-ES/ca-ES.com_content.ini
+--- 16/language/ca-ES/ca-ES.com_content.ini	2009-06-30 21:07:08.000000000 +0200
++++ 17/language/ca-ES/ca-ES.com_content.ini	2010-04-24 14:07:14.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.com_content.ini 12386 2009-06-30 21:06:36Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2009 Open Source Matters. All rights reserved.
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
+ # Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/language/ca-ES/ca-ES.com_frontpage.ini 17/language/ca-ES/ca-ES.com_frontpage.ini
+--- 16/language/ca-ES/ca-ES.com_frontpage.ini	2008-12-31 20:26:54.000000000 +0100
++++ 17/language/ca-ES/ca-ES.com_frontpage.ini	2010-04-24 14:07:38.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.com_frontpage.ini 10498 2008-07-21 04:33:09Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/language/ca-ES/ca-ES.com_mailto.ini 17/language/ca-ES/ca-ES.com_mailto.ini
+--- 16/language/ca-ES/ca-ES.com_mailto.ini	2009-01-10 20:06:44.000000000 +0100
++++ 17/language/ca-ES/ca-ES.com_mailto.ini	2010-04-24 14:08:10.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.com_mailto.ini 11391 2009-01-10 20:05:22Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2009 Open Source Matters. All rights reserved.
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
+ # Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/language/ca-ES/ca-ES.com_media.ini 17/language/ca-ES/ca-ES.com_media.ini
+--- 16/language/ca-ES/ca-ES.com_media.ini	2008-12-31 20:27:50.000000000 +0100
++++ 17/language/ca-ES/ca-ES.com_media.ini	2010-04-24 14:08:34.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.com_media.ini 10388 2008-07-21 04:42:56Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/language/ca-ES/ca-ES.com_messages.ini 17/language/ca-ES/ca-ES.com_messages.ini
+--- 16/language/ca-ES/ca-ES.com_messages.ini	2008-12-31 20:28:22.000000000 +0100
++++ 17/language/ca-ES/ca-ES.com_messages.ini	2010-04-24 14:09:04.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.com_messages.ini 10498 2008-07-21 04:47:58Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/language/ca-ES/ca-ES.com_newsfeeds.ini 17/language/ca-ES/ca-ES.com_newsfeeds.ini
+--- 16/language/ca-ES/ca-ES.com_newsfeeds.ini	2008-12-31 20:28:46.000000000 +0100
++++ 17/language/ca-ES/ca-ES.com_newsfeeds.ini	2010-04-24 14:09:28.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.com_newsfeeds.ini 10498 2008-07-21 04:49:52Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/language/ca-ES/ca-ES.com_poll.ini 17/language/ca-ES/ca-ES.com_poll.ini
+--- 16/language/ca-ES/ca-ES.com_poll.ini	2008-12-31 20:29:12.000000000 +0100
++++ 17/language/ca-ES/ca-ES.com_poll.ini	2010-04-24 14:09:58.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.com_poll.ini 10498 2008-07-21 04:52:43Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/language/ca-ES/ca-ES.com_search.ini 17/language/ca-ES/ca-ES.com_search.ini
+--- 16/language/ca-ES/ca-ES.com_search.ini	2008-12-31 20:29:38.000000000 +0100
++++ 17/language/ca-ES/ca-ES.com_search.ini	2010-04-24 14:10:28.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.com_search.ini 10498 2008-07-21 04:56:00Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/language/ca-ES/ca-ES.com_user.ini 17/language/ca-ES/ca-ES.com_user.ini
+--- 16/language/ca-ES/ca-ES.com_user.ini	2009-03-13 23:28:18.000000000 +0100
++++ 17/language/ca-ES/ca-ES.com_user.ini	2010-04-24 14:11:18.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.com_user.ini 11623 2009-03-13 23:28:38Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2009 Open Source Matters. All rights reserved.
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
+ # Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/language/ca-ES/ca-ES.com_weblinks.ini 17/language/ca-ES/ca-ES.com_weblinks.ini
+--- 16/language/ca-ES/ca-ES.com_weblinks.ini	2008-12-31 20:30:28.000000000 +0100
++++ 17/language/ca-ES/ca-ES.com_weblinks.ini	2010-04-24 14:11:46.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.com_weblinks.ini 10498 2008-07-21 06:08:25Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/language/ca-ES/ca-ES.com_wrapper.ini 17/language/ca-ES/ca-ES.com_wrapper.ini
+--- 16/language/ca-ES/ca-ES.com_wrapper.ini	2008-12-31 20:31:02.000000000 +0100
++++ 17/language/ca-ES/ca-ES.com_wrapper.ini	2010-04-24 14:12:14.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.com_wrapper.ini 10498 2008-07-21 06:10:57Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/language/ca-ES/ca-ES.date.php 17/language/ca-ES/ca-ES.date.php
+--- 16/language/ca-ES/ca-ES.date.php	2009-04-13 00:58:06.000000000 +0200
++++ 17/language/ca-ES/ca-ES.date.php	2010-04-25 00:30:20.000000000 +0200
+@@ -2,7 +2,7 @@
+ /**
+ * @version	$Id: ca-ES.date.php 2008-11-11 dverger $
+ * @package	Catalan Language Pack
+-* @copyright	Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
++* @copyright	Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
+ * @license	http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ */
+ 
+diff -aruN --binary 16/language/ca-ES/ca-ES.ignore.php 17/language/ca-ES/ca-ES.ignore.php
+--- 16/language/ca-ES/ca-ES.ignore.php	2008-12-31 20:34:24.000000000 +0100
++++ 17/language/ca-ES/ca-ES.ignore.php	2010-04-24 14:14:12.000000000 +0200
+@@ -2,9 +2,9 @@
+ /**
+ * @version		$Id: ca-ES.ignore.php 2008-03-17Z dverger $
+ * @package		Joomla
+-* @copyright	Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
++* @copyright	Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
+ * @translation_author	Catalan Joomla Translation Team
+-* @translation_copyright  Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++* @translation_copyright  Copyright (C) Translation 2010  Softcatalà
+ * @license		GNU/GPL, see LICENSE.php
+ * Joomla! is free software. This version may have been modified pursuant
+ * to the GNU General Public License, and as distributed it includes or
+diff -aruN --binary 16/language/ca-ES/ca-ES.ini 17/language/ca-ES/ca-ES.ini
+--- 16/language/ca-ES/ca-ES.ini	2010-04-25 23:18:40.000000000 +0200
++++ 17/language/ca-ES/ca-ES.ini	2010-04-27 18:22:00.000000000 +0200
+@@ -1,19 +1,16 @@
+-﻿# $Id: ca-ES.ini 12073 2009-06-28 23:11:35Z dverger $
+-
++# $Id: ca-ES.ini 13243 2009-10-20 04:01:04Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2009 Open Source Matters. All rights reserved.
+-
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
+ # Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
+-
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+-
+ # Note : All ini files need to be saved as UTF-8
+ 
+-
+-DATE_FORMAT_LC=%A, %e de %B de %Y
+-DATE_FORMAT_LC1=%A, %e de %B de %Y
+-DATE_FORMAT_LC2=%A, %e de %B de %Y %H:%M
++
++DATE_FORMAT_LC=%A, %e de %B de %Y
++DATE_FORMAT_LC1=%A, %e de %B de %Y
++DATE_FORMAT_LC2=%A, %e de %B de %Y %H:%M
+ DATE_FORMAT_LC3=%e de %B de %Y
+ DATE_FORMAT_LC4=%d.%m.%y
+ DATE_FORMAT_JS1=y-m-d
+@@ -98,7 +95,7 @@
+ (UTC -03:00) BRAZIL, BUENOS AIRES, GEORGETOWN=(UTC -03:00) Brasil, Buenos Aires, Georgetown
+ (UTC -02:00) MID-ATLANTIC=(UTC -02:00) Atlàntic Mitjà
+ (UTC -01:00) AZORES, CAPE VERDE ISLANDS=(UTC -01:00) Açores, Illes Cap Verd
+-(UTC 00:00) WESTERN EUROPE TIME, LONDON, LISBON, CASABLANCA=(UTC 00:00) Hora d'Europa occidental, Londres, Lisboa, Casablanca
++(UTC 00:00) WESTERN EUROPE TIME, LONDON, LISBON, CASABLANCA=(UTC 00:00) Hora d'Europa occidental, Londres, Lisboa, Casablanca, Reykjavík
+ (UTC +01:00) AMSTERDAM, BERLIN, BRUSSELS, COPENHAGEN, MADRID, PARIS=(UTC +01:00) Amsterdam, Barcelona, Berlín, Brussel·les, Copenhaguen, Madrid, París
+ (UTC +02:00) ISTANBUL, JERUSALEM, KALININGRAD, SOUTH AFRICA=(UTC +02:00) Istanbul, Jerusalem, Kaliningrad, Sud-àfrica
+ (UTC +03:00) BAGHDAD, RIYADH, MOSCOW, ST. PETERSBURG=(UTC +03:00) Bagdad, Al-Riyad, Moscou, Sant Petersburg
+@@ -110,9 +107,9 @@
+ (UTC +05:45) KATHMANDU=(UTC +05:45) Kàtmandu
+ (UTC +06:00) ALMATY, DHAKA=(UTC +06:00) Almati, Dhaka
+ (UTC +06:30) YAGOON=(UTC +06:30) Yangon
+-(UTC +07:00) BANGKOK, HANOI, JAKARTA=(UTC +07:00) Bangkok, Hanoi, Jakarta
++(UTC +07:00) BANGKOK, HANOI, JAKARTA=(UTC +07:00) Bangkok, Hanoi, Jakarta, Phnom Penh
+ (UTC +08:00) BEIJING, PERTH, SINGAPORE, HONG KONG=(UTC +08:00) Pequín, Perth, Singapur, Hong Kong
+-(UTC +08:00) WESTERN AUSTRALIA=(UTC +08:00) Australia Occidental
++(UTC +08:00) ULAANBAATAR, WESTERN AUSTRALIA=(UTC +08:00) Ulaanbaatar, Austràlia occidental
+ (UTC +09:00) TOKYO, SEOUL, OSAKA, SAPPORO, YAKUTSK=(UTC +09:00) Tòquio, Seül, Osaka, Sapporo, Iakutsk
+ (UTC +09:30) ADELAIDE, DARWIN, YAKUTSK=(UTC +09:30) Adelaida, Darwin, Iakutsk
+ (UTC +10:00) EASTERN AUSTRALIA, GUAM, VLADIVOSTOK=(UTC +10:00) Austràlia oriental, Guam, Vladivostok
+@@ -176,6 +173,7 @@
+ DESCNEWITEMSFIRST=Els nous ítems van per defecte a la primera posició. L'ordre es pot canviar després de desar l'ítem.
+ DESCNEWITEMSLAST=Els nous ítems van per defecte a la darrera posició. L'ordre es pot canviar després de desar l'ítem.
+ DIRECTORY UNWRITABLE=No es pot escriure al directori
++DISPLAY NUM=Mostra'n
+ E_LOGIN_AUTHENTICATE=El nom d'usuari i la contrasenya no coincideixen o bé encara no teniu un compte.
+ E_NOLOGIN_BLOCKED=S'ha denegat l'inici de sessió! O bé el vostre compte ha estat bloquejat o bé encara no l'heu activat. No heu rebut el correu electrònic d'activació i seguit l'enllaç de validació?
+ EDIT=edita
+@@ -218,6 +216,8 @@
+ MAIL_FUNCTION_DISABLED=S'ha inhabilitat la funció mail() i no s'ha pogut enviar el correu.
+ MAIL_MSG=Si us plau no respongueu a aquest missatge ja que s'ha generat automàticament i només té el propòsit d'informar.
+ MAIL_MSG_ADMIN=Hola %s,\n\n\nUn usuari ha enviat %s:\n [ %s ]\nacaba de ser tramès per l'usuari:\n [ %s ]\nper a %s.\n\n\n\nSi us plau aneu a %s/%s per a visualitzar i aprovar aquest %s.
++MAIL_MSG_ADMIN_ERROR_SUBJECT=Hi ha un problema amb el lloc Joomla
++MAIL_MSG_ADMIN_ERROR=Quan s'intenta accedir a %s, es detecta un error amb el connector %s %s i aquest s'ha inhabilitat. Seguidament hi ha la descripció tècnica de l'error:
+ MESSAGE=Missatge
+ METHOD=Mètode
+ METHOD NOT FOUND:=No s'ha trobat el mètode:
+@@ -282,7 +282,7 @@
+ SORT ASCENDING=Ordenament en sentit ascendent
+ SORT DESCENDING=Ordenament en sentit descendent
+ SPECIAL=Especial
+-START=Inicia
++START=Inici
+ STORE FAILED=Ha fallat l'emmagatzemament
+ SUBURB=Població
+ TASK=Tasca
+diff -aruN --binary 16/language/ca-ES/ca-ES.mod_archive.ini 17/language/ca-ES/ca-ES.mod_archive.ini
+--- 16/language/ca-ES/ca-ES.mod_archive.ini	2009-01-10 20:44:04.000000000 +0100
++++ 17/language/ca-ES/ca-ES.mod_archive.ini	2010-04-24 14:15:16.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.mod_archive.ini 11308 2009-01-10 20:43:03Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2009 Open Source Matters. All rights reserved.
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
+ # Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/language/ca-ES/ca-ES.mod_banners.ini 17/language/ca-ES/ca-ES.mod_banners.ini
+--- 16/language/ca-ES/ca-ES.mod_banners.ini	2008-12-31 20:36:18.000000000 +0100
++++ 17/language/ca-ES/ca-ES.mod_banners.ini	2010-04-24 14:15:52.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.mod_banners.ini 10498 2008-07-21 06:15:56Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/language/ca-ES/ca-ES.mod_breadcrumbs.ini 17/language/ca-ES/ca-ES.mod_breadcrumbs.ini
+--- 16/language/ca-ES/ca-ES.mod_breadcrumbs.ini	2009-01-10 20:45:46.000000000 +0100
++++ 17/language/ca-ES/ca-ES.mod_breadcrumbs.ini	2010-04-24 14:16:26.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.mod_breadcrumbs.ini 11394 2009-01-10 20:45:25Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2009 Open Source Matters. All rights reserved.
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
+ # Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/language/ca-ES/ca-ES.mod_custom.ini 17/language/ca-ES/ca-ES.mod_custom.ini
+--- 16/language/ca-ES/ca-ES.mod_custom.ini	2008-12-31 20:37:42.000000000 +0100
++++ 17/language/ca-ES/ca-ES.mod_custom.ini	2010-04-24 14:16:54.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.mod_custom.ini 10498 2008-07-21 06:21:35Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
+ # Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/language/ca-ES/ca-ES.mod_feed.ini 17/language/ca-ES/ca-ES.mod_feed.ini
+--- 16/language/ca-ES/ca-ES.mod_feed.ini	2009-06-28 23:15:16.000000000 +0200
++++ 17/language/ca-ES/ca-ES.mod_feed.ini	2010-04-24 14:17:32.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.mod_feed.ini 12072 2009-06-28 23:16:22Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2009 Open Source Matters. All rights reserved.
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
+ # Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/language/ca-ES/ca-ES.mod_footer.ini 17/language/ca-ES/ca-ES.mod_footer.ini
+--- 16/language/ca-ES/ca-ES.mod_footer.ini	2008-12-31 20:38:34.000000000 +0100
++++ 17/language/ca-ES/ca-ES.mod_footer.ini	2010-04-24 14:18:04.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.mod_footer.ini 10498 2008-07-21 06:27:44Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/language/ca-ES/ca-ES.mod_latestnews.ini 17/language/ca-ES/ca-ES.mod_latestnews.ini
+--- 16/language/ca-ES/ca-ES.mod_latestnews.ini	2008-12-31 20:38:56.000000000 +0100
++++ 17/language/ca-ES/ca-ES.mod_latestnews.ini	2010-04-24 14:18:32.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.mod_latestnews.ini 11236 2008-11-11 17:17:37Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/language/ca-ES/ca-ES.mod_login.ini 17/language/ca-ES/ca-ES.mod_login.ini
+--- 16/language/ca-ES/ca-ES.mod_login.ini	2008-12-31 20:39:26.000000000 +0100
++++ 17/language/ca-ES/ca-ES.mod_login.ini	2010-04-24 14:19:02.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.mod_login.ini 2008-03-17 2008-07-23 23:17:17Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/language/ca-ES/ca-ES.mod_mainmenu.ini 17/language/ca-ES/ca-ES.mod_mainmenu.ini
+--- 16/language/ca-ES/ca-ES.mod_mainmenu.ini	2008-12-31 20:39:58.000000000 +0100
++++ 17/language/ca-ES/ca-ES.mod_mainmenu.ini	2010-04-24 14:19:24.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.mod_mainmenu.ini 10498 2008-07-23 23:25:46Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/language/ca-ES/ca-ES.mod_mostread.ini 17/language/ca-ES/ca-ES.mod_mostread.ini
+--- 16/language/ca-ES/ca-ES.mod_mostread.ini	2008-12-31 20:40:22.000000000 +0100
++++ 17/language/ca-ES/ca-ES.mod_mostread.ini	2010-04-24 14:20:46.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.mod_mostread.ini 10498 2008-07-23 23:36:34Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/language/ca-ES/ca-ES.mod_newsflash.ini 17/language/ca-ES/ca-ES.mod_newsflash.ini
+--- 16/language/ca-ES/ca-ES.mod_newsflash.ini	2008-12-31 20:40:48.000000000 +0100
++++ 17/language/ca-ES/ca-ES.mod_newsflash.ini	2010-04-24 14:21:50.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.mod_newsflash.ini 10498 2008-07-23 23:50:48Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/language/ca-ES/ca-ES.mod_online.ini 17/language/ca-ES/ca-ES.mod_online.ini
+--- 16/language/ca-ES/ca-ES.mod_online.ini	2008-12-31 20:41:20.000000000 +0100
++++ 17/language/ca-ES/ca-ES.mod_online.ini	2010-04-24 14:22:20.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.mod_online.ini 10388 2008-07-23 23:53:45Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/language/ca-ES/ca-ES.mod_poll.ini 17/language/ca-ES/ca-ES.mod_poll.ini
+--- 16/language/ca-ES/ca-ES.mod_poll.ini	2008-12-31 20:41:46.000000000 +0100
++++ 17/language/ca-ES/ca-ES.mod_poll.ini	2010-04-24 14:22:56.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.mod_poll.ini 10388 2008-07-23 23:52:43Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/language/ca-ES/ca-ES.mod_random_image.ini 17/language/ca-ES/ca-ES.mod_random_image.ini
+--- 16/language/ca-ES/ca-ES.mod_random_image.ini	2008-12-31 20:42:10.000000000 +0100
++++ 17/language/ca-ES/ca-ES.mod_random_image.ini	2010-04-24 14:23:18.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.mod_random_image.ini 10498 2008-07-23 23:59:44Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/language/ca-ES/ca-ES.mod_related_items.ini 17/language/ca-ES/ca-ES.mod_related_items.ini
+--- 16/language/ca-ES/ca-ES.mod_related_items.ini	2008-12-31 20:42:34.000000000 +0100
++++ 17/language/ca-ES/ca-ES.mod_related_items.ini	2010-04-24 14:23:44.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.mod_related_items.ini 10388 2008-07-24 00:02:06Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/language/ca-ES/ca-ES.mod_search.ini 17/language/ca-ES/ca-ES.mod_search.ini
+--- 16/language/ca-ES/ca-ES.mod_search.ini	2009-01-10 20:51:48.000000000 +0100
++++ 17/language/ca-ES/ca-ES.mod_search.ini	2010-04-24 14:24:04.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.mod_search.ini 11391 2009-01-10 20:50:35Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2009 Open Source Matters. All rights reserved.
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
+ # Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+@@ -20,6 +21,7 @@
+ SEARCH...=cerca...
+ SEARCH MODULE=Mòdul de cerca
+ SET ITEMID=Estableix l'ItemID
++PARAMSETITEMID=Assigna un identificador d'ítem per a la visualització dels resultats de cerca si no hi ha cap menú com_search i voleu una visualització concreta. Podeu triar aquest identificador d'ítem entre els disponibles al Gestor de menús. Si no sabeu el que això significa probablement no ho necessiteu.
+ SIZE OF THE SEARCH TEXT BOX IN CHARACTERS=Mida del quadre de cerca en caràcters
+ TEXT=Text
+ THIS MODULE WILL DISPLAY A SEARCH BOX=Aquest mòdul mostra un quadre de cerca.
+diff -aruN --binary 16/language/ca-ES/ca-ES.mod_sections.ini 17/language/ca-ES/ca-ES.mod_sections.ini
+--- 16/language/ca-ES/ca-ES.mod_sections.ini	2008-12-31 20:43:24.000000000 +0100
++++ 17/language/ca-ES/ca-ES.mod_sections.ini	2010-04-24 14:24:24.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.mod_sections.ini 10498 2008-07-24 00:29:27Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/language/ca-ES/ca-ES.mod_stats.ini 17/language/ca-ES/ca-ES.mod_stats.ini
+--- 16/language/ca-ES/ca-ES.mod_stats.ini	2008-12-31 20:43:50.000000000 +0100
++++ 17/language/ca-ES/ca-ES.mod_stats.ini	2010-04-24 14:24:48.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.mod_stats.ini 10498 2008-07-24 00:46:12Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/language/ca-ES/ca-ES.mod_syndicate.ini 17/language/ca-ES/ca-ES.mod_syndicate.ini
+--- 16/language/ca-ES/ca-ES.mod_syndicate.ini	2008-12-31 20:44:22.000000000 +0100
++++ 17/language/ca-ES/ca-ES.mod_syndicate.ini	2010-04-24 14:25:16.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.mod_syndicate.ini 10388 2008-07-24 00:47:18Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/language/ca-ES/ca-ES.mod_whosonline.ini 17/language/ca-ES/ca-ES.mod_whosonline.ini
+--- 16/language/ca-ES/ca-ES.mod_whosonline.ini	2008-12-31 20:44:46.000000000 +0100
++++ 17/language/ca-ES/ca-ES.mod_whosonline.ini	2010-04-24 14:25:46.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.mod_whosonline.ini 10498 2008-07-24 00:50:46Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/language/ca-ES/ca-ES.mod_wrapper.ini 17/language/ca-ES/ca-ES.mod_wrapper.ini
+--- 16/language/ca-ES/ca-ES.mod_wrapper.ini	2008-12-31 20:45:06.000000000 +0100
++++ 17/language/ca-ES/ca-ES.mod_wrapper.ini	2010-04-24 14:26:06.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.mod_wrapper.ini 10498 2008-07-24 00:55:09Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/language/ca-ES/ca-ES.plg_content_pagebreak.ini 17/language/ca-ES/ca-ES.plg_content_pagebreak.ini
+--- 16/language/ca-ES/ca-ES.plg_content_pagebreak.ini	2009-03-13 23:32:32.000000000 +0100
++++ 17/language/ca-ES/ca-ES.plg_content_pagebreak.ini	2010-04-24 14:26:28.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.plg_content_pagebreak.ini 11654 2009-03-13 23:33:32Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2009 Open Source Matters. All rights reserved.
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
+ # Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/language/ca-ES/ca-ES.plg_content_vote.ini 17/language/ca-ES/ca-ES.plg_content_vote.ini
+--- 16/language/ca-ES/ca-ES.plg_content_vote.ini	2008-12-31 20:45:28.000000000 +0100
++++ 17/language/ca-ES/ca-ES.plg_content_vote.ini	2010-04-24 14:26:58.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.plg_content_vote.ini 10388 2008-07-24 00:57:32Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/language/ca-ES/ca-ES.plg_search_categories.ini 17/language/ca-ES/ca-ES.plg_search_categories.ini
+--- 16/language/ca-ES/ca-ES.plg_search_categories.ini	2008-12-31 20:45:52.000000000 +0100
++++ 17/language/ca-ES/ca-ES.plg_search_categories.ini	2010-04-24 14:27:22.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.plg_search_categories.ini 10388 2008-07-24 01:00:58Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/language/ca-ES/ca-ES.plg_search_contacts.ini 17/language/ca-ES/ca-ES.plg_search_contacts.ini
+--- 16/language/ca-ES/ca-ES.plg_search_contacts.ini	2008-12-31 20:46:18.000000000 +0100
++++ 17/language/ca-ES/ca-ES.plg_search_contacts.ini	2010-04-24 14:27:46.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.plg_search_contacts.ini 10388 2008-07-24 01:02:13Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/language/ca-ES/ca-ES.plg_search_content.ini 17/language/ca-ES/ca-ES.plg_search_content.ini
+--- 16/language/ca-ES/ca-ES.plg_search_content.ini	2008-12-31 20:46:42.000000000 +0100
++++ 17/language/ca-ES/ca-ES.plg_search_content.ini	2010-04-24 14:28:08.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.plg_search_content.ini 10388 2008-07-24 01:02:49Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/language/ca-ES/ca-ES.plg_search_newsfeeds.ini 17/language/ca-ES/ca-ES.plg_search_newsfeeds.ini
+--- 16/language/ca-ES/ca-ES.plg_search_newsfeeds.ini	2008-12-31 20:47:10.000000000 +0100
++++ 17/language/ca-ES/ca-ES.plg_search_newsfeeds.ini	2010-04-24 14:28:28.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.plg_search_newsfeeds.ini 10388 2008-07-24 01:03:35Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/language/ca-ES/ca-ES.plg_search_sections.ini 17/language/ca-ES/ca-ES.plg_search_sections.ini
+--- 16/language/ca-ES/ca-ES.plg_search_sections.ini	2008-12-31 20:47:36.000000000 +0100
++++ 17/language/ca-ES/ca-ES.plg_search_sections.ini	2010-04-24 14:28:54.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.plg_search_sections.ini 10388 2008-07-24 01:03:54Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/language/ca-ES/ca-ES.plg_search_weblinks.ini 17/language/ca-ES/ca-ES.plg_search_weblinks.ini
+--- 16/language/ca-ES/ca-ES.plg_search_weblinks.ini	2008-12-31 20:48:02.000000000 +0100
++++ 17/language/ca-ES/ca-ES.plg_search_weblinks.ini	2010-04-24 14:29:24.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.plg_search_weblinks.ini 10388 2008-07-24 01:04:49Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/language/ca-ES/ca-ES.plg_system_debug.ini 17/language/ca-ES/ca-ES.plg_system_debug.ini
+--- 16/language/ca-ES/ca-ES.plg_system_debug.ini	2008-12-31 20:48:42.000000000 +0100
++++ 17/language/ca-ES/ca-ES.plg_system_debug.ini	2010-04-24 14:29:52.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.plg_system_debug.ini 10457 2008-07-24 01:16:27Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/language/ca-ES/ca-ES.tpl_beez.ini 17/language/ca-ES/ca-ES.tpl_beez.ini
+--- 16/language/ca-ES/ca-ES.tpl_beez.ini	2009-06-28 23:18:06.000000000 +0200
++++ 17/language/ca-ES/ca-ES.tpl_beez.ini	2010-04-24 14:30:26.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.tpl_beez.ini 12230 2009-06-28 23:17:10Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2009 Open Source Matters. All rights reserved.
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
+ # Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/language/ca-ES/ca-ES.tpl_ja_purity.ini 17/language/ca-ES/ca-ES.tpl_ja_purity.ini
+--- 16/language/ca-ES/ca-ES.tpl_ja_purity.ini	2008-12-31 20:49:56.000000000 +0100
++++ 17/language/ca-ES/ca-ES.tpl_ja_purity.ini	2010-04-24 14:30:54.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.tpl_ja_purity.ini 10498 2008-07-24 01:18:42Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/language/ca-ES/ca-ES.tpl_rhuk_milkyway.ini 17/language/ca-ES/ca-ES.tpl_rhuk_milkyway.ini
+--- 16/language/ca-ES/ca-ES.tpl_rhuk_milkyway.ini	2008-12-31 20:50:24.000000000 +0100
++++ 17/language/ca-ES/ca-ES.tpl_rhuk_milkyway.ini	2010-04-24 14:31:18.000000000 +0200
+@@ -1,7 +1,8 @@
+ # $Id: ca-ES.tpl_rhuk_milkyway.ini 10388 2008-07-24 01:22:31Z dverger $
+ # Joomla! Catalan Translation
+-# Copyright (C) 2005 - 2008 Open Source Matters. All rights reserved.
+-# Copyright (C) Translation 2008  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
++# Copyright (C) Translation 2008 - 2009  Catalan Joomla Translation Team - joomla.cat
++# Copyright (C) Translation 2010  Softcatalà
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL, see LICENSE.php
+ 
+ # Note : All ini files need to be saved as UTF-8
+diff -aruN --binary 16/language/ca-ES/ca-ES.xml 17/language/ca-ES/ca-ES.xml
+--- 16/language/ca-ES/ca-ES.xml	2009-06-30 21:20:40.000000000 +0200
++++ 17/language/ca-ES/ca-ES.xml	2010-04-27 18:52:30.000000000 +0200
+@@ -3,13 +3,14 @@
+ 	<tag>ca-ES</tag>
+ 	<name>Catalan</name>
+ 	<description>Catalan language site pack for Joomla</description>
+-	<version>1.5.12</version>
+-	<creationDate>2009-06-30</creationDate>
++	<version>1.5.17</version>
++	<creationDate>2010-04-27</creationDate>
+ 	<author>Catalan Joomla Translation Team</author>
+ 	<authorUrl>www.joomla.cat</authorUrl>
+ 	<authorEmail>dverger@joomla.cat</authorEmail>
+-	<copyright>Copyright (C) 2005 - 2009 Open Source Matters.  All rights reserved.</copyright>
++	<copyright>Copyright (C) 2005 - 2010 Open Source Matters.  All rights reserved.</copyright>
+ 	<copyright>Copyright (C) Translation 2008 - 2009 Catalan Joomla Translation Team - joomla.cat</copyright>
++	<copyright>Copyright (C) Translation 2010 Softcatalà</copyright>
+ 	<license>http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL</license>
+ 	<metadata>
+ 		<name>Catalan</name>
+diff -aruN --binary 16/language/en-GB/en-GB.ini 17/language/en-GB/en-GB.ini
+--- 16/language/en-GB/en-GB.ini	2010-04-23 13:40:16.000000000 +0200
++++ 17/language/en-GB/en-GB.ini	2010-04-27 03:31:16.000000000 +0200
+@@ -214,6 +214,8 @@
+ MAIL_FUNCTION_DISABLED=The mail() function has been disabled and the mail cannot be sent.
+ MAIL_MSG=Please do not respond to this message as it is automatically generated and is for information purposes only.
+ MAIL_MSG_ADMIN=Hello %s,\n\n\nA User submitted %s:\n [ %s ]\nhas been just submitted by User:\n [ %s ]\nfor %s.\n\n\n\nPlease go to %s/%s to view and approve this %s.\n\n
++MAIL_MSG_ADMIN_ERROR_SUBJECT=Problem with Joomla site
++MAIL_MSG_ADMIN_ERROR=When trying to access %s, an error was detected with %s plugin %s and it has been disabled. Technical error description follows:
+ MESSAGE=Message
+ METHOD=Method
+ METHOD NOT FOUND:=Method not found:
+diff -aruN --binary 16/language/es-ES/es-ES.ini 17/language/es-ES/es-ES.ini
+--- 16/language/es-ES/es-ES.ini	2010-04-24 22:44:56.000000000 +0200
++++ 17/language/es-ES/es-ES.ini	2010-04-28 00:45:14.000000000 +0200
+@@ -1,4 +1,4 @@
+-# $Id: es-ES.ini 1.5.0 2010-04-24 22:44:54 2007-10-06 ~0 $
++# $Id: es-ES.ini 1.5.0 2010-04-28 00:45:15 2007-10-06 ~0 $
+ # author Joomla! Spanish
+ # copyright (C) 2010 JoomlaSpanish.org  All rights reserved.
+ # license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
+@@ -214,6 +214,8 @@
+ MAIL_FUNCTION_DISABLED=La función mail() ha sido desactivada y no se se puede enviar
+ MAIL_MSG=Por favor no responda a este mensaje, ya que es generado de forma automática y es utilizado solamente para propósitos informativos.
+ MAIL_MSG_ADMIN=Hola %s,\n\n\nEnvio de un usuario %s:\n [ %s ]\nha sido enviado por el usuario:\n [ %s ]\npara %s.\n\n\n\nPor favor vaya a %s/%s para revisar y aprobar este %s.
++MAIL_MSG_ADMIN_ERROR_SUBJECT=Problema con el sitio de Joomla
++MAIL_MSG_ADMIN_ERROR=Cuando se intenta acceder %s, un error se detectó con %s  plugin %s y ha sido deshabilitado. Descripción técnica del error siguiente:
+ MESSAGE=Mensaje
+ METHOD=Método
+ METHOD NOT FOUND:=Método no encontrado:
+diff -aruN --binary 16/language/es-ES/es-ES.xml 17/language/es-ES/es-ES.xml
+--- 16/language/es-ES/es-ES.xml	2010-04-24 22:11:44.000000000 +0200
++++ 17/language/es-ES/es-ES.xml	2010-04-28 00:23:16.000000000 +0200
+@@ -3,8 +3,8 @@
+ 	<tag>es-ES</tag>
+ 	<name>Español (spanish formal Internacional)</name>
+ 	<description>Idioma creado por Joomla! Spanish para Joomla 1.5 zona frontal - Traductor oficial asociado</description>
+-	<version>1.5.16</version>
+-	<creationDate>2010-04-24</creationDate>
++	<version>1.5.17</version>
++	<creationDate>2010-04-27</creationDate>
+ 	<author>Joomla! Spanish</author>
+ 	<authorUrl>www.joomlaspanish.org</authorUrl>
+ 	<authorEmail>extensiones@joomlaspanish.org</authorEmail>
+diff -aruN --binary 16/libraries/joomla/application/application.php 17/libraries/joomla/application/application.php
+--- 16/libraries/joomla/application/application.php	2010-04-23 13:40:16.000000000 +0200
++++ 17/libraries/joomla/application/application.php	2010-04-27 03:31:16.000000000 +0200
+@@ -1,6 +1,6 @@
+ <?php
+ /**
+-* @version		$Id: application.php 16385 2010-04-23 10:44:15Z ian $
++* @version		$Id: application.php 16449 2010-04-25 21:17:31Z ian $
+ * @package		Joomla.Framework
+ * @subpackage	Application
+ * @copyright	Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
+@@ -531,7 +531,8 @@
+ 
+ 			// we fork the session to prevent session fixation issues
+ 			$session->fork();
+-
++			$this->_createSession($session->getId());
++			
+ 			// Import the user plugin group
+ 			JPluginHelper::importPlugin('user');
+ 
+diff -aruN --binary 16/libraries/joomla/filesystem/folder.php 17/libraries/joomla/filesystem/folder.php
+--- 16/libraries/joomla/filesystem/folder.php	2010-04-23 13:40:18.000000000 +0200
++++ 17/libraries/joomla/filesystem/folder.php	2010-04-27 03:31:16.000000000 +0200
+@@ -1,6 +1,6 @@
+ <?php
+ /**
+- * @version		$Id: folder.php 15203 2010-03-05 09:21:16Z ian $
++ * @version		$Id: folder.php 16421 2010-04-24 23:57:12Z dextercowley $
+  * @package		Joomla.Framework
+  * @subpackage	FileSystem
+  * @copyright	Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
+@@ -564,16 +564,8 @@
+ 	function makeSafe($path)
+ 	{
+ 		$ds = (DS == '\\') ? '\\' . DS : DS;
+-		$regex = array('#[^A-Za-z0-9:\_\-\.' . $ds . ' ]#');
+-		$safepath = preg_replace($regex, '', $path);  // check if all chars are legal
+-		$parts = explode('\\', $safepath);
+-		$safepath = '';
+-		foreach ($parts as $part) {
+-		  if ( ($part !== '.') & ($part !== '..') ) {
+-		    $safepath .=  '\\'. trim(str_replace('..', '.', $part),'.');
+-		  }
+-		}
+-		return $safepath;
++		$regex = array('#[^A-Za-z0-9:\_\-' . $ds . ' ]#');
++		return preg_replace($regex, '', $path);
+ 	}
+ 
+ }
+\ No hay ningún carácter de nueva línea al final del fichero
+diff -aruN --binary 16/libraries/joomla/plugin/helper.php 17/libraries/joomla/plugin/helper.php
+--- 16/libraries/joomla/plugin/helper.php	2010-04-23 13:40:18.000000000 +0200
++++ 17/libraries/joomla/plugin/helper.php	2010-04-27 03:31:16.000000000 +0200
+@@ -1,6 +1,6 @@
+ <?php
+ /**
+-* @version		$Id: helper.php 16381 2010-04-23 09:28:44Z ian $
++* @version		$Id: helper.php 16503 2010-04-26 17:17:33Z dextercowley $
+ * @package		Joomla.Framework
+ * @subpackage	Plugin
+ * @copyright	Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
+@@ -121,7 +121,17 @@
+ 		// Install shutdown handler if not installed yet
+ 		if(!$shutdown_handler_installed)
+ 		{
+-			register_shutdown_function(array('JPluginHelper', 'shutdown'));
++			// only register the shutdown function if we are capable of checking the errors (reqs PHP 5.2+)
++			if (version_compare("5.2", phpversion(), "<="))
++			{
++				// you can only register a static method if it is declared static
++				// we can't declare static b/c it breaks on PHP4
++				// therefore we instantiate the helper for this one purpose
++				$pluginHelper = new JPluginHelper;
++				register_shutdown_function(array($pluginHelper, 'shutdown'));
++			}
++			// we may not have installed the handler, but setting this to true
++			// will prevent us from continually running the version compare
+ 			$shutdown_handler_installed = true;
+ 		}
+ 
+@@ -212,10 +222,11 @@
+ 
+ 	/**
+ 	 * Shutdown handler called by PHP when executing plugin produces a fatal error
++	 * Only runs in PHP 5.2+, don't call it without checking version first
+ 	 *
+ 	 * @access public
+ 	 */
+-	static function shutdown()
++	function shutdown()
+ 	{
+ 		global $mainframe;
+ 		$currentPlugin = $mainframe->get('currentPlugin', NULL);
+@@ -262,9 +273,11 @@
+ 						}
+ 
+ 						$uri = JURI::getInstance();
+-						$mail->setSubject(JText::sprintf('Problem with Joomla site at %s'), $uri->getHost());
++						$mail->setSubject(JText::sprintf('MAIL_MSG_ADMIN_ERROR_SUBJECT'), $uri->getHost());
+ 
+-						$body = JText::sprintf('When trying to access %s, and error was detected with %s plugin %s and it has been disabled. Technical error description follows:', JURI::current(), $currentPlugin->type, $currentPlugin->name);
++						$body = JText::sprintf(
++							'MAIL_MSG_ADMIN_ERROR', 
++							JURI::current(), $currentPlugin->type, $currentPlugin->name);
+ 						$body .= "\n";
+ 						$body .= "\n" . $error['message'];
+ 						$body .= "\n" . $error['file'] . ' : ' . $error['line'];
+diff -aruN --binary 16/libraries/joomla/version.php 17/libraries/joomla/version.php
+--- 16/libraries/joomla/version.php	2010-04-23 13:40:18.000000000 +0200
++++ 17/libraries/joomla/version.php	2010-04-27 03:31:16.000000000 +0200
+@@ -1,6 +1,6 @@
+ <?php
+ /**
+- * @version		$Id: version.php 16385 2010-04-23 10:44:15Z ian $
++ * @version		$Id: version.php 16503 2010-04-26 17:17:33Z dextercowley $
+  * @package	Joomla.Framework
+  * @copyright	Copyright (C) 2005 - 2010 Open Source Matters. All rights reserved.
+  * @license		GNU/GPL, see LICENSE.php
+@@ -26,13 +26,13 @@
+ 	/** @var string Development Status */
+ 	var $DEV_STATUS = 'Stable';
+ 	/** @var int Sub Release Level */
+-	var $DEV_LEVEL 	= '16';
++	var $DEV_LEVEL 	= '17';
+ 	/** @var int build Number */
+ 	var $BUILD	= '';
+ 	/** @var string Codename */
+-	var $CODENAME 	= 'Wojmamni Ama Busani';
++	var $CODENAME 	= 'Wojmamni ama woobusani';
+ 	/** @var string Date */
+-	var $RELDATE 	= '24-April-2010';
++	var $RELDATE 	= '27-April-2010';
+ 	/** @var string Time */
+ 	var $RELTIME 	= '04:00';
+ 	/** @var string Timezone */

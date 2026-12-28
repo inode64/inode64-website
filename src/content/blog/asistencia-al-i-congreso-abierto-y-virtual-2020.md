@@ -12,4 +12,4 @@ isDraft: false
 El **I Congreso Abierto y Virtual 2020** se celebró en la _Universitat Jaume I (UJI)_, reuniendo a profesionales del
 sector de las TIC (Tecnologías de la Información).
 
-📄 [Descargar artículo: Congreso Abierto y Virtual 2020 (3.69 MB)](https://inode64.com)
+📄 <a href="/downloads/congreso-abierto-y-virtual-2020.pdf" download>Descargar artículo: Congreso Abierto y Virtual 2020 (3.69 MB)</a>

@@ -9,4 +9,4 @@ tags: [mediterráneo, castellón, internet]
 isDraft: false
 ---
 
-[📄 Descargar artículo en PDF: Mediterráneo 8-1-2012 (234.89 kB)](https://inode64.com)
+📄 <a href="/downloads/mediterraneo-2012-01-08.pdf" download>Descargar artículo en PDF: Mediterráneo 8-1-2012 (234.89 kB)</a>

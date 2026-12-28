@@ -65,7 +65,7 @@ Reiniciamos la máquina y ya tendremos el kernel de 64 bits funcionando con el r
 
 ## Entorno chroot 64 bits
 
-Descargamos el [stage3 apropiado](https://distfiles.gentoo.org/releases/amd64/autobuilds/current-stage3/) y creamos un
+Descargamos el [stage3 apropiado](https://www.gentoo.org/downloads/) y creamos un
 entorno en `/mnt/64bits`.
 
 Creamos un directorio en `/mnt/64bits` y descomprimimos el stage3 actual. Luego, con `chroot /mnt/64bits`, instalamos
