@@ -1,6 +1,7 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import { seoConfig } from "@/config/seo-config";
+import ObfuscatedContact from "@/components/ObfuscatedContact.astro";
 ---
 
 <Layout
@@ -46,12 +47,10 @@ import { seoConfig } from "@/config/seo-config";
           Si experimentas dificultades para acceder a cualquier parte de nuestro sitio web, por favor contacta con
           nosotros:
         </p>
-        <p class="text-gray-600">
-          Email:
-          <a href="mailto:sat@inode64.com" class="text-red-600 hover:text-red-700">sat@inode64.com</a>
+        <p class="text-gray-600 [&_a]:text-red-600 [&_a]:hover:text-red-700">
+          Email: <ObfuscatedContact value={import.meta.env.SENDER_CONTACT_EMAIL} type="email" />
           <br />
-          Teléfono:
-          <a href="tel:+34607398682" class="text-red-600 hover:text-red-700">+34 607 39 86 82</a>
+          Teléfono: <ObfuscatedContact value={import.meta.env.PHONE_NUMBER} type="phone" />
         </p>
       </section>
 
