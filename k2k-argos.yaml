@@ -1,0 +1,4 @@
+dependencies:
+  constraints:
+    # @astrojs/check 0.9 does not support TypeScript 7, and npm ci fails with it.
+    typescript: "<7"
