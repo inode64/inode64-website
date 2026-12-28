@@ -17,6 +17,28 @@
     line-height: 1.6;
     margin: 0.5rem 0;
   }
+
+  /* As a block, a wide table scrolls inside the article instead of widening the page on small screens. */
+  table {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    overflow-x: auto;
+    margin: 1rem 0;
+    font-family: "Arial", sans-serif;
+  }
+
+  th,
+  td {
+    border: 1px solid var(--color-gray-300);
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    background-color: var(--color-gray-100);
+  }
 }
 
 :focus-visible {
