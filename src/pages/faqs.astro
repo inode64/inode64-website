@@ -12,7 +12,7 @@ import PageHeader from "@/components/ui/PageHeader.astro";
       Encuentra respuestas a las preguntas más comunes de nuestros servicios y cómo podemos ayudarte a alcanzar tus
       objetivos. Si tienes más dudas, no dudes en contactar.
     </PageHeader>
-    <div class="mx-auto mt-5 pt-6 sm:pt-10 lg:mx-auto lg:max-w-5xl">
+    <div class="mx-auto mt-5 pt-6 sm:pt-10 lg:max-w-5xl">
       <div class="space-y-4">
         {faqs.map((faq) => <details class="group [&_summary::-webkit-details-marker]:hidden">
           <summary
@@ -21,7 +21,6 @@ import PageHeader from "@/components/ui/PageHeader.astro";
             <h2 class="font-medium">{faq.question}</h2>
             <svg
               class="size-5 shrink-0 shadow-sm transition duration-300 group-open:-rotate-180"
-              xmlns="https://www.w3.org/2000/svg"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"

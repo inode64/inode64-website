@@ -4,9 +4,9 @@ import { clientLogos } from "@/assets/images/clients";
 import clients from "@/data/clients.json";
 
 const logoSizes: Record<string, string> = {
-  actm: "h-32 max-h-32",
-  alcorense: "h-24 max-h-30",
-  gransimenuts: "h-48 max-h-57",
+  actm: "h-32",
+  alcorense: "h-24",
+  gransimenuts: "h-48",
 };
 ---
 
@@ -23,7 +23,7 @@ const logoSizes: Record<string, string> = {
       </p>
     </div>
     <div
-      class="mx-auto mt-10 grid max-w-lg grid-cols-3 items-center gap-x-8 gap-y-10 sm:max-w-xl sm:grid-cols-5 sm:gap-x-1 lg:mx-0 lg:max-w-none lg:grid-cols-5"
+      class="mx-auto mt-10 grid max-w-lg grid-cols-3 items-center gap-x-8 gap-y-10 sm:max-w-xl sm:grid-cols-5 sm:gap-x-1 lg:mx-0 lg:max-w-none"
     >
       {clients.map(({ name, logo, url }) => {
         const Wrapper = url ? "a" : "div";
@@ -31,7 +31,7 @@ const logoSizes: Record<string, string> = {
           <Image
             src={clientLogos[logo]}
             format="webp"
-            class={`${logoSizes[logo] ?? "h-28 max-h-30"} mx-auto col-span-2 w-full object-contain lg:col-span-1`}
+            class={`${logoSizes[logo] ?? "h-28"} w-full object-contain`}
             loading="lazy"
             alt={name}
           />

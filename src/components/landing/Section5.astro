@@ -8,7 +8,7 @@ const blogPosts = (await getPublishedPosts()).slice(0, 3);
 
 <section
   id="noticias"
-  class="max-w-screen-xl mx-auto px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:grid lg:h-auto lg:place-content-center"
+  class="max-w-screen-xl mx-auto px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:grid lg:place-content-center"
 >
   <div class="mx-auto max-w-7xl px-2 lg:px-8">
     <div class="mx-auto max-w-7xl lg:mx-0">
@@ -22,7 +22,7 @@ const blogPosts = (await getPublishedPosts()).slice(0, 3);
     </div>
     <section>
       <div class="container px-2 lg:px-6 py-10 mx-auto">
-        <div class="grid grid-cols-1 gap-8 mt-8 md:mt-6 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3">
+        <div class="grid grid-cols-1 gap-8 mt-8 md:mt-6 sm:grid-cols-2 lg:grid-cols-3">
           {blogPosts.map((post, i) => (
             <TypedBlogPost post={post} class={i === 2 ? "hidden lg:block" : undefined} />
           ))}

@@ -8,7 +8,7 @@ export const seoConfig = {
   home: {
     title: "INODE64 | Soluciones TI Empresariales con Software Libre",
     description:
-      "Potencie su empresa con INODE64: expertos en Linux, servidores, cloud, ciberseguridad y desarrollo web. Soluciones TI a medida y eficientes.", // Beneficios y keywords B2B
+      "Potencie su empresa con INODE64: expertos en Linux, servidores, cloud, ciberseguridad y desarrollo web. Soluciones TI a medida y eficientes.",
   },
   about: {
     title: "Quiénes Somos | Expertos en TI y Software Libre - INODE64",
