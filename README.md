@@ -103,6 +103,7 @@ Esto iniciará el servidor de desarrollo en `http://localhost:4321`
 
 ```bash
 npm test              # Imágenes del blog y pruebas
+npm run check         # Comprueba los tipos con astro check
 npm run format:check  # Comprueba el formato con Prettier
 npm run format        # Corrige el formato
 ```
