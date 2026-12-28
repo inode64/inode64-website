@@ -32,7 +32,6 @@
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
-    "@types/nodemailer": "^8.0.2",
     "pa11y": "^10.0.0",
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2"
