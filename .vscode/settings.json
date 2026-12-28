@@ -13,5 +13,5 @@
   "files.trimTrailingWhitespace": true,
   "prettier.tabWidth": 2,
   "prettier.useTabs": false,
-  "prettier.htmlWhitespaceSensitivity": "ignore"
+  "prettier.htmlWhitespaceSensitivity": "css"
 }

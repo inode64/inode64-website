@@ -30,8 +30,8 @@ Las correcciones de seguridad parten del trabajo del equipo de PHP y de los mant
 
 A fecha de publicación, las revisiones disponibles para esta actualización son:
 
-| Rama | Ebuild del overlay |
-| --- | --- |
+| Rama    | Ebuild del overlay                                                                                                                                                |
+| ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | PHP 5.6 | [`php-5.6.40_p20261024-r2`](https://github.com/inode64/inode64-overlay/blob/90761f00b6f9db7720ce45a4c3d61981f4bec350/dev-lang/php/php-5.6.40_p20261024-r2.ebuild) |
 | PHP 7.3 | [`php-7.3.33_p20261024-r2`](https://github.com/inode64/inode64-overlay/blob/90761f00b6f9db7720ce45a4c3d61981f4bec350/dev-lang/php/php-7.3.33_p20261024-r2.ebuild) |
 | PHP 7.4 | [`php-7.4.33_p20261019-r3`](https://github.com/inode64/inode64-overlay/blob/90761f00b6f9db7720ce45a4c3d61981f4bec350/dev-lang/php/php-7.4.33_p20261019-r3.ebuild) |

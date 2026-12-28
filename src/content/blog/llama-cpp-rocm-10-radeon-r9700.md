@@ -35,14 +35,14 @@ Dos reglas que aprendimos a golpes: la generación con sampling tiene mucha vari
 
 Con la configuración original (ROCm 7.2.4) ya salieron cosas interesantes barriendo flags de `llama-server`:
 
-| Cambio | Generación (tok/s) | Comentario |
-|---|---|---|
-| Sin decodificación especulativa | 23,8 | El modelo trae una cabeza MTP; usarla (`--spec-type draft-mtp`) es **+68 %** |
-| MTP, draft máximo 2 / 3 / 4 / 6 | 40,1 / 40,1 / 35,6 / 32,3 | Drafts largos se descartan demasiado; 3 es el óptimo |
-| `--spec-draft-p-min 0.5` | +5 % con contexto largo | Sin coste |
-| `--spec-type draft-mtp,ngram-mod` | copia: 54 → 144 | Dispara las tareas que repiten texto ya presente (reescribir código, citar) sin penalizar el resto |
-| KV cache q8_0 | −1 tok/s, −3,3 GB de VRAM | La palanca si falta memoria |
-| ubatch 512 / 2048 | igual | |
+| Cambio                            | Generación (tok/s)        | Comentario                                                                                         |
+| --------------------------------- | ------------------------- | -------------------------------------------------------------------------------------------------- |
+| Sin decodificación especulativa   | 23,8                      | El modelo trae una cabeza MTP; usarla (`--spec-type draft-mtp`) es **+68 %**                       |
+| MTP, draft máximo 2 / 3 / 4 / 6   | 40,1 / 40,1 / 35,6 / 32,3 | Drafts largos se descartan demasiado; 3 es el óptimo                                               |
+| `--spec-draft-p-min 0.5`          | +5 % con contexto largo   | Sin coste                                                                                          |
+| `--spec-type draft-mtp,ngram-mod` | copia: 54 → 144           | Dispara las tareas que repiten texto ya presente (reescribir código, citar) sin penalizar el resto |
+| KV cache q8_0                     | −1 tok/s, −3,3 GB de VRAM | La palanca si falta memoria                                                                        |
+| ubatch 512 / 2048                 | igual                     |                                                                                                    |
 
 Un detalle sobre `ngram-mod` que conviene saber al medirlo: guarda memoria entre peticiones, así que un benchmark que repite el mismo prompt lo favorece. Nuestro dato honesto de «copia en frío» es 63 tok/s frente a 54.
 
@@ -65,13 +65,13 @@ Resuelve limpio con 0 backtracks. Solo falló `llvm-runtimes/openmp-23.1.0`, y p
 
 Con todo instalado, `llama-cpp` recompilado contra ROCm 10 y LLVM 23, el benchmark dio esto:
 
-| | ROCm 7.2.4 (llvm22) | ROCm 10.0.0 (llvm23) |
-|---|---------------------|----------------------|
-| Generación con sampling | 37,7                | 27,5                 |
+|                               | ROCm 7.2.4 (llvm22) | ROCm 10.0.0 (llvm23) |
+| ----------------------------- | ------------------- | -------------------- |
+| Generación con sampling       | 37,7                | 27,5                 |
 | Tras un prompt de 1600 tokens | 46,3 (±0,1)         | 26,9 (±1,9)          |
-| Latencia primer token | 0,30 s              | 0,51 s               |
-| Copia | 144                 | 232                  |
-| Procesado de prompt | 595                 | 615                  |
+| Latencia primer token         | 0,30 s              | 0,51 s               |
+| Copia                         | 144                 | 232                  |
+| Procesado de prompt           | 595                 | 615                  |
 
 Dos pistas en esa tabla: la generación token a token era mucho más lenta **e inestable** (±1,9 donde antes había ±0,1), mientras que todo lo que va por lotes (copia, procesado de prompt) iba _mejor_. Eso no es un kernel lento, es latencia entre kernels.
 
@@ -97,15 +97,15 @@ La pregunta natural después es «¿y con `-Ofast`, LTO, PGO, Graphite?». Antes
 
 Los datos lo confirmaron, todo dentro del ruido de medida:
 
-| Prueba | Resultado |
-|---|---|
-| `-Ofast` (+Graphite, que clang descarta) en llama-cpp | Idéntico a `-O3`; salida greedy byte a byte igual |
-| `hip`, `rocr-runtime`, `roct` compilados con `-O3` | Sin efecto |
-| LTO / PGO | El código de GPU ya se enlaza con `ld.lld --lto-CGO3`; el host no está en el camino crítico |
-| `GGML_CUDA_FORCE_CUBLAS` | Procesado de prompt de 600 a **180** tok/s: los kernels MMQ ganan a rocBLAS de calle en Q6_K |
-| `rocm-smi --setperflevel high` | **Peor** (pp 515, copia 184): en RDNA4 «high» fija un perfil que no llega al boost dinámico de `auto` |
-| Gobernador de CPU `performance` | Sin efecto |
-| `--backend-sampling`, `HIP_FORCE_DEV_KERNARG=1`, `HSA_ENABLE_INTERRUPT=0` | Sin efecto |
+| Prueba                                                                    | Resultado                                                                                             |
+| ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `-Ofast` (+Graphite, que clang descarta) en llama-cpp                     | Idéntico a `-O3`; salida greedy byte a byte igual                                                     |
+| `hip`, `rocr-runtime`, `roct` compilados con `-O3`                        | Sin efecto                                                                                            |
+| LTO / PGO                                                                 | El código de GPU ya se enlaza con `ld.lld --lto-CGO3`; el host no está en el camino crítico           |
+| `GGML_CUDA_FORCE_CUBLAS`                                                  | Procesado de prompt de 600 a **180** tok/s: los kernels MMQ ganan a rocBLAS de calle en Q6_K          |
+| `rocm-smi --setperflevel high`                                            | **Peor** (pp 515, copia 184): en RDNA4 «high» fija un perfil que no llega al boost dinámico de `auto` |
+| Gobernador de CPU `performance`                                           | Sin efecto                                                                                            |
+| `--backend-sampling`, `HIP_FORCE_DEV_KERNARG=1`, `HSA_ENABLE_INTERRUPT=0` | Sin efecto                                                                                            |
 
 La única palanca grande que queda es leer menos bytes por token: Q5_K_M o Q4_K_M darían un 15–35 % más a cambio de calidad.
 
@@ -117,13 +117,13 @@ De 16 ebuilds, 8 tenían `sed` muertos. El más serio: en `roct-thunk-interface`
 
 ## Resultado final
 
-| Tokens/s | ROCm 7.2.4 | ROCm 10 recién migrado | **ROCm 10 final** |
-|---|---|---|---|
-| Generación greedy | 40,7 | 26,8 | **42,4** |
-| Generación con sampling | 37,7 | 27,5 | **43,5** |
-| Copia / repetición | 144 | 232 | **228** |
-| Tras prompt de 1600 tokens | 46,3 | 26,9 | **48,6** |
-| Procesado de prompt | 595 | 615 | **616** |
-| Latencia primer token | 0,30 s | 0,51 s | **0,30 s** |
+| Tokens/s                   | ROCm 7.2.4 | ROCm 10 recién migrado | **ROCm 10 final** |
+| -------------------------- | ---------- | ---------------------- | ----------------- |
+| Generación greedy          | 40,7       | 26,8                   | **42,4**          |
+| Generación con sampling    | 37,7       | 27,5                   | **43,5**          |
+| Copia / repetición         | 144        | 232                    | **228**           |
+| Tras prompt de 1600 tokens | 46,3       | 26,9                   | **48,6**          |
+| Procesado de prompt        | 595        | 615                    | **616**           |
+| Latencia primer token      | 0,30 s     | 0,51 s                 | **0,30 s**        |
 
 ROCm 10 con `USE=-hip-graphs vmm` y los kernels WMMA nativos queda por delante de 7.2 en todo, con la copia un 58 % más rápida. Y lo que más valor nos deja no es el número, sino el fichero de resultados: la próxima actualización de ROCm o de llama.cpp se juzga en un minuto, con la misma etiqueta y las mismas cinco pruebas, sin discusiones de memoria.

@@ -69,14 +69,27 @@ test("GET is rejected as JSON", async (t) => {
 
 test("origins are exact, with a parsed Referer fallback", async (t) => {
   const request = await fixture(t);
-  for (const origin of ["https://www.example.test.attacker.test", "https://www.example.test@attacker.test", "null", "http://www.example.test", ""]) {
+  for (const origin of [
+    "https://www.example.test.attacker.test",
+    "https://www.example.test@attacker.test",
+    "null",
+    "http://www.example.test",
+    "",
+  ]) {
     assert.equal((await request({ server: { HTTP_ORIGIN: origin } })).status, 403);
   }
   for (const origin of ["https://example.test", "https://www.example.test"]) {
     assert.equal((await request({ server: { HTTP_ORIGIN: origin } })).status, 422);
   }
-  assert.equal((await request({ server: { HTTP_ORIGIN: "", HTTP_REFERER: "https://www.example.test/contact/" } })).status, 422);
-  assert.equal((await request({ server: { HTTP_ORIGIN: "", HTTP_REFERER: "https://www.example.test.attacker.test/contact/" } })).status, 403);
+  assert.equal(
+    (await request({ server: { HTTP_ORIGIN: "", HTTP_REFERER: "https://www.example.test/contact/" } })).status,
+    422,
+  );
+  assert.equal(
+    (await request({ server: { HTTP_ORIGIN: "", HTTP_REFERER: "https://www.example.test.attacker.test/contact/" } }))
+      .status,
+    403,
+  );
 });
 
 test("missing origin configuration fails closed", async (t) => {
@@ -86,7 +99,12 @@ test("missing origin configuration fails closed", async (t) => {
 
 test("invalid fields and honeypot cannot reach the transport", async (t) => {
   const request = await fixture(t);
-  for (const fields of [{}, { ...validFields, email: "invalid" }, { ...validFields, privacy_accepted: "no" }, { ...validFields, nombre: ["array"] }]) {
+  for (const fields of [
+    {},
+    { ...validFields, email: "invalid" },
+    { ...validFields, privacy_accepted: "no" },
+    { ...validFields, nombre: ["array"] },
+  ]) {
     assert.equal((await request({ fields })).status, 422);
   }
   assert.equal((await request({ fields: { ...validFields, botcheck: "bot" } })).status, 400);
@@ -107,7 +125,15 @@ test("unconfigured captcha fails closed without exposing configuration details",
 
 test("missing captcha token is rejected before any external request", async (t) => {
   const request = await fixture(t);
-  assert.equal((await request({ fields: validFields, env: { CONTACT_HCAPTCHA_SECRET: "fixture", CONTACT_HCAPTCHA_SITEKEY: "fixture" } })).status, 422);
+  assert.equal(
+    (
+      await request({
+        fields: validFields,
+        env: { CONTACT_HCAPTCHA_SECRET: "fixture", CONTACT_HCAPTCHA_SITEKEY: "fixture" },
+      })
+    ).status,
+    422,
+  );
 });
 
 test("parallel requests share the five-attempt limit", async (t) => {

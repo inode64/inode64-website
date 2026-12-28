@@ -16,8 +16,8 @@ import ObfuscatedContact from "@/components/ObfuscatedContact.astro";
     </div>
     <div class="mx-auto mt-10 max-w-2xl border-t border-gray-200 pt-10 sm:mt-16 sm:pt-16 lg:mx-auto lg:max-w-5xl">
       <p>
-        La página web de INODE64 <strong>no utiliza cookies</strong> propias ni de terceros. No realizamos ningún tipo de
-        seguimiento, análisis estadístico, publicidad personalizada ni almacenamiento de información en tu navegador.
+        La página web de INODE64 <strong>no utiliza cookies</strong> propias ni de terceros. No realizamos ningún tipo
+        de seguimiento, análisis estadístico, publicidad personalizada ni almacenamiento de información en tu navegador.
       </p>
       <p>
         Esta página tiene un propósito meramente informativo para explicar qué son las cookies, cómo funcionan y qué
@@ -32,16 +32,19 @@ import ObfuscatedContact from "@/components/ObfuscatedContact.astro";
 
       <h2>Tipos de Cookies</h2>
       <ul>
-        <li><strong>Cookies necesarias:</strong> imprescindibles para el funcionamiento básico del sitio web.</li>
+        <li>
+          <strong>Cookies necesarias:</strong> imprescindibles para el funcionamiento básico del sitio web.
+        </li>
         <li>
           <strong>Cookies de funcionalidad:</strong> permiten recordar preferencias como el idioma o la ubicación.
         </li>
         <li>
-          <strong>Cookies de análisis:</strong> recopilan datos sobre cómo se usa el sitio para mejorar la experiencia del
-          usuario.
+          <strong>Cookies de análisis:</strong> recopilan datos sobre cómo se usa el sitio para mejorar la experiencia
+          del usuario.
         </li>
         <li>
-          <strong>Cookies publicitarias:</strong> utilizadas para mostrar anuncios relevantes en función de tus intereses.
+          <strong>Cookies publicitarias:</strong> utilizadas para mostrar anuncios relevantes en función de tus
+          intereses.
         </li>
       </ul>
 
@@ -68,9 +71,14 @@ import ObfuscatedContact from "@/components/ObfuscatedContact.astro";
           Por correo electrónico: <ObfuscatedContact value={import.meta.env.SENDER_CONTACT_EMAIL} type="email" />
         </li>
         <li>
-          Visitando: <a href={new URL("/contact", Astro.site)} target="_blank">{new URL("/contact", Astro.site)}</a>
+          Visitando:{" "}
+          <a href={new URL("/contact", Astro.site)} target="_blank">
+            {new URL("/contact", Astro.site)}
+          </a>
         </li>
-        <li>Por teléfono: <ObfuscatedContact value={import.meta.env.PHONE_NUMBER} type="phone" /></li>
+        <li>
+          Por teléfono: <ObfuscatedContact value={import.meta.env.PHONE_NUMBER} type="phone" />
+        </li>
         <li>Por correo postal: {import.meta.env.PUBLIC_ADDRESS}</li>
       </ul>
     </div>

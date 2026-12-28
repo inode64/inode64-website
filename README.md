@@ -80,6 +80,17 @@ Esto iniciará el servidor de desarrollo en `http://localhost:4321`
 └── package.json              # Dependencias y scripts
 ```
 
+### 2.6. Comprobaciones
+
+```bash
+npm test              # Pruebas
+npm run format:check  # Comprueba el formato con Prettier
+npm run format        # Corrige el formato
+```
+
+Las pruebas del formulario necesitan PHP 8.4.1 o posterior y las dependencias de Composer (apartado 5.3). Si el PHP
+predeterminado es anterior, indicar otro con `PHP_BINARY=/usr/bin/php8.4 npm test`.
+
 ---
 
 ## 3. Gestión del contenido
@@ -143,10 +154,10 @@ Instalar las dependencias PHP desde la raíz con `composer install --no-dev --pr
 `npm run preview` sirve archivos estáticos y no ejecuta PHP. Para comprobar el backend localmente, después de instalar Composer:
 
 ```bash
-node --test tests/contact.test.mjs
+npm test
 ```
 
-Estas pruebas no envían correo ni consultan hCaptcha. Cubren validación, orígenes, configuración ausente y límite de intentos concurrentes. La entrega real requiere una prueba adicional con el MTA y hCaptcha configurados.
+Las pruebas de `tests/contact.test.mjs` no envían correo ni consultan hCaptcha. Cubren validación, orígenes, configuración ausente y límite de intentos concurrentes. La entrega real requiere una prueba adicional con el MTA y hCaptcha configurados.
 
 ---
 

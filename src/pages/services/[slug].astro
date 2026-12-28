@@ -50,15 +50,13 @@ const serviceSchema = {
             <h1 class="text-4xl font-extrabold text-gray-900">{title}</h1>
             <p class="mt-4 text-lg text-gray-700">{longDescription}</p>
 
-            {
-              details && Array.isArray(details) && (
-                <ul class="mt-6 list-disc list-inside space-y-2 text-gray-600">
-                  {details.map((detail) => (
-                    <li>{detail}</li>
-                  ))}
-                </ul>
-              )
-            }
+            {details && Array.isArray(details) && (
+              <ul class="mt-6 list-disc list-inside space-y-2 text-gray-600">
+                {details.map((detail) => (
+                  <li>{detail}</li>
+                ))}
+              </ul>
+            )}
 
             <div class="mt-8">
               <span class="inline-block rounded-full bg-red-100 px-5 py-2 text-sm font-semibold text-red-800">
@@ -67,17 +65,15 @@ const serviceSchema = {
               </span>
             </div>
 
-            {
-              keywords && Array.isArray(keywords) && (
-                <div class="mt-6 flex flex-wrap gap-2">
-                  {keywords.map((keyword) => (
-                    <span class="inline-block rounded-full bg-gray-200 px-3 py-1 text-xs font-medium text-gray-700">
-                      #{keyword}
-                    </span>
-                  ))}
-                </div>
-              )
-            }
+            {keywords && Array.isArray(keywords) && (
+              <div class="mt-6 flex flex-wrap gap-2">
+                {keywords.map((keyword) => (
+                  <span class="inline-block rounded-full bg-gray-200 px-3 py-1 text-xs font-medium text-gray-700">
+                    #{keyword}
+                  </span>
+                ))}
+              </div>
+            )}
           </div>
 
           <div class="flex justify-center lg:justify-end order-1 md:order-2">

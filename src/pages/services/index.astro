@@ -21,34 +21,30 @@ import { serviceImages } from "@/assets/images/services";
         consultoría especializada hasta soluciones personalizadas, estamos aquí para ayudarte a alcanzar tus objetivos.
       </p>
     </div>
-    <div
-      class="container mx-auto max-w-7xl lg:px-8 grid grid-cols-1 gap-6 mt-12 md:grid-cols-2 md:mt-16 lg:grid-cols-3"
-    >
-      {
-        services.map((service) => (
-          <div class="relative block border border-gray-100 rounded-lg mb-4">
-            <Image
-              src={serviceImages[service.imageName]}
-              format="webp"
-              class="h-50 w-full object-cover rounded-t-lg"
-              loading="lazy"
-              alt={service.imageName}
-              transition:name={`${service.imageName}-image`}
-            />
+    <div class="container mx-auto max-w-7xl lg:px-8 grid grid-cols-1 gap-6 mt-12 md:grid-cols-2 md:mt-16 lg:grid-cols-3">
+      {services.map((service) => (
+        <div class="relative block border border-gray-100 rounded-lg mb-4">
+          <Image
+            src={serviceImages[service.imageName]}
+            format="webp"
+            class="h-50 w-full object-cover rounded-t-lg"
+            loading="lazy"
+            alt={service.imageName}
+            transition:name={`${service.imageName}-image`}
+          />
 
-            <div class="p-4 text-center">
-              <strong class="text-xl font-medium text-gray-900">{service.title}</strong>
-              <p class="mt-2 text-pretty text-gray-700">{service.shortDescription}</p>
-              <Button
-                href={`/services/${service.slug}`}
-                text="Más información"
-                withFull={true}
-                srText={`sobre ${service.title.toLowerCase()}`}
-              />
-            </div>
+          <div class="p-4 text-center">
+            <strong class="text-xl font-medium text-gray-900">{service.title}</strong>
+            <p class="mt-2 text-pretty text-gray-700">{service.shortDescription}</p>
+            <Button
+              href={`/services/${service.slug}`}
+              text="Más información"
+              withFull={true}
+              srText={`sobre ${service.title.toLowerCase()}`}
+            />
           </div>
-        ))
-      }
+        </div>
+      ))}
     </div>
   </div>
 </Layout>

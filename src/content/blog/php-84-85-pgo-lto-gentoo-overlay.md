@@ -1,7 +1,7 @@
 ---
 title: "PGO y LTO en PHP 8.4 y 8.5: cuánto rendimiento se gana al compilarlo en Gentoo"
 date: 2026-11-11
-description: "Medimos 24 compilaciones de PHP 8.4 y 8.5 con GCC y Clang. Los ebuilds de nuestro overlay ganan un 2 % en WordPress, Symfony y Joomla con USE=\"lto pgo\"; con un perfil entrenado con las propias aplicaciones, alrededor del 5 %."
+description: 'Medimos 24 compilaciones de PHP 8.4 y 8.5 con GCC y Clang. Los ebuilds de nuestro overlay ganan un 2 % en WordPress, Symfony y Joomla con USE="lto pgo"; con un perfil entrenado con las propias aplicaciones, alrededor del 5 %.'
 author: Francisco Javier Félix Belmonte
 image: "php-pgo-lto-gentoo"
 category: "blog"
@@ -28,13 +28,13 @@ Cada aplicación se mide con `php-cgi -T`, con OPcache activo y sin JIT: WordPre
 
 Estos son los resultados de una sesión de diez rondas con los ebuilds ya revisados, que son los publicados:
 
-| Compilación | CPU | Memoria | Aplicaciones | Global |
-| --- | ---: | ---: | ---: | ---: |
-| PHP 8.4, ebuild con `lto pgo` | +5,9 % | +4,2 % | +2,2 % | +4,1 % |
-| PHP 8.5, ebuild con `lto pgo` | +6,5 % | +7,3 % | +2,1 % | +5,3 % |
-| PHP 8.4, perfil con tests y aplicaciones | +7,4 % | +4,7 % | +5,2 % | +5,7 % |
-| PHP 8.5, perfil con tests y aplicaciones | +8,0 % | +7,0 % | +4,4 % | +6,5 % |
-| PHP 8.5, ebuild con Clang y ThinLTO | +3,1 % | −5,7 % | +1,9 % | −0,3 % |
+| Compilación                              |    CPU | Memoria | Aplicaciones | Global |
+| ---------------------------------------- | -----: | ------: | -----------: | -----: |
+| PHP 8.4, ebuild con `lto pgo`            | +5,9 % |  +4,2 % |       +2,2 % | +4,1 % |
+| PHP 8.5, ebuild con `lto pgo`            | +6,5 % |  +7,3 % |       +2,1 % | +5,3 % |
+| PHP 8.4, perfil con tests y aplicaciones | +7,4 % |  +4,7 % |       +5,2 % | +5,7 % |
+| PHP 8.5, perfil con tests y aplicaciones | +8,0 % |  +7,0 % |       +4,4 % | +6,5 % |
+| PHP 8.5, ebuild con Clang y ThinLTO      | +3,1 % |  −5,7 % |       +1,9 % | −0,3 % |
 
 Las dos filas centrales no son ebuilds: son el techo que medimos, con un perfil entrenado con la suite de tests de PHP más WordPress, Symfony y Joomla.
 
@@ -48,12 +48,12 @@ LTO por sí solo aporta poco: +1,2 % en aplicaciones y +2,7 % en CPU, a cambio d
 
 La hipótesis de partida era que cuantos más tests se usen para entrenar, mejor queda el binario. Compilamos la misma receta con varios entrenamientos distintos:
 
-| Entrenamiento | Duración | CPU | Aplicaciones |
-| --- | ---: | ---: | ---: |
-| 13 directorios de la suite (11 377 tests) | 101 s | +6,6 % | +2,0 % |
-| Suite completa (18 568 tests) | 211 s | +6,8 % | +2,1 % |
-| Solo WordPress, Symfony y Joomla | 7 s | +5,9 % | +5,6 % |
-| Suite completa y las tres aplicaciones | 214 s | +7,9 % | +5,5 % |
+| Entrenamiento                             | Duración |    CPU | Aplicaciones |
+| ----------------------------------------- | -------: | -----: | -----------: |
+| 13 directorios de la suite (11 377 tests) |    101 s | +6,6 % |       +2,0 % |
+| Suite completa (18 568 tests)             |    211 s | +6,8 % |       +2,1 % |
+| Solo WordPress, Symfony y Joomla          |      7 s | +5,9 % |       +5,6 % |
+| Suite completa y las tres aplicaciones    |    214 s | +7,9 % |       +5,5 % |
 
 **La hipótesis no se cumple.** La suite completa ejecuta un 63 % más de tests y las aplicaciones quedan igual. La explicación más probable es que los tests añadidos cubren extensiones y casos límite que una aplicación web apenas toca; el código que sí ejecuta (la VM, las tablas hash, las cadenas, OPcache, PDO) ya salía caliente con los 13 directorios.
 
