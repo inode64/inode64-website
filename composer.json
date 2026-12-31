@@ -1,6 +1,6 @@
 {
   "license": "GPL-3.0-or-later",
   "require": {
-    "symfony/mailer": "^8.2.2"
+    "symfony/mailer": "^8.2.3"
   }
 }
