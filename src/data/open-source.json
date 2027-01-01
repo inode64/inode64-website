@@ -68,6 +68,23 @@
     }
   },
   {
+    "repo": "virtkeep",
+    "name": "virtkeep",
+    "slug": "virtkeep",
+    "tech": "Go",
+    "icon": "M8 3h13v10H8Z M3 8v13h13v-4 M14.5 5.5v5 M12 8.5l2.5 2.5 2.5-2.5",
+    "guide": "quick-start",
+    "command": "virtkeep backup -dry-run",
+    "es": {
+      "summary": "Haz copias incrementales de máquinas virtuales KVM en marcha y recupera un archivo sin restaurar el disco entero.",
+      "example": "Configura el repositorio de Restic y las máquinas que quieras copiar. La simulación muestra cuáles necesitan una copia completa y por qué. Las copias incrementales requieren discos qcow2 compatibles."
+    },
+    "en": {
+      "summary": "Make incremental backups of running KVM virtual machines and recover a file without restoring the whole disk.",
+      "example": "Set up the Restic repository and the machines you want to back up. The dry run shows which ones need a full backup and why. Incremental backups require compatible qcow2 disks."
+    }
+  },
+  {
     "repo": "kernel-config",
     "name": "kernel-config",
     "slug": "kernel-config",
