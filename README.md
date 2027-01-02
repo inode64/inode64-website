@@ -135,7 +135,7 @@ Cada entrada es un archivo `.md` cuyo nombre forma la dirección: `por-que-gento
 1. Copiar `aa-plantilla.md` con el nombre definitivo.
 2. Guardar la portada en `src/assets/images/blog/post/`. Al compilar se crea una copia en JPEG para las redes sociales. Si es un SVG con texto, esa copia usa las fuentes del equipo que compila.
 3. Rellenar los metadatos. Son obligatorios `title`, `date` (`AAAA-MM-DD`), `description`, `author`, `image` (nombre de la portada, sin extensión) y `tags`.
-4. Escribir los apartados desde el segundo nivel (`##`): el título ya es el encabezado principal de la página.
+4. Escribir los apartados desde el segundo nivel (`##`): el título ya es el encabezado principal de la página. Con cuatro o más, el artículo empieza con un índice que enlaza a cada uno.
 5. Guardar en `public/downloads/` los archivos que se puedan descargar y enlazarlos con `<a href="/downloads/archivo.zip" download>`. Los `.php` y `.sh` se guardan como `.txt`, porque el servidor no los sirve; `download="archivo.sh"` les devuelve su nombre.
 6. Quitar `isDraft: true` para publicarla. Los borradores no aparecen en la web.
 7. Ejecutar `npm test`, que avisa si falta la portada o si una etiqueta no se escribe igual que en las demás entradas (`KVM`, no `kvm`).

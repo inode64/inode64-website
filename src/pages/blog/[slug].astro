@@ -21,7 +21,8 @@ export const getStaticPaths = (async () => {
 
 const { post, otherTags } = Astro.props;
 const frontmatter = post.data;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
+const sections = headings.filter(({ depth }) => depth === 2);
 const cover = postImage(frontmatter.image);
 // Social networks reject SVG and files of several megabytes.
 const socialImage = await getImage({
@@ -74,6 +75,20 @@ const articleSchema = {
       <div class="flex justify-center my-4">
         <Image src={cover} class="w-full max-w-xl" loading="lazy" alt={frontmatter.title} transition:name={post.id} />
       </div>
+
+      {/* With fewer sections, the list would take more room than it saves. */}
+      {sections.length >= 4 && <nav aria-label="Contenido" class="my-6 rounded-md bg-gray-100 px-4 py-3 print:hidden">
+        <details open>
+          <summary class="cursor-pointer font-semibold">Contenido</summary>
+          <ol class="mt-2 list-decimal space-y-1 pl-6">
+            {sections.map(({ slug, text }) => <li>
+              <a href={`#${slug}`} class="block py-0.5 text-red-800 hover:underline">
+                {text}
+              </a>
+            </li>)}
+          </ol>
+        </details>
+      </nav>}
 
       <div class="running-text">
         <Content />
