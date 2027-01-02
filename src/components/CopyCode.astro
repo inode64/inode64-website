@@ -1,0 +1,33 @@
+<script>
+  const labels = { es: ["Copiar", "Copiado"], en: ["Copy", "Copied"] } as const;
+
+  document.addEventListener("astro:page-load", () => {
+    // Browsers only offer the clipboard on HTTPS and localhost.
+    if (!navigator.clipboard) return;
+
+    const [copy, copied] = labels[document.documentElement.lang === "en" ? "en" : "es"];
+    for (const pre of document.querySelectorAll<HTMLPreElement>("main pre")) {
+      // Inside the block, the button would move away when the code scrolls sideways.
+      const box = document.createElement("div");
+      box.className = "relative";
+      pre.replaceWith(box);
+
+      const button = document.createElement("button");
+      button.type = "button";
+      button.dataset.copy = "";
+      button.textContent = copy;
+      button.ariaLive = "polite";
+      button.className =
+        "absolute top-1.5 right-2 rounded-md border border-gray-500 bg-gray-800 px-2 py-1 text-xs text-white hover:bg-gray-700 print:hidden";
+      box.append(pre, button);
+
+      let timer: number | undefined;
+      button.addEventListener("click", async () => {
+        await navigator.clipboard.writeText(pre.textContent.trimEnd());
+        button.textContent = copied;
+        clearTimeout(timer);
+        timer = window.setTimeout(() => (button.textContent = copy), 2000);
+      });
+    }
+  });
+</script>

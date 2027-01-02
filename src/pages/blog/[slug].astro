@@ -7,6 +7,7 @@ import { siteConfig } from "@/config/site-config";
 import { getPublishedPosts } from "@/utils/blog";
 import { absoluteUrl, blogPath, blogSearchPath, organizationId } from "@/utils/url";
 
+import CopyCode from "@/components/CopyCode.astro";
 import PostByline from "@/components/blog/PostByline.astro";
 import { postImage } from "@/assets/images/blog/post";
 
@@ -123,4 +124,5 @@ const articleSchema = {
       </div>
     </div>
   </div>
+  <CopyCode />
 </Layout>

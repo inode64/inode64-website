@@ -57,6 +57,12 @@
   th {
     background-color: var(--color-gray-100);
   }
+
+  /* The space at the top is for the button of CopyCode.astro, which would otherwise cover long lines. */
+  pre {
+    overflow-x: auto;
+    padding: 2.25rem 1rem 1rem;
+  }
 }
 
 @layer components {
@@ -141,6 +147,7 @@
 
   /* Paper cannot scroll or unfold: wrap the code and show every answer. */
   pre {
+    padding-top: 1rem;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }
