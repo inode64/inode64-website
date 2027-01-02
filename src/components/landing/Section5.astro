@@ -1,5 +1,6 @@
 ---
 import { getPublishedPosts } from "@/utils/blog";
+import { blogPath } from "@/utils/url";
 import TypedBlogPost from "@/components/blog/TypedBlogPost.astro";
 import Button from "@/components/ui/Button.astro";
 
@@ -30,7 +31,7 @@ const blogPosts = (await getPublishedPosts()).slice(0, 3);
       </div>
     </section>
     <div class="mt-10 text-center">
-      <Button text="Ver más publicaciones" href="/blog/1/" />
+      <Button text="Ver más publicaciones" href={blogPath} />
     </div>
   </div>
 </section>

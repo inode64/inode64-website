@@ -4,6 +4,9 @@ const siteUrl = import.meta.env.SITE.replace(/\/$/, "");
 export const organizationId = `${siteUrl}#organization`;
 export const websiteId = `${siteUrl}#website`;
 
+// The blog has no page of its own at /blog/: it opens on the first page of the list.
+export const blogPath = "/blog/1/";
+
 export function absoluteUrl(path: string): string {
   return new URL(path, siteUrl).href;
 }

@@ -3,6 +3,8 @@ import { Image } from "astro:assets";
 import logo from "@/assets/images/brand/logo.webp";
 import { icon } from "@/assets/icons";
 import services from "@/data/services.json";
+import { siteConfig } from "@/config/site-config";
+import { blogPath } from "@/utils/url";
 import ObfuscatedContact from "@/components/ObfuscatedContact.astro";
 
 const year = new Date().getFullYear();
@@ -23,7 +25,7 @@ const linkColumns = [
     links: [
       { href: "/about/", text: "Quiénes somos" },
       { href: "/#clientes", text: "Nuestros clientes" },
-      { href: "/blog/1/", text: "Blog & Noticias" },
+      { href: blogPath, text: "Blog & Noticias" },
     ],
   },
   {
@@ -125,7 +127,7 @@ const legalLinkClass = "inline-block text-red-800 underline transition hover:tex
           <span>&middot;</span>
           <a class={legalLinkClass} href="/cookies/">Cookies</a>
         </p>
-        <p class="mt-4 text-sm text-gray-500 sm:order-first sm:mt-0">&copy; {year} INODE64 Alternativas Informáticas</p>
+        <p class="mt-4 text-sm text-gray-500 sm:order-first sm:mt-0">&copy; {year} {siteConfig.legalName}</p>
       </div>
     </div>
   </div>

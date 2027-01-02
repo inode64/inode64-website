@@ -1,13 +1,14 @@
 ---
 import { Image } from "astro:assets";
 import logo from "@/assets/images/brand/logo.webp";
+import { blogPath } from "@/utils/url";
 
 const links = [
   { href: "/about/", text: "Nosotros" },
   { href: "/services/", text: "Servicios" },
   { href: "/projects/", text: "Proyectos" },
   { href: "/open-source/", text: "Open Source" },
-  { href: "/blog/1/", text: "Blog" },
+  { href: blogPath, text: "Blog" },
   { href: "/partners/", text: "Partners" },
   { href: "/resources/", text: "Recursos" },
   { href: "/contact/", text: "Contacto" },

@@ -194,6 +194,7 @@ try {
     unavailable($exception->getMessage());
 }
 
+// Bytes: up to four for each character that the form accepts.
 $fieldLimits = [
     'nombre' => 400,
     'apellidos' => 600,

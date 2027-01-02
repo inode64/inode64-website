@@ -31,6 +31,8 @@ const description =
     ? "Explore INODE64 tools for Linux, networking and software development. Try a demo or follow the first steps for each project."
     : "Explora las herramientas de INODE64 para Linux, redes y desarrollo. Prueba una demo o sigue los primeros pasos de cada proyecto.");
 const repo = project && `https://github.com/inode64/${project.repo}`;
+// The only project with a demo and a recording.
+const isUiSpec = project?.repo === "ui-spec";
 const projectImage = project && `/open-source/images/${project.slug}.png`;
 const schema = project
   ? {
@@ -79,10 +81,7 @@ const schema = project
           <a class="underline underline-offset-4" href={`${repo}#${project.guide}`}>
             {en ? "Read the guide" : "Ver guía"}
           </a>
-          {project.repo === "ui-spec" && <a
-            class="underline underline-offset-4"
-            href="https://inode64.github.io/ui-spec/demo/"
-          >
+          {isUiSpec && <a class="underline underline-offset-4" href="https://inode64.github.io/ui-spec/demo/">
             {en ? "Try the demo" : "Probar demo"}
           </a>}
         </div>
@@ -92,7 +91,7 @@ const schema = project
           tabindex="0"
           class="mt-5 overflow-x-auto rounded-lg bg-gray-950 p-5 text-gray-50"
         ><code>{project.command}</code></pre>}
-        {project.repo === "ui-spec" ? (
+        {isUiSpec ? (
           <figure class="mt-8">
             <video
               controls

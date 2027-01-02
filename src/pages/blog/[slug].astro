@@ -5,7 +5,7 @@ import type { GetStaticPaths } from "astro";
 import Layout from "@/layouts/Layout.astro";
 import { siteConfig } from "@/config/site-config";
 import { getPublishedPosts } from "@/utils/blog";
-import { absoluteUrl, organizationId } from "@/utils/url";
+import { absoluteUrl, blogPath, organizationId } from "@/utils/url";
 
 import PostByline from "@/components/blog/PostByline.astro";
 import { postImage } from "@/assets/images/blog/post";
@@ -35,25 +35,10 @@ const pageUrl = Astro.url.href;
 const breadcrumbSchema = {
   "@type": "BreadcrumbList",
   itemListElement: [
-    {
-      "@type": "ListItem",
-      position: 1,
-      name: "Inicio",
-      item: import.meta.env.SITE,
-    },
-    {
-      "@type": "ListItem",
-      position: 2,
-      name: "Blog",
-      item: absoluteUrl("/blog/1/"),
-    },
-    {
-      "@type": "ListItem",
-      position: 3,
-      name: frontmatter.title,
-      item: pageUrl,
-    },
-  ],
+    { name: "Inicio", item: import.meta.env.SITE },
+    { name: "Blog", item: absoluteUrl(blogPath) },
+    { name: frontmatter.title, item: pageUrl },
+  ].map((crumb, index) => ({ "@type": "ListItem", position: index + 1, ...crumb })),
 };
 const articleSchema = {
   "@type": "BlogPosting",
@@ -105,7 +90,7 @@ const articleSchema = {
 
       <div class="mt-6">
         <a
-          href="/blog/1/"
+          href={blogPath}
           class="inline-block rounded-md py-3 text-sm font-semibold text-red-800 hover:text-red-700 transition"
         >
           ← Volver al blog
