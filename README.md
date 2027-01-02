@@ -138,7 +138,7 @@ Cada entrada es un archivo `.md` cuyo nombre forma la dirección: `por-que-gento
 4. Escribir los apartados desde el segundo nivel (`##`): el título ya es el encabezado principal de la página.
 5. Guardar en `public/downloads/` los archivos que se puedan descargar y enlazarlos con `<a href="/downloads/archivo.zip" download>`. Los `.php` y `.sh` se guardan como `.txt`, porque el servidor no los sirve; `download="archivo.sh"` les devuelve su nombre.
 6. Quitar `isDraft: true` para publicarla. Los borradores no aparecen en la web.
-7. Ejecutar `npm test`, que avisa si falta la portada.
+7. Ejecutar `npm test`, que avisa si falta la portada o si una etiqueta no se escribe igual que en las demás entradas (`KVM`, no `kvm`).
 
 ### 3.3. Configuración del sitio y SEO
 
@@ -162,7 +162,7 @@ Los `layouts` definen la estructura base de las páginas. Los componentes (`/com
 
 Se emplea Tailwind CSS como sistema principal de estilos. Todas las páginas usan clases utilitarias para definir colores, márgenes, tipografía, espaciado y breakpoints. Gracias a su integración con Astro, los estilos son extremadamente rápidos y personalizables.
 
-`src/styles/global.css` define en `@layer base` los estilos de encabezados, párrafos y tablas.
+`src/styles/global.css` define en `@layer base` los estilos de encabezados, párrafos y tablas, y en `@layer components` la clase `running-text` de los artículos y los textos legales (ver `src/components/README.md`).
 
 ### 4.3. Principios de diseño responsive
 
@@ -184,7 +184,7 @@ El servidor valida campos, longitudes, aceptación de privacidad, honeypot, orig
 
 Configurar `PUBLIC_HCAPTCHA_SITEKEY` en `.env` antes de compilar. Registrar en hCaptcha los dominios que muestran el formulario. Sin sitekey, la interfaz muestra los medios alternativos de contacto y desactiva el envío. Sin JavaScript también queda desactivado y un aviso pide activarlo.
 
-Las variables de ejecución deben llegar al proceso PHP-FPM; PHP no carga `.env` automáticamente. Si falta alguna de las cuatro primeras, el formulario responde 503:
+Las variables de ejecución deben llegar al proceso PHP-FPM; PHP no carga `.env` automáticamente. Si falta alguna de las cuatro primeras o está en blanco, el formulario responde 503:
 
 - `CONTACT_HCAPTCHA_SITEKEY`: la misma sitekey pública usada al compilar.
 - `CONTACT_HCAPTCHA_SECRET`: secreto privado de hCaptcha, nunca una variable `PUBLIC_*`.
