@@ -18,7 +18,8 @@ async function check(t, files) {
 
 const noindex = '<meta name="robots" content="noindex, follow" />';
 const site = {
-  "index.html": '<a href="/año/#uso">Año</a> <img src="/logo.png" /> <code>&lt;a href="/example"&gt;</code>',
+  "index.html":
+    '<a href="/año/#uso">Año</a> <a href="/año/?q=a#uso">Año</a> <img src="/logo.png" /> <code>&lt;a href="/example"&gt;</code>',
   "año/index.html": '<h2 id="uso">Uso</h2> <a class="b" href="#uso">Uso</a> <a href="https://example.test/x">Fuera</a>',
   "404.html": noindex,
   "logo.png": "",
@@ -32,6 +33,7 @@ test("The build stops and names each page with a wrong link", async (t) => {
     ["/missing/", "/404.html: broken link to /missing/"],
     ["/a%C3%B1o", "/404.html: broken link to /a%C3%B1o"],
     ["/a%C3%B1o/#other", "/404.html: no section for /a%C3%B1o/#other"],
+    ["/missing/?q=a", "/404.html: broken link to /missing/?q=a"],
     ["#top", "/404.html: no section for #top"],
   ]) {
     await assert.rejects(check(t, { ...site, "404.html": `${noindex}<a href="${link}">x</a>` }), ({ message: text }) =>

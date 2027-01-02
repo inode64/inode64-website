@@ -140,6 +140,8 @@ Cada entrada es un archivo `.md` cuyo nombre forma la dirección: `por-que-gento
 6. Quitar `isDraft: true` para publicarla. Los borradores no aparecen en la web.
 7. Ejecutar `npm test`, que avisa si falta la portada o si una etiqueta no se escribe igual que en las demás entradas (`KVM`, no `kvm`).
 
+`/blog/buscar/` lista todas las entradas publicadas y las filtra en el navegador por título, resumen, fecha y etiquetas; no busca en el texto del artículo. Cada palabra encuentra las que empiezan igual (`src/utils/search.ts`). Al pie de un artículo, una etiqueta enlaza a esa búsqueda si la usa alguna otra entrada.
+
 ### 3.3. Configuración del sitio y SEO
 
 `src/config/seo-config.ts` reúne el título y la descripción de cada sección. Una página que no indica `image` ni `robots` usa el logotipo y `index, follow`.

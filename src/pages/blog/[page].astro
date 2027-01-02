@@ -1,4 +1,5 @@
 ---
+import BlogSearch from "@/components/blog/BlogSearch.astro";
 import TypedBlogPost from "@/components/blog/TypedBlogPost.astro";
 import Layout from "@/layouts/Layout.astro";
 import { seoConfig } from "@/config/seo-config";
@@ -25,6 +26,7 @@ const title = currentPage === 1 ? seoConfig.blog.title : `Blog, página ${curren
       Bienvenido a nuestro blog, donde compartimos ideas, consejos y las últimas novedades. Explora nuestros artículos y
       descubre contenido diseñado para inspirarte y mantenerte informado.
     </PageHeader>
+    <BlogSearch />
 
     <section>
       <h2 class="sr-only">Artículos</h2>

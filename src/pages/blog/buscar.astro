@@ -1,0 +1,72 @@
+---
+import BlogSearch from "@/components/blog/BlogSearch.astro";
+import PageContainer from "@/components/ui/PageContainer.astro";
+import PageHeader from "@/components/ui/PageHeader.astro";
+import { seoConfig } from "@/config/seo-config";
+import Layout from "@/layouts/Layout.astro";
+import { getPublishedPosts } from "@/utils/blog";
+import { formatDate } from "@/utils/formatter";
+import { blogPath } from "@/utils/url";
+
+const posts = await getPublishedPosts();
+---
+
+<Layout {...seoConfig.blogSearch}>
+  <PageContainer>
+    <PageHeader title="Buscar en el blog">
+      Todos los artículos, del más reciente al más antiguo. Escribe para buscar por título, resumen, fecha o etiqueta.
+    </PageHeader>
+    <BlogSearch />
+
+    <div class="mx-auto mt-8 max-w-3xl">
+      <p id="search-status" role="status" class="text-gray-600">{posts.length} artículos</p>
+      <ul id="search-results" class="divide-y divide-gray-200">
+        {posts.map(({ id, data }) => <li class="py-5">
+          <h2 class="my-0 text-lg">
+            <a href={`/blog/${id}/`} class="text-red-800 hover:underline">
+              {data.title}
+            </a>
+          </h2>
+          <p class="text-sm text-gray-600">{formatDate(data.date)}</p>
+          <p class="text-gray-700">{data.description}</p>
+          <p class="text-sm text-gray-600">{data.tags.join(" · ")}</p>
+        </li>)}
+      </ul>
+      <a href={blogPath} class="inline-block py-3 text-sm font-semibold text-red-800 hover:text-red-700">
+        ← Volver al blog
+      </a>
+    </div>
+  </PageContainer>
+</Layout>
+
+<script>
+  import { matches, searchable } from "@/utils/search";
+
+  document.addEventListener("astro:page-load", () => {
+    const input = document.querySelector<HTMLInputElement>("#blog-search");
+    const status = document.getElementById("search-status");
+    if (!input || !status) return;
+
+    const items = [...document.querySelectorAll<HTMLElement>("#search-results > li")].map((element) => ({
+      element,
+      text: searchable(element.textContent),
+    }));
+    const filter = () => {
+      let found = 0;
+      for (const { element, text } of items) {
+        element.hidden = !matches(text, input.value);
+        if (!element.hidden) found += 1;
+      }
+      status.textContent =
+        found === 0 ? "No hay artículos con ese texto" : `${found} ${found === 1 ? "artículo" : "artículos"}`;
+    };
+
+    input.value = new URLSearchParams(location.search).get("q") ?? "";
+    filter();
+    input.addEventListener("input", filter);
+    // Opening a result also fires this event, so going back shows the same results.
+    input.addEventListener("change", () => {
+      history.replaceState(history.state, "", `?${new URLSearchParams({ q: input.value })}`);
+    });
+  });
+</script>

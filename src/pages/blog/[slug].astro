@@ -5,7 +5,7 @@ import type { GetStaticPaths } from "astro";
 import Layout from "@/layouts/Layout.astro";
 import { siteConfig } from "@/config/site-config";
 import { getPublishedPosts } from "@/utils/blog";
-import { absoluteUrl, blogPath, organizationId } from "@/utils/url";
+import { absoluteUrl, blogPath, blogSearchPath, organizationId } from "@/utils/url";
 
 import PostByline from "@/components/blog/PostByline.astro";
 import { postImage } from "@/assets/images/blog/post";
@@ -15,11 +15,11 @@ export const getStaticPaths = (async () => {
 
   return visiblePosts.map((post) => ({
     params: { slug: post.id },
-    props: { post },
+    props: { post, otherTags: new Set(visiblePosts.flatMap(({ id, data }) => (id === post.id ? [] : data.tags))) },
   }));
 }) satisfies GetStaticPaths;
 
-const { post } = Astro.props;
+const { post, otherTags } = Astro.props;
 const frontmatter = post.data;
 const { Content } = await render(post);
 const cover = postImage(frontmatter.image);
@@ -81,10 +81,20 @@ const articleSchema = {
 
       <div class="mt-8">
         <div class="flex flex-wrap gap-2">
-          {frontmatter.tags.map((tag) => <span
-            class="inline-block bg-gray-200 text-gray-700 text-xs px-3 py-1 rounded-full"
-            >{tag}</span
-          >)}
+          {frontmatter.tags.map((tag) => {
+            const chip = "inline-block bg-gray-200 text-gray-700 text-xs px-3 py-1 rounded-full";
+            // A tag that no other post has would only find this one.
+            return otherTags.has(tag) ? (
+              <a
+                href={`${blogSearchPath}?${new URLSearchParams({ q: tag })}`}
+                class={`${chip} underline hover:bg-gray-300`}
+              >
+                {tag}
+              </a>
+            ) : (
+              <span class={chip}>{tag}</span>
+            );
+          })}
         </div>
       </div>
 

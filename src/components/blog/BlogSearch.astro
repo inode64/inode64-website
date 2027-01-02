@@ -1,0 +1,16 @@
+---
+import Button from "@/components/ui/Button.astro";
+import { blogSearchPath } from "@/utils/url";
+---
+
+<form role="search" action={blogSearchPath} class="mx-auto mt-8 flex max-w-xl gap-3">
+  <label for="blog-search" class="sr-only">Buscar en el blog</label>
+  <input
+    id="blog-search"
+    type="search"
+    name="q"
+    placeholder="Gentoo, KVM, seguridad…"
+    class="min-w-0 flex-1 rounded-md border border-gray-500 bg-white px-3 py-2 placeholder-gray-500"
+  />
+  <Button type="submit" text="Buscar" />
+</form>

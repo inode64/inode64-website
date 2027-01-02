@@ -30,6 +30,11 @@ export const seoConfig = {
     description:
       "Artículos y análisis sobre Linux, cloud, ciberseguridad, administración de sistemas y tendencias tecnológicas para optimizar su negocio.",
   },
+  blogSearch: {
+    title: "Buscar en el blog | INODE64",
+    description:
+      "Busca entre todos los artículos del blog de INODE64 sobre Linux, Gentoo, virtualización, redes, seguridad y desarrollo web.",
+  },
   partners: {
     title: "Alianzas Estratégicas y Partners Tecnológicos | INODE64",
     description:
