@@ -4,7 +4,7 @@ date: 2010-02-17
 description: Un resumen de la asistencia al I Congreso Abierto y Virtual 2010 en la Universitat Jaume I, destacando la participación de profesionales del sector TIC.
 author: Francisco Javier Félix Belmonte
 image: "asistencia-al-i-congreso-abierto-y-virtual-2020"
-tags: [mediterraneo, prensa, congreso]
+tags: [mediterráneo, prensa, congreso]
 isDraft: false
 ---
 

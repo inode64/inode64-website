@@ -4,7 +4,7 @@ date: 2011-10-15
 description: Un análisis detallado sobre el rendimiento de Python 2.6 y 2.7, comparando motores de plantillas como Django, Cheetah, Genshi, y más, con benchmarks y conclusiones clave.
 author: Francisco Javier Félix Belmonte
 image: "comparativa-python-26-vs-27"
-tags: [template engine, python, django, cheetah, kid, ghensi, mako, benchmark]
+tags: [template engine, python, django, cheetah, kid, genshi, mako, benchmark]
 isDraft: false
 ---
 

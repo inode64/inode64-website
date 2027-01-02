@@ -4,7 +4,7 @@ date: 2013-03-25
 description: Aprende cómo migrar máquinas virtuales de Microsoft Virtual PC a KVM, incluyendo pasos detallados para la conversión de imágenes y configuración de hardware.
 author: Francisco Javier Félix Belmonte
 image: "convertir-maquinas-virtuales-de-microsoft-virtual-pc-a-kvm"
-tags: [kvm, virtualización]
+tags: [KVM, virtualización]
 isDraft: false
 ---
 

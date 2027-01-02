@@ -41,7 +41,7 @@ export default function checkSite() {
         for (const [page, html] of pages) {
           // Only addresses inside a tag: the articles also show HTML as text.
           for (const [, url = ""] of html.matchAll(/<[a-z][^>]*? (?:href|src)="([/#][^"]*)"/g)) {
-            const [path = "", id] = decode(url).split("#");
+            const [path = "", id] = url.split("#").map(decode);
             const target = path === "" ? page : path;
             count += 1;
             // A page is only known by its address with the final slash, the one that needs no redirect.
