@@ -4,7 +4,6 @@ date: 2009-11-02
 description: Un análisis sobre el aumento de la ciberdelincuencia en Castellón durante noviembre de 2009, destacando la importancia de la educación digital y la seguridad en línea.
 author: Francisco Javier Félix Belmonte
 image: "reseña-en-el-periódico-mediterráneo"
-category: "prensa"
 tags: [mediterráneo, prensa, ciberdelincuencia]
 isDraft: false
 ---

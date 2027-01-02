@@ -4,7 +4,6 @@ date: 2013-06-06
 description: Estamos buscando un programador web con experiencia en PHP y tecnologías modernas, dispuesto a afrontar retos y demostrar sus habilidades en un entorno dinámico.
 author: Francisco Javier Félix Belmonte
 image: "buscamos-un-perfil-de-programador-web-en-php"
-category: "blog"
 tags: [Joomla, PHP]
 isDraft: false
 ---

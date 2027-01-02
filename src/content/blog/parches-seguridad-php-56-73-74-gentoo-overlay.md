@@ -4,7 +4,6 @@ date: 2026-10-31
 description: "Publicamos en el overlay de INODE64 actualizaciones para PHP 5.6, 7.3 y 7.4 frente a CVE-2026-109618 y CVE-2026-109619, con backports y parches para Gentoo."
 author: Francisco Javier Félix Belmonte
 image: "parches-seguridad-php-gentoo"
-category: "security"
 tags: [PHP, Gentoo, seguridad, overlay, backports, software libre]
 isDraft: false
 ---

@@ -4,7 +4,6 @@ date: 2027-01-01
 description: "fsledger vigila los archivos que elijas de un servidor Linux, guarda sus versiones en Git y registra quién hizo cada cambio cuando el sistema permite saberlo."
 author: Francisco Javier Félix Belmonte
 image: "fsledger"
-category: "blog"
 tags: [fsledger, seguridad, integridad de archivos, Git, Linux, auditoría, software libre]
 ---
 

@@ -4,7 +4,6 @@ date: 2025-05-20
 description: Hemos migrado con éxito nuestro sitio web desde Joomla 2.5 al moderno framework Astro, adoptando una arquitectura estática, moderna y eficiente.
 author: Francisco Javier Félix Belmonte
 image: "astro"
-category: "blog"
 tags: [Joomla, astro, website, migración, static-site]
 isDraft: false
 ---

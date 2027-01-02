@@ -4,7 +4,6 @@ date: 2025-07-27
 description: Asistencia a Euskal Party 2025, un evento destacado en el ámbito de la seguridad informática y la tecnología.
 author: Francisco Javier Félix Belmonte
 image: "euskal-party-2025"
-category: "blog"
 tags: [seguridad, ia, formación, tecnología]
 isDraft: false
 ---

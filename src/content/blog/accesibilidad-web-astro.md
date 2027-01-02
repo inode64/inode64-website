@@ -4,7 +4,6 @@ date: 2026-01-17
 description: Hemos adaptado nuestra web en Astro para cumplir con la accesibilidad, reforzando la navegación por teclado, la semántica y el contraste.
 author: Francisco Javier Félix Belmonte
 image: "astro"
-category: "blog"
 tags: [accesibilidad, astro, WCAG, usabilidad, web]
 isDraft: false
 ---

@@ -4,7 +4,6 @@ date: 2013-01-30
 description: Una recopilación de imágenes enviadas por nuestros clientes mostrando sus arbolitos de navidad mágicos, un detalle especial que sorprendió durante las fiestas de 2012.
 author: Francisco Javier Félix Belmonte
 image: "galería-de-arbolitos-de-navidad"
-category: "blog"
 tags: [navidad, inode64, arboles]
 isDraft: false
 ---

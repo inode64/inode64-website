@@ -4,7 +4,6 @@ date: 2012-12-12
 description: Reflexión sobre la experiencia vivida en la iWeekend Castellón 2012, destacando aprendizajes, propuestas de mejora y el impacto en la colaboración entre emprendedores.
 author: Francisco Javier Félix Belmonte
 image: "la-experiencia-de-la-iweekend-castellón-2012"
-category: "blog"
 tags: [iweekend, castellón]
 isDraft: false
 ---

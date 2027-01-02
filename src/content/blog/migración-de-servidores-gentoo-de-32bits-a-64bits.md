@@ -4,7 +4,6 @@ date: 2014-12-05
 description: Una guía detallada sobre cómo migrar servidores Gentoo de 32 bits a 64 bits, optimizando el rendimiento y aprovechando al máximo el hardware moderno.
 author: Francisco Javier Félix Belmonte
 image: "migración-de-servidores-gentoo-de-32bits-a-64bits"
-category: "seguridad"
 tags: [Gentoo, server]
 isDraft: false
 ---

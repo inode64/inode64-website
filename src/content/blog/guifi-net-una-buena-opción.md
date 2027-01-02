@@ -4,7 +4,6 @@ date: 2014-06-13
 description: Un análisis crítico sobre el estado actual de guifi.net, sus desafíos y propuestas para mejorar esta red libre y colaborativa.
 author: Francisco Javier Félix Belmonte
 image: "guifi-net-una-buena-opción"
-category: "blog"
 tags: [guifinet, internet, comunidad]
 isDraft: false
 ---

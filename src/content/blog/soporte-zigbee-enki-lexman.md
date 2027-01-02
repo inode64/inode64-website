@@ -4,7 +4,6 @@ date: 2025-09-22
 description: Nuevo dispositivo disponible para el ecosistema Zigbee2MQTT el motor tubular ENKI Lexman Ø40 mm 10 Nm, ideal para persianas y cortinas motorizadas.
 author: Francisco Javier Félix Belmonte
 image: "enki-lexman-wsd005"
-category: "blog"
 tags: [zigbee, zigbee2mqtt, domótica, iot, motor-tubular, adeo-wsd005, home-assistant]
 isDraft: false
 ---

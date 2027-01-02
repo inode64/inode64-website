@@ -4,7 +4,6 @@ date: 2012-06-18
 description: Descubre cómo los atacantes comprometen sitios Joomla, los métodos utilizados para modificar archivos críticos y cómo proteger tu sitio eliminando código malicioso y reforzando la seguridad.
 author: Francisco Javier Félix Belmonte
 image: "como-es-atacado-un-joomla-2-parte"
-category: "blog"
 tags: [Joomla, ataques, cms]
 isDraft: false
 ---

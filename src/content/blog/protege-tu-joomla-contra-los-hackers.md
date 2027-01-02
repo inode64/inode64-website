@@ -4,7 +4,6 @@ date: 2013-05-12
 description: Aprende cómo proteger tu sitio Joomla contra ataques de hackers mediante técnicas de seguridad y un script en bash que limita la escritura en archivos clave.
 author: Francisco Javier Félix Belmonte
 image: "protege-tu-joomla-contra-los-hackers"
-category: "Joomla"
 tags: [Joomla, seguridad]
 isDraft: false
 ---

@@ -5,7 +5,6 @@ author: INODE64
 description: "Selecciona un botón, guarda la petición con su selector CSS y comprueba el importe con dos descuentos distintos en una demo de UI Spec."
 tags: ["UI Spec", "desarrollo web", "accesibilidad", "código abierto"]
 image: "ui-spec-export"
-category: "blog"
 ---
 
 «Añade el importe al botón de pago» parece una petición clara hasta que hay dos botones o se aplica un descuento.

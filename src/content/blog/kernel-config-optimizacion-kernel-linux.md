@@ -4,7 +4,6 @@ date: 2026-03-11
 description: Publicamos kernel-config, un script en Bash para depurar, ajustar y mantener de forma reproducible la configuración de kernels Linux personalizados.
 author: Francisco Javier Félix Belmonte
 image: "kernel-config"
-category: "blog"
 tags: [Linux, kernel, Gentoo, GitHub, Bash, optimización]
 isDraft: false
 ---

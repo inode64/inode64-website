@@ -4,7 +4,6 @@ date: 2014-01-24
 description: Resumen de la 1ª jornada Vilaemprèn, destacando las actividades, el espíritu emprendedor y las oportunidades de networking para jóvenes de Vila-real.
 author: Francisco Javier Félix Belmonte
 image: "asistimos-a-las-jornadas-vilaemprèn"
-category: "blog"
 tags: [vilaemprèn, empresas, emprendedores]
 isDraft: false
 ---

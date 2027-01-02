@@ -4,7 +4,6 @@ date: 2012-02-29
 description: Aprende cómo instalar y utilizar los drivers de KVM para mejorar el rendimiento de máquinas virtuales Windows, con una guía detallada y enlaces útiles.
 author: Francisco Javier Félix Belmonte
 image: "drivers-de-kvm-para-windows"
-category: "blog"
 tags: [kvm, windows, maquinas virtuales]
 isDraft: false
 ---

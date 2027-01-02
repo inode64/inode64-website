@@ -4,7 +4,6 @@ date: 2025-05-23
 description: Asistimos al 25 aniversario de DK Assessors - TAX con una conferencia inspiradora de SalvaROCK, explorando la conexión entre el espíritu empresarial y la historia del rock.
 author: Francisco Javier Félix Belmonte
 image: "dks-25-aniversario"
-category: "blog"
 tags: [aniversario, empresas, inspiración, rock, SalvaROCK]
 isDraft: false
 ---

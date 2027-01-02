@@ -4,7 +4,6 @@ date: 2012-08-22
 description: Una fotografía capturada mientras trabajaba en un CPD, destacada en el artículo "Dos tercios de las firmas provinciales aún no protegen los datos personales" publicado en el periódico Mediterráneo el 20 de agosto de 2012.
 author: Francisco Javier Félix Belmonte
 image: "mediterráneo-fotografía-en-cpd-trabajando"
-category: "prensa"
 tags: [mediterráneo, cpd]
 isDraft: false
 ---

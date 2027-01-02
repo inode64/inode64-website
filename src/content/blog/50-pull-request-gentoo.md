@@ -5,7 +5,6 @@ author: Francisco Javier Félix Belmonte
 description: "Celebramos haber pasado los 50 PRs a Gentoo y presentamos nuestro overlay público."
 tags: ["Gentoo", "inode64", "overlay", "ebuilds", "open source"]
 image: "gentoo-50-prs-inode64"
-category: "blog"
 ---
 
 ## Hemos superado los **50 pull requests** a Gentoo 🎉

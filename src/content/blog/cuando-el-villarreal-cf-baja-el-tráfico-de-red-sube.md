@@ -4,7 +4,6 @@ date: 2012-05-23
 description: Un análisis del impacto en redes sociales y tráfico web tras el descenso del Villarreal CF a la segunda división, destacando cómo las noticias negativas generan mayor interacción.
 author: Francisco Javier Félix Belmonte
 image: "cuando-el-villarreal-cf-baja-el-tráfico-de-red-sube"
-category: "blog"
 tags: [villarreal cf, red, trafico]
 isDraft: false
 ---

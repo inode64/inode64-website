@@ -4,7 +4,6 @@ date: 2014-03-13
 description: Análisis de una grave vulnerabilidad en Virtuemart 1.1.4 a 1.1.9 que permite el envío masivo de correos, incluyendo detalles técnicos, solución propuesta y recomendaciones para mitigar el problema.
 author: Francisco Javier Félix Belmonte
 image: "problema-de-seguridad-con-virtuemart-1-1-4-a-1-1-9-de-envió-masivo-de-correo"
-category: "seguridad"
 tags: [seguridad, Joomla, virtuemart]
 isDraft: false
 ---

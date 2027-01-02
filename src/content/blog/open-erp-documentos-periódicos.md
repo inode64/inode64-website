@@ -4,7 +4,6 @@ date: 2012-08-22
 description: Aprende cómo configurar documentos periódicos en Open ERP para automatizar la facturación de servicios o productos de manera eficiente.
 author: Francisco Javier Félix Belmonte
 image: "open-erp-documentos-periódicos"
-category: "blog"
 tags: [openerp, documentos, automatizaciones]
 isDraft: false
 ---

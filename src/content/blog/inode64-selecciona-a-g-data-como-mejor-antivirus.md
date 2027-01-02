@@ -4,7 +4,6 @@ date: 2014-06-13
 description: Comparativa de varias soluciones antivirus en la que G-Data Antivirus resulta la más equilibrada entre protección y rendimiento.
 author: Francisco Javier Félix Belmonte
 image: "inode64-selecciona-a-g-data-como-mejor-antivirus"
-category: "blog"
 tags: [antivirus, g-data, comparativa]
 isDraft: false
 ---

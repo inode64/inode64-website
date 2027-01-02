@@ -4,7 +4,6 @@ date: 2026-08-27
 description: Cómo migramos nuestro servidor de inferencia local a ROCm 10 en Gentoo, por qué la generación cayó un 30 % (los HIP graphs) y qué sirvió y qué no para recuperar y superar el rendimiento anterior.
 author: Francisco Javier Félix Belmonte
 image: "llama-cpp-rocm-10-radeon-r9700"
-category: "blog"
 tags: [Linux, Gentoo, ROCm, AMD, llama.cpp, IA, rendimiento, overlay, llvm 23]
 isDraft: false
 ---

@@ -4,7 +4,6 @@ date: 2026-12-29
 description: "netbrida lee y gestiona equipos de red de muchas marcas desde la terminal o con un asistente de IA, y tú decides qué se puede hacer en cada uno."
 author: Francisco Javier Félix Belmonte
 image: "netbrida"
-category: "blog"
 tags: [netbrida, redes, switches, SNMP, SAI, MCP, seguridad, software libre]
 ---
 

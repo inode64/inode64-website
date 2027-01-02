@@ -4,7 +4,6 @@ date: 2026-12-27
 description: "Sermo comprueba los servicios de un servidor Linux como los usan sus clientes y se niega a reiniciar uno cuando eso lo dejaría caído. Qué hace y cómo probarlo sin riesgo."
 author: Francisco Javier Félix Belmonte
 image: "sermo"
-category: "blog"
 tags: [Sermo, Linux, monitorización, systemd, OpenRC, alta disponibilidad, software libre]
 ---
 

@@ -4,7 +4,6 @@ date: 2014-10-05
 description: Un evento tecnológico único que combina videojuegos, seguridad informática y gestión de proyectos, con charlas y talleres para profesionales y aficionados.
 author: Francisco Javier Félix Belmonte
 image: "inode64-colabora-en-lan-party-vilanet-2014-9-12-octubre-2014"
-category: "blog"
 tags: [vilanet, inode64, lan]
 isDraft: false
 ---

@@ -4,7 +4,6 @@ date: 2013-04-26
 description: Exploramos las ventajas de usar Gentoo en servidores, destacando su flexibilidad, optimización y control en actualizaciones y dependencias.
 author: Francisco Javier Félix Belmonte
 image: "por-que-gentoo"
-category: "blog"
 tags: [Gentoo, benchmark]
 isDraft: false
 ---

@@ -4,7 +4,6 @@ date: 2013-06-09
 description: Una guía sencilla para migrar de MySQL a MariaDB en Gentoo, destacando los pasos clave y consejos para optimizar el rendimiento.
 author: Francisco Javier Félix Belmonte
 image: "migrando-a-mariadb-en-gentoo"
-category: "blog"
 tags: [Gentoo, mysql, benchmark]
 isDraft: false
 ---

@@ -4,7 +4,6 @@ date: 2026-11-11
 description: 'Medimos 24 compilaciones de PHP 8.4 y 8.5 con GCC y Clang. Los ebuilds de nuestro overlay ganan un 2 % en WordPress, Symfony y Joomla con USE="lto pgo"; con un perfil entrenado con las propias aplicaciones, alrededor del 5 %.'
 author: Francisco Javier Félix Belmonte
 image: "php-pgo-lto-gentoo"
-category: "blog"
 tags: [PHP, Gentoo, rendimiento, PGO, LTO, overlay, software libre]
 isDraft: false
 ---

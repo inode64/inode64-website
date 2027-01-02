@@ -4,7 +4,6 @@ date: 2010-06-04
 description: Una guía detallada sobre las mejores prácticas en programación web utilizando XHTML, destacando sus ventajas, reglas y diferencias clave con HTML.
 author: Francisco Javier Félix Belmonte
 image: "buenas-practicas-en-programación-web-xhtml"
-category: "blog"
 tags: [xhtml, clean code]
 isDraft: false
 ---

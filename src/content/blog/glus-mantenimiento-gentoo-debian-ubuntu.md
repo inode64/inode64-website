@@ -4,7 +4,6 @@ date: 2026-12-30
 description: "glus revisa un Gentoo en una sola pantalla, lo actualiza sin que tengas que vigilarlo y envía un resumen de lo que ha fallado. También mantiene Debian y Ubuntu."
 author: Francisco Javier Félix Belmonte
 image: "glus"
-category: "blog"
 tags: [glus, Gentoo, Portage, Debian, Ubuntu, actualizaciones, software libre]
 ---
 

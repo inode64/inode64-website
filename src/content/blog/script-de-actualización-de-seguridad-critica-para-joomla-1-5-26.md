@@ -4,7 +4,6 @@ date: 2013-08-04
 description: Descubre cómo solucionar un grave problema de seguridad en Joomla 1.5.26 con un script diseñado para proteger tus servidores y mantener tus sitios seguros.
 author: Francisco Javier Félix Belmonte
 image: "script-de-actualización-de-seguridad-critica-para-joomla-1-5-26"
-category: "seguridad"
 tags: [Joomla, seguridad]
 isDraft: false
 ---

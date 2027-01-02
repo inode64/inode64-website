@@ -4,7 +4,6 @@ date: 2027-01-02
 description: "virtkeep copia solo lo que ha cambiado en una máquina virtual QEMU/KVM en marcha y permite recuperar un archivo sin restaurar el disco entero. Cómo funciona y qué límites tiene."
 author: Francisco Javier Félix Belmonte
 image: "virtkeep"
-category: "blog"
 tags: [virtkeep, KVM, QEMU, libvirt, Restic, copias de seguridad, virtualización, software libre]
 ---
 

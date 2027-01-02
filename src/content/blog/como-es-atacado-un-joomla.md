@@ -4,7 +4,6 @@ date: 2012-06-03
 description: Descubre cómo los atacantes explotan vulnerabilidades en Joomla y aprende a proteger tu web corporativa con consejos prácticos y ejemplos reales.
 author: Francisco Javier Félix Belmonte
 image: "como-es-atacado-un-joomla"
-category: "blog"
 tags: [Joomla, ataques, seguridad]
 isDraft: false
 ---
