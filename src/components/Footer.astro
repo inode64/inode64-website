@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import logo from "@/assets/images/brand/logo.webp";
-import { icons } from "@/assets/icons";
+import { icon } from "@/assets/icons";
 import services from "@/data/services.json";
 import ObfuscatedContact from "@/components/ObfuscatedContact.astro";
 
@@ -10,11 +10,11 @@ const whatsappNumber = import.meta.env.WHATSAPP_NUMBER;
 
 const socialIconClass = "transition duration-200 hover:brightness-120";
 const socialLinks = [
-  { href: "https://www.linkedin.com/in/ffelix/", icon: icons.linkedin, name: "LinkedIn" },
-  { href: "https://www.youtube.com/user/inode64", icon: icons.youtube, name: "YouTube" },
-  { href: "https://twitter.com/inode64", icon: icons.twitter, name: "Twitter" },
-  { href: "https://github.com/inode64", icon: icons.github, name: "GitHub" },
-  { href: "https://www.flickr.com/photos/inode64/", icon: icons.flickr, name: "Flickr" },
+  { href: "https://www.linkedin.com/in/ffelix/", icon: icon("linkedin"), name: "LinkedIn" },
+  { href: "https://www.youtube.com/user/inode64", icon: icon("youtube"), name: "YouTube" },
+  { href: "https://twitter.com/inode64", icon: icon("twitter"), name: "Twitter" },
+  { href: "https://github.com/inode64", icon: icon("github"), name: "GitHub" },
+  { href: "https://www.flickr.com/photos/inode64/", icon: icon("flickr"), name: "Flickr" },
 ];
 
 const linkColumns = [
@@ -64,7 +64,7 @@ const legalLinkClass = "inline-block text-red-800 underline transition hover:tex
             <ObfuscatedContact
               value={`https://wa.me/${whatsappNumber}`}
               type="link"
-              imageSrc={icons.whatsapp.src}
+              imageSrc={icon("whatsapp").src}
               imageAlt="WhatsApp"
               imageClass={socialIconClass}
             />
@@ -92,21 +92,21 @@ const legalLinkClass = "inline-block text-red-800 underline transition hover:tex
 
           <ul class="mt-8 space-y-4 text-sm">
             <li class={`items-center ${contactItemClass}`}>
-              <Image src={icons.mail} alt="" class="max-w-6" />
+              <Image src={icon("mail")} alt="" class="max-w-6" />
               <span class="flex-1 text-gray-700">
                 <ObfuscatedContact value={import.meta.env.SENDER_CONTACT_EMAIL} type="email" />
               </span>
             </li>
 
             <li class={`items-center ${contactItemClass}`}>
-              <Image src={icons.phone} alt="" class="max-w-6" />
+              <Image src={icon("phone")} alt="" class="max-w-6" />
               <span class="flex-1 text-gray-700">
                 <ObfuscatedContact value={import.meta.env.PHONE_NUMBER} type="phone" />
               </span>
             </li>
 
             <li class={`items-start ${contactItemClass}`}>
-              <Image src={icons.location} alt="" class="max-w-6" />
+              <Image src={icon("location")} alt="" class="max-w-6" />
               <address class="-mt-0.5 flex-1 text-gray-700 not-italic">{import.meta.env.PUBLIC_ADDRESS}</address>
             </li>
           </ul>

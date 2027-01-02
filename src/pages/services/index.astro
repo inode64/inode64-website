@@ -4,7 +4,7 @@ import Layout from "@/layouts/Layout.astro";
 import { seoConfig } from "@/config/seo-config";
 import services from "@/data/services.json";
 import Button from "@/components/ui/Button.astro";
-import { serviceImages } from "@/assets/images/services";
+import { serviceImage } from "@/assets/images/services";
 import PageContainer from "@/components/ui/PageContainer.astro";
 import PageHeader from "@/components/ui/PageHeader.astro";
 ---
@@ -20,7 +20,7 @@ import PageHeader from "@/components/ui/PageHeader.astro";
     >
       {services.map((service) => <div class="relative border border-gray-100 rounded-lg mb-4">
         <Image
-          src={serviceImages[service.imageName]}
+          src={serviceImage(service.imageName)}
           format="webp"
           class="h-50 w-full object-cover rounded-t-lg"
           loading="lazy"

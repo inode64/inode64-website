@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import { clientLogos } from "@/assets/images/clients";
+import { clientLogo } from "@/assets/images/clients";
 import clients from "@/data/clients.json";
 
 const logoSizes: Record<string, string> = {
@@ -29,7 +29,7 @@ const logoSizes: Record<string, string> = {
         const Wrapper = url ? "a" : "div";
         return <Wrapper href={url}>
           <Image
-            src={clientLogos[logo]}
+            src={clientLogo(logo)}
             format="webp"
             class={`${logoSizes[logo] ?? "h-28"} w-full object-contain`}
             loading="lazy"

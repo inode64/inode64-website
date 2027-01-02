@@ -4,7 +4,7 @@ import type { GetStaticPaths } from "astro";
 import Layout from "@/layouts/Layout.astro";
 import services from "@/data/services.json";
 import { siteConfig } from "@/config/site-config";
-import { serviceImages } from "@/assets/images/services";
+import { serviceImage } from "@/assets/images/services";
 import { absoluteUrl, organizationId } from "@/utils/url";
 import PageContainer from "@/components/ui/PageContainer.astro";
 
@@ -16,7 +16,7 @@ export const getStaticPaths = (() =>
 
 const { title, shortDescription, longDescription, details, imageName, keywords, price, priceUnit } =
   Astro.props.service;
-const image = serviceImages[imageName];
+const image = serviceImage(imageName);
 const pageUrl = Astro.url.href;
 const serviceSchema = {
   "@type": "Service",

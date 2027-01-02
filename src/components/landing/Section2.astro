@@ -1,11 +1,11 @@
 ---
 import Button from "@/components/ui/Button.astro";
 import { Image } from "astro:assets";
-import { icons } from "@/assets/icons";
+import { icon } from "@/assets/icons";
 
 const solutions = [
   {
-    icon: icons.loading,
+    icon: icon("loading"),
     title: "Administración de Sistemas",
     description: "Gestión, configuración y mantenimiento de servidores y redes empresariales.",
     features: [
@@ -15,7 +15,7 @@ const solutions = [
     ],
   },
   {
-    icon: icons.lock,
+    icon: icon("lock"),
     title: "Hospedaje Web Profesional",
     description: "Soluciones de hosting seguras, rápidas y escalables para tu empresa.",
     features: [
@@ -25,7 +25,7 @@ const solutions = [
     ],
   },
   {
-    icon: icons.cloud,
+    icon: icon("cloud"),
     title: "Servicios en la Nube",
     description: "Infraestructura cloud para almacenamiento, gestión de datos y aplicaciones empresariales.",
     features: [
@@ -35,7 +35,7 @@ const solutions = [
     ],
   },
   {
-    icon: icons.finger,
+    icon: icon("finger"),
     title: "Mantenimiento de Software y Hardware",
     description: "Soporte técnico especializado para garantizar el funcionamiento de tus equipos y sistemas.",
     features: [

@@ -1,3 +1,4 @@
+// @ts-check
 import { glob, stat, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -5,8 +6,9 @@ import sharp from "sharp";
 
 // Compression is lossy: always read the original from public/ and write only to the build output,
 // so the originals are kept and repeated builds do not degrade the images.
+/** @returns {import("astro").AstroIntegration} */
 export default function optimizeImages() {
-  let publicDir;
+  let publicDir = "";
 
   return {
     name: "optimize-images",

@@ -2,24 +2,24 @@
 import { seoConfig } from "@/config/seo-config";
 import Layout from "@/layouts/Layout.astro";
 import { Image } from "astro:assets";
-import { icons } from "@/assets/icons";
+import { icon } from "@/assets/icons";
 import about from "@/assets/images/about/about.svg";
 import PageContainer from "@/components/ui/PageContainer.astro";
 import PageHeader from "@/components/ui/PageHeader.astro";
 
 const strengths = [
   {
-    icon: icons.cloudAbout,
+    icon: icon("cloudAbout"),
     title: "Gestión y despliegue eficiente.",
     text: "Implementamos estrategias efectivas para asegurar un funcionamiento óptimo de tus sistemas tecnológicos.",
   },
   {
-    icon: icons.lockAbout,
+    icon: icon("lockAbout"),
     title: "Seguridad garantizada con certificados SSL.",
     text: "Protegemos tus datos y los de tus clientes mediante estándares de seguridad de alto nivel.",
   },
   {
-    icon: icons.driveAbout,
+    icon: icon("driveAbout"),
     title: "Copias de seguridad automatizadas para tus datos.",
     text: "Aseguramos la continuidad de tu negocio con respaldos regulares y seguros.",
   },
@@ -98,7 +98,7 @@ const customServices = [
             </p>
             <ul role="list" class="mt-8 space-y-8 text-gray-600">
               {customServices.map(({ title, text }) => <li class="flex gap-x-3">
-                <Image src={icons.circleAbout} alt="" class="size-8" />
+                <Image src={icon("circleAbout")} alt="" class="size-8" />
                 <span> <strong class="font-semibold text-gray-900">{title}</strong> {text} </span>
               </li>)}
             </ul>

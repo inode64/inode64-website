@@ -1,6 +1,8 @@
+// @ts-check
 import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 import sitemap from "@astrojs/sitemap";
+import checkSite from "./scripts/check-site.js";
 import optimizeImages from "./scripts/optimize-images.js";
 
 // These pages ask search engines not to index them, so the sitemap must not list them.
@@ -30,5 +32,6 @@ export default defineConfig({
     sitemap({
       filter: (page) => !noindexPages.includes(new URL(page).pathname),
     }),
+    checkSite(),
   ],
 });

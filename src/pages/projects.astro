@@ -2,7 +2,7 @@
 import { Image } from "astro:assets";
 import Layout from "@/layouts/Layout.astro";
 import { seoConfig } from "@/config/seo-config";
-import { porfolioImages } from "@/assets/images/porfolio";
+import { porfolioImage } from "@/assets/images/porfolio";
 import projects from "@/data/projects.json";
 import PageContainer from "@/components/ui/PageContainer.astro";
 import PageHeader from "@/components/ui/PageHeader.astro";
@@ -17,7 +17,7 @@ import PageHeader from "@/components/ui/PageHeader.astro";
     <div class="mx-auto mt-5 grid max-w-2xl grid-cols-1 gap-x-25 gap-y-16 pt-6 sm:pt-10 lg:max-w-5xl lg:grid-cols-2">
       {projects.map((project) => <article class="group">
         <Image
-          src={porfolioImages[project.screenshot]}
+          src={porfolioImage(project.screenshot)}
           format="webp"
           alt={project.name}
           class="h-56 w-full rounded-xl object-cover shadow-xl transition group-hover:grayscale-60"

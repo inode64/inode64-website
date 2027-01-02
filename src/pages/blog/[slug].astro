@@ -8,7 +8,7 @@ import { getPublishedPosts } from "@/utils/blog";
 import { absoluteUrl, organizationId } from "@/utils/url";
 
 import PostByline from "@/components/blog/PostByline.astro";
-import { postImages } from "@/assets/images/blog/post";
+import { postImage } from "@/assets/images/blog/post";
 
 export const getStaticPaths = (async () => {
   const visiblePosts = await getPublishedPosts();
@@ -22,7 +22,7 @@ export const getStaticPaths = (async () => {
 const { post } = Astro.props;
 const frontmatter = post.data;
 const { Content } = await render(post);
-const cover = postImages[frontmatter.image];
+const cover = postImage(frontmatter.image);
 // Social networks reject SVG and files of several megabytes.
 const socialImage = await getImage({
   src: cover,

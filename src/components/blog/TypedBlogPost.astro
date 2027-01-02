@@ -1,12 +1,12 @@
 ---
 import { Image } from "astro:assets";
-import { postImages } from "@/assets/images/blog/post";
+import { postImage } from "@/assets/images/blog/post";
 import PostByline from "@/components/blog/PostByline.astro";
 import type { BlogPost } from "@/utils/blog";
 
 interface Props {
   post: BlogPost;
-  class?: string;
+  class?: string | undefined;
 }
 
 const { post, class: className } = Astro.props;
@@ -22,7 +22,7 @@ const frontmatter = post.data;
   <a href={`/blog/${post.id}/`}>
     <div class="group">
       <Image
-        src={postImages[frontmatter.image]}
+        src={postImage(frontmatter.image)}
         class="w-full rounded-t-lg bg-gray-100 object-cover max-h-48 border-b border-b-gray-100"
         loading="lazy"
         alt=""

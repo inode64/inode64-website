@@ -1,10 +1,14 @@
-type ImageModule = { default: ImageMetadata };
+type ImageModules = Record<string, { default: ImageMetadata }>;
 
-export function toImageMap(globResult: Record<string, ImageModule>): Record<string, ImageMetadata> {
-  return Object.fromEntries(
-    Object.entries(globResult).map(([path, mod]) => {
-      const name = path.split("/").pop()?.split(".")[0] ?? "";
-      return [name, mod.default];
-    }),
+// A wrong name stops the build here because Astro's own message does not tell which image is missing.
+export function imageFinder(modules: ImageModules): (name: string) => ImageMetadata {
+  const images = new Map(
+    Object.entries(modules).map(([path, module]) => [path.replace(/^.*\/|\.[^.]*$/g, ""), module.default]),
   );
+
+  return (name) => {
+    const image = images.get(name);
+    if (!image) throw new Error(`There is no image named "${name}"`);
+    return image;
+  };
 }

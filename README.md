@@ -92,7 +92,7 @@ Esto iniciará el servidor de desarrollo en `http://localhost:4321`
 │   ├── pages/                # Páginas del sitio (rutas)
 │   ├── styles/               # Estilos base y configuración de Tailwind CSS
 │   └── utils/                # Funciones compartidas
-├── scripts/                  # Optimización de imágenes y comprobación del blog
+├── scripts/                  # Optimización de imágenes y comprobación del blog y de la web generada
 ├── tests/                    # Pruebas
 ├── astro.config.mjs          # Configuración de Astro
 ├── composer.json             # Dependencias PHP del formulario
@@ -109,6 +109,9 @@ npm run format:check  # Comprueba el formato con Prettier
 npm run format        # Corrige el formato
 ```
 
+`npm run build` comprueba además la web generada con `scripts/check-site.js`. Se detiene si un enlace interno lleva a una
+página, un archivo o un apartado que no existe, o si el sitemap y la etiqueta `robots` de una página no coinciden.
+
 Las pruebas del formulario necesitan PHP 8.4.1 o posterior y las dependencias de Composer (apartado 5.3). Si el PHP
 predeterminado es anterior, indicar otro con `PHP_BINARY=/usr/bin/php8.4 npm test`.
 
@@ -123,7 +126,7 @@ En `.prettierrc`, `astroCompressHTML` debe corresponder a `compressHTML` de `ast
 
 Contienen información de servicios, proyectos, preguntas frecuentes, recursos, etc. Son editables y permiten actualizar el contenido fácilmente sin tocar los componentes.
 
-Los campos `image`, `imageName`, `logo` y `screenshot` contienen el nombre, sin extensión, de una imagen de `src/assets/images/`: `partners/`, `services/`, `clients/` y `porfolio/`, respectivamente.
+Los campos `image`, `imageName`, `logo` y `screenshot` contienen el nombre, sin extensión, de una imagen de `src/assets/images/`: `partners/`, `services/`, `clients/` y `porfolio/`, respectivamente. Si la imagen no existe, el build se detiene e indica su nombre.
 
 ### 3.2. Entradas del blog (/src/content/blog/)
 
@@ -141,11 +144,11 @@ Cada entrada es un archivo `.md` cuyo nombre forma la dirección: `por-que-gento
 
 `src/config/seo-config.ts` reúne el título y la descripción de cada sección. Una página que no indica `image` ni `robots` usa el logotipo y `index, follow`.
 
-Una página con `noindex` en `robots` debe figurar también en `noindexPages`, en `astro.config.mjs`, para que el sitemap no la incluya.
+Una página con `noindex` en `robots` debe figurar también en `noindexPages`, en `astro.config.mjs`, para que el sitemap no la incluya. Si falta, el build se detiene.
 
 ### 3.4. Enlaces internos
 
-Terminan en barra (`/about/`), también en el blog y en los archivos JSON. Sin ella, Apache responde con una redirección y `npm run dev`, con un error 404.
+Terminan en barra (`/about/`), también en el blog y en los archivos JSON. Sin ella, Apache responde con una redirección y `npm run dev`, con un error 404. El build rechaza los que no la llevan.
 
 ---
 
