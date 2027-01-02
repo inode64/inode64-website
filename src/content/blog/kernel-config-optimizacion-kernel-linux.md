@@ -8,6 +8,8 @@ tags: [Linux, kernel, Gentoo, GitHub, Bash, optimización]
 isDraft: false
 ---
 
+> **Actualización (enero de 2027):** kernel-config está escrito en Python desde diciembre de 2026 y el script `kernel-config.sh` ya no existe. Las órdenes de esta entrada son las de la primera versión. Consulta las actuales en [su ficha](/open-source/kernel-config/) y en la [guía de inicio](https://github.com/inode64/kernel-config#quick-start), en inglés.
+
 En _inode64_ hemos publicado un nuevo proyecto en GitHub: [**kernel-config**](https://github.com/inode64/kernel-config), una herramienta pensada para simplificar la **optimización y configuración del kernel de Linux** cuando ya partimos de un `.config` existente.
 
 El objetivo no es generar un kernel desde cero, sino ofrecer una forma **pragmática y repetible** de limpiar opciones que no aportan valor en un sistema concreto y ajustar parámetros habituales según el tipo de máquina o carga de trabajo.
