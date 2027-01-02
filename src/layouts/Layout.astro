@@ -72,10 +72,11 @@ const webPageSchema = {
   inLanguage: lang,
 };
 
+// A "</script>" in a title or description would otherwise end the element early.
 const structuredDataJson = JSON.stringify({
   "@context": "https://schema.org",
   "@graph": [organizationSchema, websiteSchema, webPageSchema, ...structuredData],
-});
+}).replaceAll("<", "\\u003c");
 ---
 
 <!doctype html>

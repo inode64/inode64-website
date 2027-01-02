@@ -88,5 +88,10 @@ const links = [
       document.getElementById("menu-toggle")?.addEventListener("click", () => menu?.showModal());
       document.getElementById("menu-close")?.addEventListener("click", () => menu?.close());
     });
+
+    // From this width, Tailwind's lg, the header shows the links itself. Turning a tablet must not leave the menu open.
+    matchMedia("(width >= 64rem)").addEventListener("change", () => {
+      document.querySelector<HTMLDialogElement>("#mobile-menu")?.close();
+    });
   </script>
 </header>

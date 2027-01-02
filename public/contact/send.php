@@ -12,11 +12,9 @@ function env_value(string $name, ?string $default = null): ?string
     if ($value === false && isset($_SERVER[$name])) {
         $value = (string) $_SERVER[$name];
     }
-    if ($value === false || $value === '') {
-        return $default;
-    }
+    $value = trim((string) $value);
 
-    return trim((string) $value);
+    return $value === '' ? $default : $value;
 }
 
 function wants_json(): bool

@@ -240,9 +240,11 @@ test("request and field lengths are bounded", async (t) => {
 
 test("unconfigured captcha fails closed without exposing configuration details", async (t) => {
   const request = await fixture(t);
-  const response = await request({ fields: validFields });
-  assert.equal(response.status, 503);
-  assert.equal(response.body.message, "El formulario no está disponible temporalmente.");
+  for (const env of [{}, { CONTACT_HCAPTCHA_SECRET: " ", CONTACT_HCAPTCHA_SITEKEY: " " }]) {
+    const response = await request({ fields: validFields, env });
+    assert.equal(response.status, 503);
+    assert.equal(response.body.message, "El formulario no está disponible temporalmente.");
+  }
 });
 
 test("missing captcha token is rejected before any external request", async (t) => {
