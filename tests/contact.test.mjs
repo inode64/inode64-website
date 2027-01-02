@@ -142,17 +142,28 @@ async function fakeMailServer(t) {
   return { messages, dsn: `smtp://127.0.0.1:${await listen(t, server)}?auto_tls=false` };
 }
 
-function mailEnvironment(dsn) {
-  return {
-    MAILER_DSN: dsn,
-    CONTACT_FORM_TO_EMAIL: "destino@example.test",
-    CONTACT_FORM_FROM_EMAIL: "web@example.test",
-  };
-}
-
 function decodeQuotedPrintable(text) {
   const bytes = text.replace(/=\n/g, "").replace(/=([0-9A-F]{2})/g, (_, hex) => String.fromCharCode(`0x${hex}`));
   return Buffer.from(bytes, "latin1").toString("utf8");
+}
+
+async function deliver(t, fields) {
+  const request = await fixture(t);
+  const captcha = await fakeCaptcha(t, 200, { success: true });
+  const mail = await fakeMailServer(t);
+  const response = await request({
+    fields: { ...validFields, "h-captcha-response": "token", ...fields },
+    ini: captcha.ini,
+    env: {
+      ...captcha.env,
+      MAILER_DSN: mail.dsn,
+      CONTACT_FORM_TO_EMAIL: "destino@example.test",
+      CONTACT_FORM_FROM_EMAIL: "web@example.test",
+    },
+  });
+  assert.deepEqual([response.status, response.body.success], [200, true], response.log);
+  assert.equal(mail.messages.length, 1);
+  return { message: decodeQuotedPrintable(mail.messages[0]), captchaRequests: captcha.requests };
 }
 
 test("GET is rejected as JSON", async (t) => {
@@ -280,16 +291,8 @@ test("unavailable rate limit storage fails closed", async (t) => {
 });
 
 test("a valid request is delivered with the visitor's data", async (t) => {
-  const request = await fixture(t);
-  const captcha = await fakeCaptcha(t, 200, { success: true });
-  const mail = await fakeMailServer(t);
-  const response = await request({
-    fields: { ...validFields, mensaje: "Primera línea\r\nSegunda línea", "h-captcha-response": "token" },
-    ini: captcha.ini,
-    env: { ...captcha.env, ...mailEnvironment(mail.dsn) },
-  });
-  assert.deepEqual([response.status, response.body.success], [200, true], response.log);
-  assert.deepEqual(captcha.requests, [
+  const { message, captchaRequests } = await deliver(t, { mensaje: "Primera línea\r\nSegunda línea" });
+  assert.deepEqual(captchaRequests, [
     {
       host: "api.hcaptcha.com",
       url: "/siteverify",
@@ -299,8 +302,6 @@ test("a valid request is delivered with the visitor's data", async (t) => {
       remoteip: "192.0.2.1",
     },
   ]);
-  assert.equal(mail.messages.length, 1);
-  const message = decodeQuotedPrintable(mail.messages[0]);
   assert.match(message, /^From: INODE64 <web@example\.test>$/m);
   assert.match(message, /^To: destino@example\.test$/m);
   assert.match(message, /^Reply-To: Prueba Local <test@example\.invalid>$/m);
@@ -313,22 +314,11 @@ test("a valid request is delivered with the visitor's data", async (t) => {
 });
 
 test("a single-line field cannot add lines to the message", async (t) => {
-  const request = await fixture(t);
-  const captcha = await fakeCaptcha(t, 200, { success: true });
-  const mail = await fakeMailServer(t);
-  const response = await request({
-    fields: {
-      ...validFields,
-      nombre: "Prueba\nEmail: otro@example.test",
-      apellidos: "Local\nTeléfono: 999",
-      phone: "000\r\nIP: 203.0.113.9",
-      "h-captcha-response": "token",
-    },
-    ini: captcha.ini,
-    env: { ...captcha.env, ...mailEnvironment(mail.dsn) },
+  const { message } = await deliver(t, {
+    nombre: "Prueba\nEmail: otro@example.test",
+    apellidos: "Local\nTeléfono: 999",
+    phone: "000\r\nIP: 203.0.113.9",
   });
-  assert.equal(response.status, 200, response.log);
-  const message = decodeQuotedPrintable(mail.messages[0]);
   assert.match(
     message,
     /^Nombre: Prueba Email: otro@example\.test Local Teléfono: 999\nEmail: test@example\.invalid\nTeléfono: 000 IP: /m,
