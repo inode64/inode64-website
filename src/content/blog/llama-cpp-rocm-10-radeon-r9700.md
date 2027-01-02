@@ -64,7 +64,7 @@ Resuelve limpio con 0 backtracks. Solo falló `llvm-runtimes/openmp-23.1.0`, y p
 
 Con todo instalado, `llama-cpp` recompilado contra ROCm 10 y LLVM 23, el benchmark dio esto:
 
-|                               | ROCm 7.2.4 (llvm22) | ROCm 10.0.0 (llvm23) |
+| Prueba                        | ROCm 7.2.4 (llvm22) | ROCm 10.0.0 (llvm23) |
 | ----------------------------- | ------------------- | -------------------- |
 | Generación con sampling       | 37,7                | 27,5                 |
 | Tras un prompt de 1600 tokens | 46,3 (±0,1)         | 26,9 (±1,9)          |

@@ -192,6 +192,17 @@ const structuredDataJson = JSON.stringify({
           banner.hidden = true;
         });
       });
+
+      // Safari does not let the keyboard reach a box that scrolls, and wide tables scroll on small screens.
+      const tableObserver = new ResizeObserver((entries) => {
+        for (const { target } of entries) {
+          if (target.scrollWidth > target.clientWidth) target.setAttribute("tabindex", "0");
+          else target.removeAttribute("tabindex");
+        }
+      });
+      document.addEventListener("astro:page-load", () => {
+        for (const table of document.querySelectorAll("table")) tableObserver.observe(table);
+      });
     </script>
   </body>
 </html>

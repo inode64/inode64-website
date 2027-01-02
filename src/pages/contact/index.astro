@@ -265,9 +265,9 @@ const noticeClass = "text-sm text-amber-800 bg-amber-50 border border-amber-200 
         });
 
         const isJson = response.headers.get("content-type")?.includes("application/json");
-        const data = isJson ? await response.json() : { success: false, message: "Respuesta inesperada del servidor." };
-        succeeded = response.ok && data.success;
-        message = data.message;
+        const data = isJson ? await response.json() : {};
+        succeeded = response.ok && data.success === true;
+        message = data.message || "Respuesta inesperada del servidor.";
       } catch {
         // The message already describes a failed connection.
       }

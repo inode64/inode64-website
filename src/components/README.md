@@ -4,4 +4,4 @@ La cabecera es fija y taparía el principio de la página. `ui/PageContainer.ast
 
 Para el título y la introducción de una página, usa `ui/PageHeader.astro`; para un texto legal, `ui/LegalContent.astro`, y para cada campo de un formulario, `ui/FormField.astro`, que incluye la etiqueta y los mensajes de error.
 
-Tailwind quita el subrayado de los enlaces y las marcas de las listas. La clase `running-text`, de `src/styles/global.css`, los devuelve en los artículos y los textos legales: úsala en cualquier otro texto seguido con enlaces.
+Tailwind quita el tamaño de los encabezados, el subrayado de los enlaces y las marcas de las listas. La clase `running-text`, de `src/styles/global.css`, los devuelve en los artículos y los textos legales: úsala en cualquier otro texto seguido con enlaces.

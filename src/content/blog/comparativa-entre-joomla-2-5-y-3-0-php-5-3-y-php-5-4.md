@@ -13,7 +13,7 @@ de [Gavick](https://www.gavick.com) que se encuentra optimizado tanto para _Joom
 más justos posible. Usamos en los dos casos el _quickstart_ para que el contenido de la página principal tuviera un
 contenido más parecido a una web real.
 
-|                                         | Joomla 2.5 | Joomla 3.0 |
+| Configuración                           | Joomla 2.5 | Joomla 3.0 |
 | --------------------------------------- | :--------: | :--------: |
 | PHP 5.3                                 |   38,529   |   34,050   |
 | PHP 5.4                                 |   37,235   |   33,353   |
